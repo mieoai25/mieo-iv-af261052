@@ -2318,7 +2318,7 @@ function viewMore(){
    +'<button class="card tight" style="text-align:right" data-action="go" data-to="#/profile"><h3 style="margin:0">بياناتي</h3><div class="small muted">مرة واحدة — وتنتقل بملف</div></button>'
    +'<button class="card tight" style="text-align:right" data-action="go" data-to="#/myq"><h3 style="margin:0">أسئلتي</h3><div class="small muted">ضيف سؤالك ويدخل البنك</div></button>'
    +'<button class="card tight" style="text-align:right" data-action="go" data-to="#/ai"><h3 style="margin:0">مقابلة بالـAI</h3><div class="small muted">اختيارية — محتاجة مفتاح</div></button>'
-   +'<button class="card tight" style="text-align:right" data-action="go" data-to="#/settings"><h3 style="margin:0">الإعدادات</h3><div class="small muted">مفاتيح الـAI</div></button>'
+   +'<button class="card tight" style="text-align:right" data-action="go" data-to="#/settings"><h3 style="margin:0">الإعدادات</h3><div class="small muted">بياناتك وإعداداتك</div></button>'
    +'<button class="card tight" style="text-align:right" data-action="go" data-to="#/scenarios"><h3 style="margin:0">المواقف والضغط</h3><div class="small muted">'+SCENARIOS.length+' موقف من مقابلات مصر</div></button>'
    +'<button class="card tight" style="text-align:right" data-action="go" data-to="#/mock"><h3 style="margin:0">محاكاة مقابلة</h3><div class="small muted">اختيارية — بمؤقت وتقييم</div></button>'
    +'<button class="card tight" style="text-align:right" data-action="go" data-to="#/plan"><h3 style="margin:0">خطة التدريب</h3><div class="small muted">ساعة أو ساعة ونص</div></button>'
@@ -4474,7 +4474,7 @@ function mieSaleRun(){
 }
 function viewMieSale(){
   var body='<button class="btn soft" style="margin-bottom:12px" data-action="go" data-to="#/settings">‹ الإعدادات</button><h1>نسخة للبيع</h1>';
-  body+='<div class="small muted" style="margin-bottom:12px">بيطلعلك ملف HTML جديد فيه نفس التطبيق ونفس المحتوى، بس من غير أي حاجة خاصة بيك: لا بروفايل ولا إجابات شخصية ولا تقدم ولا تسجيلات ولا أسئلة خاصة. التطبيق فيه بيبدأ نضيف ويطلب كود تفعيل.</div>';
+  body+='<div class="small muted" style="margin-bottom:12px">بيطلعلك ملف HTML جديد فيه نفس التطبيق ونفس المحتوى، بس من غير أي حاجة خاصة بيك: لا بروفايل ولا إجابات شخصية ولا تقدم ولا تسجيلات ولا أسئلة خاصة. التطبيق فيه بيبدأ نضيف ويطلب باسورد واحد بس (من غير كود ومن غير نت).</div>';
   body+='<div class="card"><h2>اللي بيتشال</h2><div class="small">بياناتك · إجاباتك · تقدمك ودرجاتك · التسجيلات · أسئلتك · مفاتيح الـAI · الباسورد · الكود بتاعك</div></div>';
   body+='<div class="card"><h2>اللي بيفضل</h2><div class="small">٧٧ سؤال بثلاث مستويات · الوظايف · المواقف · التدريبات · الإنجليزي · المحاكاة · الخطة · البروفايل فاضي عشان العميل يملا بتاعه</div></div>';
   body+='<div class="card"><div class="btns"><button class="btn" data-action="mie-sale-run">نزّل نسخة البيع</button><button class="btn ghost" data-action="go" data-to="#/settings">رجوع</button></div>';
@@ -4791,7 +4791,12 @@ gateScreen=function(mode){
   var g=gateState()||{};
   var hasCode=!!g.code;
   var title,text;
-  if(hasCode&&g.ok===false){ title='الاشتراك منتهي'; text=(g.why||'الكود مش مقبول')+' — اكتب كود جديد عشان تكمّل. باقي التطبيق مقفول لحد ساعتها.'; }
+  if(hasCode&&g.ok===false){
+    var why=String(g.why||'');
+    var wrong=(why.indexOf('مش موجود')>=0)||(why.indexOf('الشكل')>=0)||(why.indexOf('غلط')>=0)||(why.indexOf('الشهر')>=0);
+    title=wrong?'الكود مش صح':'الاشتراك منتهي';
+    text=(why||'الكود مش مقبول')+' — اكتب كود جديد عشان تكمّل. باقي التطبيق مقفول لحد ساعتها.';
+  }
   else if(hasCode){ title='محتاج نت مرة واحدة للتفعيل'; text='الكود متسجل بس لسه ما اتحققش. وصّل نت ودوس تحقق، وبعد كده التطبيق بيشتغل أوفلاين ٢٤ ساعة.'; }
   else { title='فعّل نسختك'; text='التطبيق بيفتح بكود تفعيل. اكتب الكود اللي وصلك. أول مرة محتاج نت عشان يتأكد من الكود.'; }
   var h='<div class="shell"><div class="main" style="padding-top:32px"><div class="wrap" style="max-width:460px;margin:0 auto">';
@@ -5291,6 +5296,188 @@ mieAfterRender=function(){
     btns.insertBefore(skip,btns.firstChild);
   }
 };
+
+/* mieo Interview v4.9.2 — fixes from the live audit */
+
+/* ---------- ١) الديمو والتصفير ميمسحوش التفعيل ولا البروفايل ---------- */
+var fixFreshRaw=fresh;
+fresh=function(){
+  var s=fixFreshRaw();
+  var g=state&&state.gate;
+  if(g)s.gate=g;
+  var p=state&&state.profile;
+  if(p&&Object.keys(p).length)s.profile=p;
+  var mp=state&&state.myprof;
+  if(mp)s.myprof=mp;
+  return s;
+};
+
+/* ---------- ١٠) أرقام عربية موحّدة ---------- */
+function arNum(x){
+  return String(x==null?'':x).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+}
+function arDigitsIn(el){
+  if(!el)return;
+  var walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null,false);
+  var n;
+  while((n=walk.nextNode())){
+    if(n.nodeValue&&/[0-9]/.test(n.nodeValue))n.nodeValue=arNum(n.nodeValue);
+  }
+}
+
+/* ---------- ٢/٣) المحاكاة: اختيار درجة + زرار تأكيد + مؤقت حقيقي ---------- */
+var mockPick=0, mockQKey=null, mockT0=0, mockInt=null;
+var mockScoreRaw=mockScore;
+mockScore=function(v){
+  v=+v||0;
+  var M=mockState(), A=M.active;
+  if(v<=0){ mockPick=0; return mockScoreRaw(0); }        /* تخطي: يكمّل زي الأول */
+  var ta=document.getElementById('mocknote');
+  if(A&&ta){ A.notes=ta.value; save(); }
+  mockPick=v;
+  render();
+};
+function mockConfirm(){
+  if(!mockPick){ toast('اختار درجة الأول'); return; }
+  var v=mockPick; mockPick=0;
+  return mockScoreRaw(v);
+}
+function mockTimerStop(){ if(mockInt){ clearInterval(mockInt); mockInt=null; } }
+function mockTimerTick(){
+  var el=document.getElementById('mocktimer');
+  if(!el){ mockTimerStop(); return; }
+  var left=60-Math.floor((Date.now()-mockT0)/1000);
+  if(left<0)left=0;
+  el.textContent=arNum(left)+' ثانية';
+  el.style.color=left<=10?'var(--warn)':'var(--ink2)';
+}
+function mockEnhance(){
+  if(route()!=='#/mock/run'){ mockTimerStop(); mockQKey=null; return; }
+  var M=mockState(), A=M.active;
+  if(!A)return;
+  if(A.idx!==mockQKey){ mockQKey=A.idx; mockT0=Date.now(); mockPick=0; }
+  var wrap=document.querySelector('.main > .wrap');
+  if(!wrap)return;
+  /* عدّاد السؤال بالأرقام العربية */
+  var head=wrap.firstElementChild;
+  /* شبكة الدرجات */
+  var chips=null;
+  var cards=wrap.querySelectorAll('.card');
+  for(var i=0;i<cards.length;i++){
+    if((cards[i].textContent||'').indexOf('قيّم إجابتك')>=0){ chips=cards[i].querySelector('.chips'); break; }
+  }
+  if(chips){
+    chips.id='mock-chips';
+    var btns=chips.querySelectorAll('.chip');
+    for(var k=0;k<btns.length;k++){
+      var b=btns[k];
+      if(!b.getAttribute('data-ar')){ b.setAttribute('data-ar','1'); b.textContent=arNum(b.getAttribute('data-v')); }
+      if(+b.getAttribute('data-v')===mockPick)b.classList.add('on');
+      else b.classList.remove('on');
+    }
+  }
+  /* زرار الحفظ */
+  if(chips&&!document.getElementById('mock-confirm')){
+    var cb=document.createElement('button');
+    cb.id='mock-confirm';
+    cb.className='btn block';
+    cb.style.marginTop='12px';
+    cb.setAttribute('data-action','mock-confirm');
+    cb.textContent='حفظ الدرجة وكمّل';
+    chips.parentNode.appendChild(cb);
+  }
+  if(!mockInt)mockInt=setInterval(mockTimerTick,1000);
+  mockTimerTick();
+}
+
+/* ---------- ٤) تحسين استخراج الـPDF + تنبيه للخانات الناقصة ---------- */
+function cvScanReversed(text){
+  var rev=String(text||'').split('\n').map(function(l){ return l.split('').reverse().join(''); }).join('\n');
+  var out={};
+  var m=rev.match(/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/);
+  if(m)out.email=m[0];
+  var ph=rev.replace(/[\s\-().]/g,'').match(/(?:\+?20|0020)?0?1[0125]\d{8}/);
+  if(ph)out.mobile=ph[0];
+  var y=rev.match(/(\d{1,2})\s*(?:سنة|سنوات|سنين|years?|yrs?)/i);
+  if(y)out.years=y[1];
+  return out;
+}
+var cvRulesV2=cvRules;
+cvRules=function(text){
+  var out=cvRulesV2(text)||{};
+  var need=(!out.email)||(!out.mobile)||(!out.years)||!(out.jobs&&out.jobs.length);
+  if(need){
+    var alt=cvScanReversed(text);
+    if(!out.email&&alt.email)out.email=alt.email;
+    if(!out.mobile&&alt.mobile)out.mobile=alt.mobile;
+    if(!out.years&&alt.years)out.years=alt.years;
+  }
+  if(!out.years&&out.jobs&&out.jobs.length){
+    var years=out.jobs.map(function(j){ return parseInt(j.from,10); }).filter(function(n){ return n>1950; });
+    if(years.length){
+      var first=Math.min.apply(null,years), now=new Date().getFullYear(), diff=now-first;
+      if(diff>0&&diff<60)out.years=String(diff);
+    }
+  }
+  return out;
+};
+
+/* ---------- ٥) التوست يختفي مع التنقل ---------- */
+var fixLastRoute=null;
+function fixToastClear(){
+  var r=route();
+  if(r===fixLastRoute)return;
+  fixLastRoute=r;
+  var t=document.getElementById('toast');
+  if(t){ t.classList.remove('show'); var inner=t.firstElementChild; if(inner)inner.textContent=''; }
+}
+
+/* ---------- ٩) شبكة الدرجات + التنبيهات ---------- */
+function fixStyle(){
+  if(document.getElementById('fix-css'))return;
+  var st=document.createElement('style');
+  st.id='fix-css';
+  st.textContent='#mock-chips{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;justify-items:stretch}'
+    +'#mock-chips .chip{justify-content:center;padding:10px 0;min-width:0}'
+    +'#mock-chips .chip.on{background:var(--navy);border-color:var(--navy);color:var(--on-navy);font-weight:700}';
+  document.head.appendChild(st);
+}
+function fixCvWarn(){
+  if(route()!=='#/p/cv')return;
+  if(typeof mieCvDraft==='undefined'||!mieCvDraft||!cvHasDraft())return;
+  var d=mieCvDraft;
+  var miss=[];
+  if(!d.email)miss.push('الإيميل');
+  if(!d.years)miss.push('سنين الخبرة');
+  if(!d.jobs||!d.jobs.length)miss.push('الوظايف');
+  if(!miss.length)return;
+  var wrap=document.querySelector('.main > .wrap');
+  if(!wrap||document.getElementById('cv-warn'))return;
+  var w=document.createElement('div');
+  w.id='cv-warn';
+  w.className='small';
+  w.style.cssText='margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#F7EFE3;color:#76591A';
+  w.textContent='مقدرتش أستخرج: '+miss.join(' · ')+' — راجعهم واكتبهم بنفسك قبل الحفظ.';
+  var host=document.getElementById('cv-msg');
+  if(host&&host.parentNode)host.parentNode.insertBefore(w,host.nextSibling);
+  else wrap.appendChild(w);
+}
+
+/* ---------- الخطافات ---------- */
+var fixPrevAfter=mieAfterRender;
+mieAfterRender=function(){
+  fixPrevAfter();
+  fixStyle();
+  fixToastClear();
+  if(route()==='#/mock/run'){ mockEnhance(); }
+  else mockTimerStop();
+  if(route()==='#/mock/result'){ arDigitsIn(document.querySelector('.main > .wrap')); }
+  fixCvWarn();
+};
+document.addEventListener('click',function(ev){
+  var t=ev.target.closest('[data-action]'); if(!t)return;
+  if(t.getAttribute('data-action')==='mock-confirm')mockConfirm();
+},false);
 
 /* boot */
 if(typeof applyMyQuestions==='function')applyMyQuestions();
