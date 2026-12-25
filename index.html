@@ -4743,6 +4743,177 @@ miePage=function(r){
 };
 setTimeout(gateBoot,300);
 
+/* mieo Interview v4.7 — mandatory activation + plan levels (part 5) */
+
+function gateLevel(){
+  var g=gateState();
+  var lv=(g&&g.level)?String(g.level).toLowerCase():'';
+  if(lv==='owner'||lv==='full'||lv==='basic'||lv==='trial')return lv;
+  return 'basic';
+}
+var GATE_LEVEL_AR={trial:'تجريبية',basic:'أساسية',full:'كاملة',owner:'مالك'};
+function gateLevelAr(lv){ return GATE_LEVEL_AR[lv||gateLevel()]||'أساسية'; }
+function gateTrialIds(){
+  var L=[];
+  for(var i=0;i<QUESTIONS_ALL.length;i++){
+    var x=QUESTIONS_ALL[i];
+    if(x.cat==='A'||x.cat==='B')L.push(x.id);
+    if(L.length>=12)break;
+  }
+  return L;
+}
+function gateAllowed(r){
+  var lv=gateLevel();
+  if(lv==='owner')return true;
+  if(lv==='full')return r!=='#/p/sale';
+  if(lv==='basic'){
+    if(r==='#/ai'||r==='#/ai/run')return false;
+    if(r==='#/p/sale')return false;
+    return true;
+  }
+  /* trial */
+  if(r==='#/home'||r==='#/more'||r==='#/settings'||r==='#/profile'||r==='#/intro'||r==='#/questions')return true;
+  if(r.indexOf('#/memo/intro')===0)return true;
+  if(r==='#/mock'||r==='#/mock/run'||r==='#/mock/result')return true;
+  if(r==='#/p/gate'||r==='#/p/profile'||r==='#/p/lock'||r==='#/p/cv'||r==='#/p/fill')return true;
+  var m=r.match(/^#\/q\/(.+)$/);
+  if(m)return gateTrialIds().indexOf(m[1])>=0;
+  var p=r.match(/^#\/prac\/([a-z0-9]+)/);
+  if(p)return gateTrialIds().indexOf(p[1])>=0;
+  return false;
+}
+
+/* ---------- mandatory gate screens ---------- */
+var g17PrevScreen=gateScreen;
+gateScreen=function(mode){
+  var g=gateState()||{};
+  var hasCode=!!g.code;
+  var title,text;
+  if(hasCode&&g.ok===false){ title='الاشتراك منتهي'; text=(g.why||'الكود مش مقبول')+' — اكتب كود جديد عشان تكمّل. باقي التطبيق مقفول لحد ساعتها.'; }
+  else if(hasCode){ title='محتاج نت مرة واحدة للتفعيل'; text='الكود متسجل بس لسه ما اتحققش. وصّل نت ودوس تحقق، وبعد كده التطبيق بيشتغل أوفلاين ٢٤ ساعة.'; }
+  else { title='فعّل نسختك'; text='التطبيق بيفتح بكود تفعيل. اكتب الكود اللي وصلك. أول مرة محتاج نت عشان يتأكد من الكود.'; }
+  var h='<div class="shell"><div class="main" style="padding-top:32px"><div class="wrap" style="max-width:460px;margin:0 auto">';
+  h+='<div class="card"><h1 style="margin-bottom:6px">'+title+'</h1><div class="small muted" style="margin-bottom:12px">'+esc(text)+'</div>';
+  h+='<input id="gate-code" dir="ltr" value="'+esc(g.code||'')+'" placeholder="XXXX-0000" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;text-align:left">';
+  h+='<div class="btns" style="margin-top:12px"><button class="btn" data-action="gate-check">تحقق وافتح</button></div>';
+  h+='<div id="gate-msg" class="small" style="color:var(--warn);margin-top:8px"></div>';
+  h+='<hr class="sep"><div class="small muted">الكود بيتأكد من ملف الأكواد على الموقع. بعد التفعيل التطبيق بيشتغل من غير نت ٢٤ ساعة، وبعدها بيحاول يتأكد تاني ويفضل شغال لو النت مقطوع.</div></div></div></div></div>';
+  return h;
+};
+
+/* ---------- locked section page ---------- */
+function gateLockedPage(r){
+  var lv=gateLevel();
+  var need=(lv==='trial')?'أساسية':'كاملة';
+  var body='<button class="btn soft" style="margin-bottom:12px" data-action="back">‹ رجوع</button>';
+  body+='<div class="card"><div class="row between"><h1 style="margin:0">متاح في الباقة الأعلى</h1><span class="badge n">'+esc(gateLevelAr(lv))+'</span></div>';
+  body+='<div class="small muted" style="margin-top:10px">القسم ده مش داخل في باقتك الحالية. باقتك: '+esc(gateLevelAr(lv))+(lv==='trial'?' (التعريف + ١٢ سؤال + محاكاة ٨ أسئلة)':'')+'.</div>';
+  body+='<div class="small muted">عشان تفتحه، محتاج كود بباقة '+esc(need)+' أو أعلى من اللي باعك النسخة.</div>';
+  body+='<div class="btns" style="margin-top:12px"><button class="btn" data-action="go" data-to="#/home">الرئيسية</button><button class="btn ghost" data-action="go" data-to="#/p/gate">كود التفعيل</button></div></div>';
+  return shell('more',body);
+}
+
+/* ---------- marks on locked items ---------- */
+function gateMarkLocks(){
+  var nodes=document.querySelectorAll('[data-to]');
+  for(var i=0;i<nodes.length;i++){
+    var el=nodes[i], to=el.getAttribute('data-to');
+    if(!to||to.charAt(0)!=='#')continue;
+    if(gateAllowed(to))continue;
+    if(el.getAttribute('data-locked')==='1')continue;
+    el.setAttribute('data-locked','1');
+    el.style.opacity='0.55';
+    var tag=document.createElement('span');
+    tag.className='small muted';
+    if(el.closest('.nav')){
+      tag.style.cssText='display:inline;font-size:11px;margin-inline-start:3px';
+      tag.textContent='🔒';
+    } else {
+      tag.style.cssText='display:block;font-size:12px;margin-top:4px;color:#76591A';
+      tag.textContent='🔒 متاح في الباقة الأعلى';
+    }
+    el.appendChild(tag);
+  }
+  /* سؤال مش في الباقة: علامة على عنصره في قائمة الأسئلة */
+  if(gateLevel()==='trial'&&route()==='#/questions'){
+    var ids=gateTrialIds();
+    var qs=document.querySelectorAll('[data-action="go"][data-to^="#/q/"]');
+    for(var k=0;k<qs.length;k++){
+      var id=qs[k].getAttribute('data-to').replace('#/q/','');
+      if(ids.indexOf(id)>=0)continue;
+      if(qs[k].getAttribute('data-locked')==='1')continue;
+      qs[k].setAttribute('data-locked','1');
+      qs[k].style.opacity='0.55';
+      var t2=document.createElement('span');
+      t2.className='small muted';
+      t2.style.cssText='display:block;font-size:12px;margin-top:4px;color:#76591A';
+      t2.textContent='🔒 متاح في الباقة الأعلى';
+      qs[k].appendChild(t2);
+    }
+  }
+}
+
+/* ---------- level enforcement hooks ---------- */
+/* v4.7: مفيش فتح من غير كود صحيح ومتحقق */
+gateBlocked=function(){
+  var g=gateState();
+  if(!g||!g.code)return true;
+  if(g.ok!==true)return true;
+  return false;
+};
+var g17PrevRender=render;
+render=function(){
+  var app=document.getElementById('app'); if(!app)return;
+  if(gateBlocked()){ app.innerHTML=gateScreen(); return; }
+  var r=route();
+  if(!gateAllowed(r)){ app.innerHTML=gateLockedPage(r); return; }
+  g17PrevRender();
+  gateMarkLocks();
+};
+var g17PrevStartMock=startMock;
+startMock=function(n){
+  if(gateLevel()==='trial')n=Math.min(n||8,8);
+  return g17PrevStartMock(n);
+};
+/* trial: المحاكاة تسحب من أسئلة الباقة بس */
+var g17PrevStart=startMock;
+
+/* ---------- gate card in settings shows the level ---------- */
+var g17PrevAfter=mieAfterRender;
+mieAfterRender=function(){
+  g17PrevAfter();
+  if(route()!=='#/settings')return;
+  var w=document.querySelector('.main > .wrap');
+  if(!w||document.getElementById('level-settings-block'))return;
+  var g=gateState()||{};
+  var lv=gateLevel();
+  var d=document.createElement('div'); d.id='level-settings-block';
+  d.innerHTML='<div class="card"><div class="row between"><h2 style="margin:0">الباقة</h2><span class="badge n">'+esc(gateLevelAr(lv))+'</span></div>'
+    +'<div class="small muted" style="margin-top:8px">'+(g.code?'الكود: '+esc(g.code)+(g.name?' · '+esc(g.name):''):'مفيش كود')+'</div>'
+    +'<div class="small muted">'+(lv==='trial'?'التعريف + ١٢ سؤال مشهور + محاكاة ٨ أسئلة. الباقي مقفول.':(lv==='basic'?'كل الأسئلة والقطاعات والمحاكاة والتسجيل والخطة والمواقف. مقفول: مقابلة AI ونسخة البيع.':(lv==='full'?'كل حاجة ما عدا نسخة البيع وتوليد الأكواد.':'كل حاجة.')))+'</div>'
+    +'<div class="btns" style="margin-top:10px"><button class="btn ghost" data-action="go" data-to="#/p/gate">بوابة الأكواد</button></div></div>';
+  w.appendChild(d);
+  gateMarkLocks();
+};
+
+/* ---------- verification carries the plan level ---------- */
+gateCheck=function(){
+  if(!gateCode())return Promise.resolve(null);
+  return fetch('codes.json?_='+Date.now(),{cache:'no-store'})
+    .then(function(r){ if(!r.ok)throw 'http-'+r.status; return r.json(); })
+    .then(function(j){
+      var e=gateFind(j,gateCode());
+      var res=gateVerify(gateCode(),j);
+      var lv=(e&&e.level)?String(e.level).toLowerCase():((gateState()&&gateState().level)||'basic');
+      gateSave({ok:res.ok,name:res.name||'',exp:res.exp||'',level:lv,at:Date.now(),why:res.why||'',net:'ok'});
+      render(); return res;
+    })
+    .catch(function(e){
+      gateSave({at:(gateState()&&gateState().at)||0,net:String(e)});
+      return null;
+    });
+};
+
 /* boot */
 if(typeof applyMyQuestions==='function')applyMyQuestions();
 applyName();
