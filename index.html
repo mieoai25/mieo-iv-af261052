@@ -5265,7 +5265,7 @@ document.addEventListener('click',function(ev){
 
 /* mieo Interview v4.9 — clearer mock run screen (hint + skip) */
 
-var MOCK_HINT='جاوب بصوت عالي، وبعد ما تخلص دوس على درجتك من ١ لـ١٠ — والاختيار بينقلك للسؤال اللي بعده على طول. لو مش عايز تقيّم السؤال ده، دوس «تخطي السؤال».';
+var MOCK_HINT='جاوب بصوت عالي، وبعد ما تخلص دوس على درجتك من ١ لـ١٠ — اختار الدرجة، وبعدها دوس «حفظ الدرجة وكمّل». لو مش عايز تقيّم السؤال ده، دوس «تخطي السؤال».';
 
 var mockPrevAfter=mieAfterRender;
 mieAfterRender=function(){
@@ -5478,6 +5478,90 @@ document.addEventListener('click',function(ev){
   var t=ev.target.closest('[data-action]'); if(!t)return;
   if(t.getAttribute('data-action')==='mock-confirm')mockConfirm();
 },false);
+
+/* mieo Interview v4.9.3 — stronger CV parsing for real-world PDF text */
+
+function cvFixEmail(text){
+  var lines=String(text||'').split('\n');
+  for(var i=0;i<lines.length;i++){
+    var s=lines[i].replace(/\s+at\s+/gi,'@').replace(/\s+dot\s+/gi,'.').replace(/[ \t]*@[ \t]*/g,'@');
+    var m=s.match(/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/);
+    if(m)return m[0];
+    var w=s.match(/[A-Za-z0-9._%+\-][A-Za-z0-9._%+\- \t]{0,30}@[A-Za-z0-9.\- \t]{2,40}/);
+    if(w){
+      var raw=String(w[0]).trim(), parts=raw.split('@');
+      if(parts.length===2){
+        var local=parts[0].replace(/[ \t]+/g,'.').replace(/\.{2,}/g,'.').replace(/^\.|\.$/g,'');
+        var dom=parts[1].replace(/[ \t]+/g,'.').replace(/\.{2,}/g,'.').replace(/^\.|\.$/g,'');
+        var cand=local+'@'+dom;
+        if(!/\.[A-Za-z]{2,}$/.test(cand))cand=cand.replace(/(com|net|org|eg|io|co|edu|info)$/i,'.$1');
+        if(/\.[A-Za-z]{2,}$/.test(cand))return cand;
+      }
+    }
+  }
+  return '';
+}
+function cvYearsFromText(text){
+  var s=String(text||''), m, years=[];
+  var re=/(?:19|20)\d{2}/g;
+  while((m=re.exec(s))!==null){
+    var y=parseInt(m[0],10);
+    if(y>1950&&y<=new Date().getFullYear())years.push(y);
+  }
+  if(!years.length)return '';
+  var first=Math.min.apply(null,years);
+  var diff=new Date().getFullYear()-first;
+  return (diff>0&&diff<50)?String(diff):'';
+}
+function cvJobsFromText(text){
+  var lines=String(text||'').split('\n'), jobs=[], i;
+  var range=/((?:19|20)\d{2})\s*(?:-|–|—|to|until|إلى|لحد|حتى)\s*((?:19|20)\d{2}|الآن|حتى الآن|present|now)/i;
+  var roleKw=/(منسق|مشرف|مدير|محاسب|سكرتير|مسؤول|مسئول|أخصائي|اخصائي|فني|بائع|مندوب|موظف|مساعد|coordinator|supervisor|manager|accountant|admin|assistant|specialist|officer|clerk)/i;
+  for(i=0;i<lines.length;i++){
+    var m=lines[i].match(range);
+    if(!m)continue;
+    var around=cvClean(lines[i].replace(range,''));
+    var prev=(i>0)?lines[i-1]:'';
+    var role='', co='';
+    if(/\s[-—|]\s/.test(around)){
+      var seg=around.split(/\s[-—|]\s/).map(cvClean).filter(function(x){return x;});
+      if(seg.length>=2){
+        if(roleKw.test(seg[0])){ role=seg[0]; co=seg.slice(1).join(' '); }
+        else { co=seg[0]; role=seg.slice(1).join(' '); }
+      }
+    } else if(around){
+      if(roleKw.test(around))role=around; else co=around;
+    }
+    if(!role&&prev&&!range.test(prev)&&!/@/.test(prev)&&roleKw.test(prev))role=cvClean(prev);
+    if(!co&&prev&&!range.test(prev)&&!/@/.test(prev)&&!roleKw.test(prev)&&prev.length<60)co=cvClean(prev);
+    jobs.push({co:co.slice(0,60),role:role.slice(0,60),from:m[1],to:m[2],ach:''});
+  }
+  return jobs;
+}
+var cvRulesV3=cvRules;
+cvRules=function(text){
+  var out=cvRulesV3(text)||{};
+  if(!out.email||!/\.[A-Za-z]{2,}$/.test(String(out.email))){
+    var fixed=cvFixEmail(text);
+    if(fixed)out.email=fixed;
+  }
+  if(!out.years){
+    var yrs=cvYearsFromText(text);
+    if(yrs)out.years=yrs;
+  }
+  if(!out.jobs||!out.jobs.length){
+    var jobs=cvJobsFromText(text);
+    if(jobs.length)out.jobs=jobs.slice(0,6);
+  }
+  if(!out.years&&out.jobs&&out.jobs.length){
+    var ys=out.jobs.map(function(j){ return parseInt(j.from,10); }).filter(function(n){ return n>1950; });
+    if(ys.length){
+      var d=new Date().getFullYear()-Math.min.apply(null,ys);
+      if(d>0&&d<50)out.years=String(d);
+    }
+  }
+  return out;
+};
 
 /* boot */
 if(typeof applyMyQuestions==='function')applyMyQuestions();
