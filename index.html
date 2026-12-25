@@ -7,7 +7,7 @@
 <meta name="description" content="mieo Interview — تدريب مقابلات الوظايف الإدارية في المصانع">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>mieo Interview v4.0</title>
+<title>mieo Interview v6.0 — تدريب الإنترفيو</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314213F'/%3E%3Ctext x='32' y='42' font-size='26' font-family='Arial' font-weight='bold' fill='%23fff' text-anchor='middle'%3Emi%3C/text%3E%3C/svg%3E">
 <style>/*! mieo Interview v4.2 — IBM Plex Sans Arabic (SIL Open Font License 1.1)
 Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
@@ -267,8 +267,13 @@ a{color:var(--navy2)}
 }
 
 /* print */
+
+.printonly{display:none}
+
 @media print{
   .top,.nav,.noprint,.toast{display:none}
+  .printonly{display:block}
+  .printonly .meta{font-size:.78rem;color:#555}
   body{background:#fff;padding:0;font-size:12px}
   .main{padding-top:0}
   .wrap{padding:0;max-width:none}
@@ -304,6 +309,7 @@ a{color:var(--navy2)}
 .segbar i{display:block;flex:1;height:6px;border-radius:999px;background:#3A486B}
 .segbar i.on{background:var(--gold)}
 .segrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+
 </style>
 </head>
 <body>
@@ -1800,6 +1806,636 @@ const Q_JOBS=[
 ];
 Q_JOBS.forEach(function(x){ x.jobs=x.jobs||['admin']; x.size=x.size||'all'; QUESTIONS_ALL.push(x); });
 
+/* mieo Interview v6.0 — باكچ القبول: أسئلة المقابلات المعروفة في مصر (٣٠ سؤال) */
+const Q_ACCEPT_STD=[
+{id:'s1', cat:'A', ar:`عرّفني بنفسك.`, en:`Tell me about yourself.`,
+ l1Ar:`أنا محمد، ١٣ سنة خبرة إدارية. أهم فترة ٦ سنين ونص في eFinance في التقارير ودقة البيانات، ودلوقتي مشرف إداري في أجرو سكيب. بدور على وظيفة إدارية مستقرة في شركة كبيرة.`,
+ l1En:`I am Mohamed, thirteen years in administrative work. My main stretch was six and a half years at eFinance in reporting and data accuracy, and now I am an administrative supervisor at Agro Scape. I am looking for a stable administrative role in a large company.`,
+ ansAr:`أنا محمد، عندي ١٣ سنة خبرة إدارية. اشتغلت ٦ سنين ونص في eFinance في تقارير الفريق والجودة ودقة البيانات، واشتغلت على منتجات زي تكافل وكرامة وكارت المعاشات والضرائب العقارية ومنصة E-Aswaq Misr. بعدها خبرة في التأمين وخدمة العملاء، ودلوقتي مشرف إداري في أجرو سكيب بمسك مستخلصات المقاولين ومتابعة الدفعات والتوريدات. بدور على وظيفة إدارية في شركة كبيرة فيها نظام ومسار واضح.`,
+ ansEn:`I am Mohamed, with thirteen years of administrative experience. I spent six and a half years at eFinance on team, quality and data-accuracy reporting, working on products such as Takaful and Karama, the pension card, real-estate taxes and the E-Aswaq Misr platform. After that I worked in insurance and customer service, and now I am an administrative supervisor at Agro Scape handling contractor certificates, payment follow-up and supplies. I am looking for an administrative role in a large company with clear systems and a clear path.`,
+ pts:[['قلت اسمك وخبرتك في جملة',2],['ذكرت eFinance والمدة والمجال',2],['ذكرت شغلك الحالي بمهامه',2],['ربطت بخبرة الأرقام والتقارير',2],['خلصت في دقيقة ونص',1],['قلت انت عايز إيه',1]],
+ tip:`٤ جمل: مين أنت، أهم وظيفة، وظيفتك الحالية، وأنت عايز إيه. متحكيش تاريخ حياتك.`,
+ fu:[['ليه سبت eFinance؟','Why did you leave eFinance?','المشروع خلص واتغير الشكل، وأنا كنت عايز مسار إداري أوسع. سيبت وأنا في وضع كويس.','The project ended and the structure changed, and I wanted a wider administrative path. I left on good terms.']]},
+
+{id:'s2', cat:'A', ar:`ليه بتدور على وظيفة جديدة دلوقتي؟`, en:`Why are you looking for a new job now?`,
+ l1Ar:`بدور على استقرار ومسار إداري واضح في شركة كبيرة. شغلي الحالي كويس، بس أنا عايز نظام وتطور.`,
+ l1En:`I am looking for stability and a clear administrative path in a large company. My current job is fine, but I want systems and growth.`,
+ ansAr:`أنا مش باجري من حاجة. شغلي الحالي في أجرو سكيب مشرف إداري وبمسك مستخلصات وملف مقاولين وتوريدات، وده شغل بحبه. بس بدور على شركة كبيرة فيها هيكل إداري واضح وتقدر أتطور فيها على المدى الطويل، وأشتغل بنظام وإجراءات. خبرتي في التقارير ومتابعة الأرقام والدفعات بتخلي الوظيفة الإدارية في شركة كبيرة خطوة منطقية، مش تغيير اتجاه.`,
+ ansEn:`I am not running from anything. My current role at Agro Scape is administrative supervisor, handling certificates, the contractors file and supplies, and I like the work. But I am looking for a large company with a clear administrative structure where I can grow long term and work with systems and procedures. My experience in reporting and following numbers and payments makes an administrative role in a large company a logical step, not a change of direction.`,
+ pts:[['مقولتش كلام وحش عن شغلك',2],['ذكرت الاستقرار والمسار',2],['وضحت إنه تطور منطقي',2],['ربطت بخبرتك',2],['مقولتش أرقام راتب',1],['جاوبت في ٣٠ ثانية',1]],
+ tip:`قاعدة: سبب إيجابي (استقرار/تطور) مش هروب. متشتمش مديرك ولا شركتك.`},
+
+{id:'s3', cat:'A', ar:`ليه اخترت شركتنا بالتحديد؟`, en:`Why our company specifically?`,
+ l1Ar:`لأنها شركة كبيرة ومعروفة، وفيها نظام وإجراءات، والشغل الإداري فيها حقيقي مش شكلي. وده اللي أنا بتقنه.`,
+ l1En:`Because it is a large, known company with systems and procedures, where administrative work is real, not decorative. That is what I am good at.`,
+ ansAr:`قبل المقابلة بشوف الشركة: بتعمل إيه، ومصانعها أو فروعها فين، وحجمها. أنا بدور على شركة كبيرة لأن الشغل الإداري فيها له نظام وإجراءات ومستندات، وده اللي أنا اتعودت عليه في eFinance وفي أجرو سكيب. وكمان الشركة دي عندها مسار واضح، يعني أقدر أبان وأتطور. أنا مش بقول كلام مجاملة — أنا فعلًا بحب الشغل اللي فيه نظام.`,
+ ansEn:`Before the interview I look at what the company does, where its plants or branches are and how big it is. I look for a large company because administrative work there has systems, procedures and documents, which is what I am used to from eFinance and Agro Scape. It also has a clear path, so I can prove myself and grow. I am not saying this to flatter, I genuinely like work with systems.`,
+ pts:[['ذكرت حاجة عن الشركة نفسها',3],['ربطتها بحاجتك (نظام/مسار)',2],['ربطت بخبرتك',2],['مقولتش كلام مجاملة عام',1],['مقولتش راتب أو مواصلات',1],['جاوبت بثقة',1]],
+ tip:`لازم تعرف عن الشركة حاجة واحدة محددة قبل ما تدخل. «سمعت إنها كبيرة» مش إجابة.`},
+
+{id:'s4', cat:'B', ar:`إيه أهم إنجاز عملته في شغلك؟`, en:`What is your biggest achievement at work?`,
+ l1Ar:`شيت متابعة المستخلصات في أجرو سكيب: بقى كل مقاول ومستخلص بحالته، والدفعات بقت تتابع بالأرقام بدل المكالمات.`,
+ l1En:`The certificate tracking sheet at Agro Scape: every contractor and certificate now has its status, and payments are followed by numbers instead of phone calls.`,
+ ansAr:`في أجرو سكيب، المستخلصات كانت متفرقة بين ملفات وإيميلات ومكالمات، وكل حد يعرف حاجة. عملت شيت واحد فيه كل مقاول وكل مستخلص: التاريخ، القيمة، المستحق، المتحصل، والمتأخر، وتنسيق شرطي بيلوّن اللي فات ميعاده. النتيجة إن المتابعة بقت بالرقم مش بالسؤال، والدفعة اللي كانت تتأخر شهر بقت تتعرف قبل ميعادها. ودي حاجة ملموسة: تقدر تفتح الملف وتشوفها.`,
+ ansEn:`At Agro Scape the certificates were scattered across files, emails and phone calls, and everyone knew a piece. I built one sheet with every contractor and every certificate: date, value, due, collected and overdue, with conditional formatting that colours anything past its date. The result is that follow-up happens by number instead of by asking, and a payment that used to slip a month is now caught before its date. It is something tangible you can open and see.`,
+ pts:[['حكاية واضحة (مشكلة → عمل → نتيجة)',3],['ذكرت أرقام أو أثر ملموس',2],['الإنجاز من شغلك الحقيقي',2],['مقولتش إنجاز جماعي كأنه فردي',1],['جاوبت في دقيقة',1],['قدرت تشرحه ببساطة',1]],
+ tip:`أي إنجاز قوله كده: مشكلة → اللي عملته → النتيجة. لو مفيش رقم، قول الأثر بالكلام.`},
+
+{id:'s5', cat:'B', ar:`إيه أكتر حاجة أنت شاطر فيها؟`, en:`What are you strongest at?`,
+ l1Ar:`الأرقام ومتابعتها. بطلّع تقرير فيه مستهدف وفعلي وفرق، وبدور على سبب أي رقم غريب قبل ما حد يسأل.`,
+ l1En:`Numbers and following them. I produce a report with target, actual and variance, and I chase the reason behind any strange number before anyone asks.`,
+ ansAr:`التقارير ومتابعة الأرقام. أنا بطلع تقرير فيه مستهدف وفعلي وفرق، ومش بسيب فرق من غير سبب. وفي eFinance كان شغلي اليومي متابعة دقة البيانات: لو رقم مش منطقي، برجع للحركة والمصدر قبل ما أعدله. الحاجة التانية التنسيق: بقدر أخلي ناس من أقسام مختلفة تسلّم في الميعاد لأني بتابع بالورقة مش بالوعد.`,
+ ansEn:`Reporting and following numbers. I produce a report with target, actual and variance, and I do not leave a variance without a reason. At eFinance my daily work was data accuracy: if a number does not make sense, I go back to the movement and the source before changing it. The second thing is coordination: I can get people from different departments to deliver on time because I follow paper, not promises.`,
+ pts:[['سمّيت مهارة محددة مش كلام عام',2],['ضربت مثال من شغلك',2],['ربطت المهارة بالوظيفة',2],['مقولتش «بشتغل تحت الضغط» بس',1],['مقولتش إنك شاطر في كل حاجة',1],['خلصت بسرعة',2]],
+ tip:`مهارة واحدة + مثال. اللي يقول «شاطر في كل حاجة» محدش بيصدقه.`},
+
+{id:'s6', cat:'B', ar:`إيه أكبر ضعف فيك؟`, en:`What is your biggest weakness?`,
+ l1Ar:`الإنجليزية محتاجة تدريب مستمر، وأنا بتدرب عليها يوميًا. وبحب أعمل الحاجة بنفسي بدل ما أفوّض، وده اتعلمت أظبطه.`,
+ l1En:`My English needs continuous practice and I practise daily. And I like to do things myself instead of delegating, which I have learned to manage.`,
+ ansAr:`الإنجليزي: مستواي متوسط، وبستخدمه في التقارير والإيميلات، وبحاول كل يوم أتدرّب عليه. الحاجة التانية إني بحب أعمل الحاجة بنفسي عشان أتأكد إنها صح، وده كان بيخلّي شغل كتير عليّ. اتعلمت أفصل: الحاجات الحساسة بعملها بنفسي، والباقي بفوّضه وبتابعه بالورق. ودي حاجة شغال عليها فعلًا مش كلام.`,
+ ansEn:`English: my level is intermediate, I use it for reports and emails, and I practise it daily. The second thing is that I like to do work myself to be sure it is right, which used to put too much on me. I learned to separate: sensitive work I do myself, the rest I delegate and follow on paper. That is something I am actively working on.`,
+ pts:[['ضعف حقيقي مش مظهر',2],['مقولتش «بشتغل زيادة عن اللزوم» كإجابة وحيدة',2],['قلت بتعمل إيه عشان تحله',3],['مقولتش ضعف يمنعك من الوظيفة',2],['جاوبت بهدوء',1]],
+ tip:`ضعف حقيقي + خطوة عملية بتحصل. الإجابة الكلاسيكية «بشتغل كتير» بتضايق اللي بيسأل.`},
+
+{id:'s7', cat:'A', ar:`إنت شايف نفسك فين بعد ٥ سنين؟`, en:`Where do you see yourself in five years?`,
+ l1Ar:`في نفس الشركة، بمستوى أعلى في الإداري: مسؤول عن فريق أو عن ملف كامل. أنا مش بدور على قفزات، بدور على مسار.`,
+ l1En:`In the same company, one level up in administration: responsible for a team or a full file. I am not after jumps, I am after a path.`,
+ ansAr:`في نفس الشركة، وبمستوى أعلى في الإداري: أكون مسؤول عن ملف كامل أو عن شخص أو اتنين، وأكون الشخص اللي المدير بيرجع له في الأرقام والورق. أنا مش بدور على قفزات سريعة، بدور على مسار. خبرتي ١٣ سنة واشتغلت في أماكن مختلفة، وعشان كده دلوقتي الأهم عندي الاستقرار والتطور جوه شركة واحدة.`,
+ ansEn:`In the same company, one level up in administration: responsible for a full file or for one or two people, and the person the manager goes to for numbers and paperwork. I am not after quick jumps, I am after a path. I have thirteen years across different places, which is why stability and growth inside one company matter most to me now.`,
+ pts:[['ربطت الطموح بالشركة نفسها',2],['ذكرت مستوى واقعي مش مدير عام',2],['وضحت إنك بتدور على استقرار',2],['مقولتش «مكان تاني» أو «شغلي الخاص»',2],['ربطت بخبرتك',1],['جاوبت بثقة',1]],
+ tip:`الطموح جوه الشركة، مش براها. ومتقولش «مدير عام» من أول يوم.`},
+
+{id:'s8', cat:'A', ar:`ليه لازم نوظفك إنت مش حد تاني؟`, en:`Why should we hire you and not someone else?`,
+ l1Ar:`لأني عملت الشغل ده فعلًا ١٣ سنة: تقارير، مستخلصات، مقاولين، ومتابعة أرقام. مش هحتاج حد يعلّمني الأساسيات، وهقدر أمسك الملف من أول أسبوع.`,
+ l1En:`Because I have actually done this work for thirteen years: reports, certificates, contractors and number follow-up. Nobody needs to teach me the basics, and I can take the file over from the first week.`,
+ ansAr:`ثلاث حاجات: أولًا أنا عملت الشغل ده فعلًا ١٣ سنة، فمش هحتاج تدريب على الأساسيات. ثانيًا أنا بتاع ورق وأرقام: بمسك ملف من أوله لآخره وأعرف أرجع لأي مستند بعد سنة. ثالثًا أنا مستقر — بدور على مكان أكمّل فيه، مش أجرّب. لو الشركة عايزة حد يمسك الشغل ويمشي بيه من غير متابعة يومية، أنا الشخص ده.`,
+ ansEn:`Three things: first, I have actually done this work for thirteen years, so nobody needs to train me on the basics. Second, I am a paperwork and numbers person: I own a file end to end and I can find any document a year later. Third, I am stable: I am looking for somewhere to continue, not to experiment. If the company wants someone who takes the work and runs it without daily chasing, that is me.`,
+ pts:[['ذكرت ٣ أسباب محددة',3],['ربطت بالأساسيات الجاهزة',2],['ذكرت الاستقرار',2],['مقولتش «أنا الأفضل» من غير دليل',1],['ختمت بجملة واثقة',1],['مطولتش',1]],
+ tip:`٣ أسباب بالظبط، وكل سبب بدليل من شغلك. متقولش «أنا شغوف» من غير مثال.`},
+
+{id:'s9', cat:'A', ar:`إيه اللي تعرفه عن شركتنا؟`, en:`What do you know about our company?`,
+ l1Ar:`بتعمل [المنتج/الخدمة]، عندها [فروع/مصانع]، وحجمها [كذا]. وده اللي خلاني أقدم: الشغل الإداري فيها حقيقي.`,
+ l1En:`You make [product/service], you have [branches/plants], and your size is [x]. That is why I applied: administrative work here is real.`,
+ ansAr:`قبل المقابلة بدوّر عن الشركة: بتعمل إيه، وأهم منتجاتها، وفروعها أو مصانعها فين، وحجمها تقريبًا. مثلًا: [اسم الشركة] عندها [عدد] فروع/مصنع في [مكان]، وبتشتغل في [المجال]. أنا مهتم بيها لأن حجمها معناه إن الإداري فيها مش شكلي — فيه مستندات وإجراءات ومتابعة. ولو فيه حاجة جديدة عرفتها النهاردة، أكون عايز أفهمها أكتر.`,
+ ansEn:`Before the interview I look up what the company does, its main products, where its branches or plants are and roughly how big it is. For example, [company] has [number] branches or plants in [place] and works in [field]. I am interested because its size means administration is not decorative: there are documents, procedures and follow-up. And anything new I learned today, I would like to understand better.`,
+ pts:[['ذكرت معلومة حقيقية عن الشركة',3],['ربطتها بحاجتك',2],['سألت سؤال ذكي عن الشركة',2],['مقولتش كلام عام',1],['كنت صادق لو مش عارف حاجة',1],['مطولتش',1]],
+ tip:`اعرف ٣ معلومات قبل المقابلة: بتعمل إيه، فروعها فين، وحجمها. ولو مش عارف حاجة قول «مش عارف، ممكن توضح؟».`},
+
+{id:'s10', cat:'F', ar:`إيه توقعاتك للراتب؟`, en:`What are your salary expectations?`,
+ l1Ar:`بستهدف حوالي ١٢ ألف، ومرن حسب الحزمة: تأمين وبدلات ومواصلات. ولو عندكم نطاق معتمد للوظيفة أكون شاكر أعرفه.`,
+ l1En:`I am targeting around twelve thousand, flexible depending on the package: insurance, allowances and transport. If you have an approved range for the role I would be glad to hear it.`,
+ ansAr:`أنا مهتم بالوظيفة والاستقرار، ومتأكد إن الراتب هيكون مناسب لخبرة ١٣ سنة. لو عندكم نطاق معتمد للوظيفة أكون شاكر أعرفه، وأنا مرن في التأمين والبدلات والمواصلات. ولو لازم أقول رقم، بستهدف حوالي ١٢ ألف جنيه، والرقم ده مبني على شغلي الحالي وسوق الشركات الكبيرة في القاهرة. وأنا بفكر في الحزمة كلها مش الرقم لوحده.`,
+ ansEn:`I am interested in the role and the stability, and I am sure the salary will suit thirteen years of experience. If you have an approved range for the role I would be glad to hear it, and I am flexible on insurance, allowances and transport. If I must give a number, I am targeting around twelve thousand Egyptian pounds, based on my current job and the market for large companies in Cairo. And I look at the whole package, not only the number.`,
+ pts:[['سألت عن النطاق المعتمد',2],['ذكرت رقم واضح',2],['ربطت الرقم بالسوق والخبرة',2],['مرن على الحزمة',2],['مقولتش رقم أقل من السوق',1],['جاوبت بهدوء',1]],
+ tip:`رقم واحد + مرونة على الحزمة. متقولش «زي اللي بتدفعوه» — ده بيضعف موقفك.`},
+
+{id:'s11', cat:'F', ar:`تقدر تشتغل شفتات أو مواصلات بعيدة؟`, en:`Can you work shifts or a long commute?`,
+ l1Ar:`أيوه. أنا اتعودت على مواعيد غير ثابتة في أجرو سكيب، وعندي استعداد أظبط مواصلاتي لو المكان بعيد.`,
+ l1En:`Yes. I am used to non-fixed hours at Agro Scape, and I am ready to arrange my commute if the location is far.`,
+ ansAr:`أيوه، أنا اتعودت على مواعيد غير ثابتة. في أجرو سكيب شغلي بين الموقع والمكتب، وكنت بمشي على جدول المقاولين مش على ساعة ثابتة. الشفتات مش مشكلة عندي لو عرفت الجدول قبلها بأسبوع أقدر أظبط حياتي. والمواصلات البعيدة كمان مش عائق لو الفرق في الراتب أو في المسار يستاهل — بس بصراحة بحسبها قبل ما أوافق عشان أكون صادق معاكم.`,
+ ansEn:`Yes, I am used to non-fixed hours. At Agro Scape my work is split between site and office and I worked to the contractors' schedule, not a fixed clock. Shifts are fine if I know the schedule a week ahead so I can arrange my life. A long commute is also fine if the pay or the path justifies it, though honestly I calculate it before I agree so I am straight with you.`,
+ pts:[['جاوبت أيوه بوضوح',2],['ذكرت تجربة حقيقية بمواعيد غير ثابتة',2],['وضحت إيه اللي محتاجه (الجدول)',2],['كنت صادق عن حساب المواصلات',2],['مقولتش «مفيش مشكلة» من غير تفصيل',1],['جاوبت بهدوء',1]],
+ tip:`الصدق أحسن: «أيوه، بس محتاج أعرف الجدول». اللي بيقول «أيوه على طول» بيبان غير واقعي.`},
+
+{id:'s12', cat:'B', ar:`احكيلي عن مشكلة حليتها في الشغل.`, en:`Tell me about a problem you solved at work.`,
+ l1Ar:`مستخلص كان متأخر شهر ومحدش عارف هو واقف فين. رجعت للدورة كلها ورقة ورقة، ولقيت الاعتماد ناقص، وظبطته واتدفع في أسبوع.`,
+ l1En:`A certificate was a month late and nobody knew where it was stuck. I went through the whole cycle paper by paper, found a missing approval, fixed it, and it was paid within a week.`,
+ ansAr:`في أجرو سكيب، مستخلص مقاول كان واقف شهر ومحدش عارف هو عند مين. بدل ما أسأل الناس، مشيت الدورة من أولها: الكميات، أمر التشغيل، المراجعة، الاعتماد، ثم المالية. لقيت إن الاعتماد ناقص من جهة معينة. جهزت الورق اللي ناقص ورجعت بيه، وخدت التوقيع، واتدفع في أسبوع. وبعدها عملت شيت يبيّن كل مستخلص وواقف في أي مرحلة، فالمشكلة دي ماحصلتش تاني.`,
+ ansEn:`At Agro Scape a contractor's certificate was stuck for a month and nobody knew with whom. Instead of asking around, I walked the cycle from the start: quantities, work order, review, approval, then finance. I found an approval missing from one side. I prepared the missing papers, went back, got the signature, and it was paid within a week. Then I built a sheet showing every certificate and which stage it is at, so it did not happen again.`,
+ pts:[['مشكلة محددة مش كلام عام',2],['وضحت خطواتك بالترتيب',2],['ذكرت النتيجة',2],['قلت إيه اللي عملته عشان متتكررش',2],['مقولتش مشكلة شخصية',1],['جاوبت في دقيقة ونص',1]],
+ tip:`مشكلة → خطواتك → النتيجة → المنع. ومن غير أسماء ناس.`},
+
+{id:'s13', cat:'E', ar:`إزاي بتتعامل مع مدير صعب؟`, en:`How do you handle a difficult manager?`,
+ l1Ar:`بفهم هو عايز إيه بالظبط وبسلّمه في شكله، وبسأل عن أولوياته بدل ما أفترض. ولو فيه خلاف بطرحه بالأرقام مش بالمشاعر.`,
+ l1En:`I work out exactly what he wants and deliver it in his format, and I ask about priorities instead of assuming. If there is a disagreement I raise it with numbers, not feelings.`,
+ ansAr:`أول حاجة بحاول أفهم المدير ده عايز إيه: تقرير مختصر ولا مفصّل، إيميل ولا كلام. بسلّمه بالشكل اللي بيرتاح له، وده بيقلل الاحتكاك. تاني حاجة بأسأل عن الأولويات: «إيه الأهم النهاردة؟» بدل ما أفترض. ولو فيه خلاف على قرار، بطرحه بالأرقام والورق مش بالكلام: «الرقم ده مش مطابق، ممكن نراجع؟». ولو الموضوع كرر وأثر على الشغل، برفعه للمدير الأعلى بالطريقة الصح — مش بالشكوى.`,
+ ansEn:`First I try to understand what this manager wants: a short report or a detailed one, email or verbal. I deliver in his format, which reduces friction. Second I ask about priorities: "what matters most today?" instead of assuming. If we disagree on a decision, I raise it with numbers and paper, not talk: "this number does not match, can we review?" And if it repeats and affects the work, I escalate properly, not by complaining.`,
+ pts:[['فهمت أسلوب المدير مش شخصيته',2],['بنسّق الشكل اللي بيرتاح له',2],['سألت عن الأولويات',2],['خلاف بالأرقام مش بالمشاعر',2],['عرفت طريق التصعيد الصح',1],['مقولتش إنك بتشتكي',1]],
+ tip:`متوصفش مديرك بالوحش. اوصف إزاي بتتعامل مع الأسلوب.`},
+
+{id:'s14', cat:'D', ar:`إزاي بتشتغل جوه فريق؟`, en:`How do you work in a team?`,
+ l1Ar:`باخد الجزء بتاعي وبسلّمه في ميعاده، وبسأل اللي جنبي محتاج إيه، وبكتب أي اتفاق في إيميل عشان محدش ينسى.`,
+ l1En:`I take my part and deliver it on time, I ask the person next to me what they need, and I put any agreement in an email so nobody forgets.`,
+ ansAr:`أنا باخد الجزء بتاعي وبسلّمه في ميعاده — دي أول حاجة، لأن أي تأخير بيفضل ورا كل الفريق. بعدها بسأل اللي قبلي واللي بعدي محتاجين إيه مني، وبكتب أي اتفاق في إيميل أو واتساب عمل، عشان مفيش «محدش قال». ولو حد عنده ظرف، بساعد لو أقدر، بس بشرط إن شغلي مايتأخرش. أنا مريح في الفريق اللي بيمشي بالورق.`,
+ ansEn:`I take my part and deliver it on time, which matters most because any delay lands on the whole team. Then I ask the person before me and the person after me what they need from me, and I put any agreement in an email or work message so there is no "nobody told me". If someone has a situation I help where I can, as long as my own work does not slip. I am comfortable in a team that runs on paper.`,
+ pts:[['بسلّم الجزء بتاعي في ميعاده',2],['بسأل اللي قبلي واللي بعدي',2],['بكتب الاتفاقات',2],['بساعد بحدود',2],['مقولتش «بشتغل لوحدي أحسن»',1],['جاوبت بمثال',1]],
+ tip:`الفريق عندك = تسليم في ميعاد + ورق. متقولش «أنا بفضل أشتغل لوحدي».`},
+
+{id:'s15', cat:'A', ar:`عندك أسئلة ليّ؟`, en:`Do you have any questions for us?`,
+ l1Ar:`أيوه: الشكل اليومي للشغل إيه؟ وإيه أهم حاجة محتاجينها في أول ٣ شهور؟ وخطوات التقييم إيه؟`,
+ l1En:`Yes: what does the day-to-day look like? What matters most in the first three months? And how is performance evaluated?`,
+ ansAr:`أيوه، تلات أسئلة: أولًا الشكل اليومي للشغل إيه — تقارير أكتر ولا تنسيق ومتابعة؟ ثانيًا إيه أهم حاجة محتاجينها مني في أول ٣ شهور؟ ثالثًا إزاي بيتقيّم الشغل هنا، وإيه اللي بيخلي الواحد يكمل ويكبر؟ بسأل عشان أعرف أنا داخل على إيه، ومش عشان أختبركم.`,
+ ansEn:`Yes, three questions: first, what does the day-to-day look like, more reporting or more coordination and follow-up? Second, what matters most from me in the first three months? Third, how is performance evaluated here, and what makes someone stay and grow? I ask so I know what I am walking into, not to test you.`,
+ pts:[['سألت أسئلة حقيقية',3],['الأسئلة عن الشغل مش عن الراتب',2],['سألت عن أول ٣ شهور',2],['سألت عن التقييم والتطور',2],['مقولتش «مفيش أسئلة»',1]],
+ tip:`٣ أسئلة جاهزة في دماغك. «مفيش أسئلة» بتضيّع الانطباع.`},
+
+{id:'s16', cat:'F', ar:`إيه موقفك من الالتزام بمواعيد الشغل والغياب؟`, en:`How do you handle punctuality and absence?`,
+ l1Ar:`المواعيد عندي خط أحمر. ١٣ سنة وبوصل قبل معادي، ولو حصل ظرف ببلغ قبلها بوقت مش بعدها.`,
+ l1En:`Punctuality is a red line for me. Thirteen years and I arrive before my time, and if something happens I tell them in advance, not after.`,
+ ansAr:`المواعيد عندي خط أحمر. أنا في ١٣ سنة بوصل قبل معادي، ولو فيه ظرف ببلغ قبلها بوقت مش بعدها. الغياب بدون إبلاغ مش بيحصل مني، ولو مريض ببلغ في أول اليوم وببعت اللي محتاج. في أجرو سكيب أنا اللي بمشي على جدول المقاولين، فلو أنا اتأخرت الشغل كله بيتأخر — وده خلاني ألتزم أكتر.`,
+ ansEn:`Punctuality is a red line for me. In thirteen years I arrive before my time, and if something comes up I tell them in advance, not afterwards. Unexplained absence does not happen with me; if I am sick I report first thing and send whatever is needed. At Agro Scape I am the one running the contractors' schedule, so if I am late the whole job is late, which made me stricter about it.`,
+ pts:[['المواعيد خط أحمر بوضوح',2],['ذكرت سجل ١٣ سنة',2],['الإبلاغ المسبق',2],['ربطت الشغل بتأخيرك',2],['مقولتش «بجيب إجازات كتير»',1],['جاوبت بثقة',1]],
+ tip:`جاوب بموقف واضح ومثال. «ملتزم» لوحدها مش كفاية.`},
+
+{id:'s17', cat:'A', ar:`إنت متجوز وعندك ارتباطات — هتأثر على الشغل؟`, en:`You are married with commitments, will that affect the job?`,
+ l1Ar:`أيوه متجوز، وده خلاني ألتزم أكتر مش أقل. مسؤولياتي معروفة وبظبطها برا وقت الشغل.`,
+ l1En:`Yes I am married, and that made me more committed, not less. My responsibilities are known and I keep them outside work hours.`,
+ ansAr:`أيوه متجوز، وده خلاني ألتزم أكتر مش أقل — لأني عارف إن الشغل هو اللي بيعيش البيت. مسؤولياتي معروفة وبظبطها برا وقت الشغل، ولو فيه ظرف عائلي بظبطه بإجازة مش بتأخير. وأنا ساكن في الجيزة، فالمسافة محسوبة.`,
+ ansEn:`Yes I am married, and that made me more committed, not less, because I know the job is what supports the home. My responsibilities are known and I keep them outside work hours; if there is a family matter I arrange leave, not lateness. And I live in Giza, so I have the distance worked out.`,
+ pts:[['جاوبت بهدوء من غير توتر',2],['ربطت الالتزام بالمسؤولية',2],['وضحت إنك بتظبطها بإجازة',2],['ذكرت إن المسافة محسوبة',2],['مقولتش إن عيلتك مش هتأثر',1],['مطولتش',1]],
+ tip:`السؤال ده مش عن عيلتك — هو عن التزامك. جاوب في جملتين وقفل.`},
+
+{id:'s18', cat:'E', ar:`لو الشغل اتغير فجأة وطلبوا منك حاجة برا اختصاصك؟`, en:`If the work suddenly changes and they ask for something outside your scope?`,
+ l1Ar:`بعملها لو أقدر، وبقول بصراحة لو محتاجة حد متخصص. المهم الشغل مايقفش وأنا مبسيبش حاجة نصها.`,
+ l1En:`I do it if I can, and I say plainly if it needs a specialist. What matters is the work does not stop, and I do not leave things half done.`,
+ ansAr:`بقول أيوه لو أقدر أعملها، وبسأل عن الشكل المطلوب والميعاد. لو الحاجة محتاجة تخصص مش عندي، بقول بصراحة وأقترح مين يعملها، وأنا أظبط التنسيق. اللي مش بعمله إني أقول «أيوه» وأسيبها ناقصة. في أجرو سكيب حصل إني مسكت حاجات برا الوصف الوظيفي — المستخلصات والتوريدات — لأن الشغل كان محتاج حد، وأنا عملتها ونضفتها لملفي.`,
+ ansEn:`I say yes if I can do it, and I ask about the format and the deadline. If it needs a specialism I do not have, I say so plainly, suggest who can do it, and I handle the coordination. What I do not do is say yes and leave it half finished. At Agro Scape I took on work outside my job description, certificates and supplies, because the work needed someone, and I did it and added it to my file.`,
+ pts:[['قلت أيوه بشرط واضح',2],['بتسأل عن الشكل والميعاد',2],['بتعترف بحدودك',2],['بتقترح حل بديل',2],['مقولتش «ده مش شغلي»',1],['مقولتش «أيوه» من غير تفصيل',1]],
+ tip:`«أيوه بس محتاج أعرف الشكل والميعاد» أحسن من «أيوه» أو «ده مش شغلي».`},
+
+{id:'s19', cat:'D', ar:`إزاي بتتعامل مع عميل أو زميل غاضب؟`, en:`How do you handle an angry client or colleague?`,
+ l1Ar:`بسمعه للآخر من غير ما أقاطعه، وبعيد عليه اللي فهمته، وبعدين أقول الحل والوقت. الغضب بيقل لما يحس إنه اتسمع.`,
+ l1En:`I let him finish without interrupting, repeat back what I understood, then give the fix and the time. Anger drops once he feels heard.`,
+ ansAr:`بسمعه للآخر من غير ما أقاطعه، لأن المقاطعة بتزوّد الغضب. بعدها بقول له اللي فهمته: «يعني المشكلة إن كذا، صح؟» — وده لوحده بيهدّي كتير. بعد كده بدي حل واحد واضح وميعاد: «هحلها النهاردة الساعة كذا». ولو الحل مش في إيدي، بقول مين المسؤول وامتى هيرجع له. المهم مفيش «مش عارف» ولا وعود مش هتتحقق.`,
+ ansEn:`I let him finish without interrupting, because interrupting feeds the anger. Then I repeat back what I understood: "so the problem is X, right?", and that alone calms a lot. Then I give one clear fix and a time: "I will sort it today by such a time". If the fix is not in my hands, I say who owns it and when he will hear back. What matters is no "I don't know" and no promises that will not happen.`,
+ pts:[['سمعت للآخر',2],['أعدت اللي فهمته',2],['حل واحد وميعاد',2],['عرفت مين المسؤول لو مش في إيدك',2],['مقولتش إنك بترد عليه',1],['جاوبت بهدوء',1]],
+ tip:`اسمع → أعِد اللي فهمته → حل وميعاد. متوعدش بحاجة مش في إيدك.`},
+
+{id:'s20', cat:'C', ar:`إزاي بتضمن دقة الأرقام اللي بتطلعها؟`, en:`How do you make sure your numbers are accurate?`,
+ l1Ar:`بمطابقة المصدر، وبمراجعة الحركة، وبمقارنة الإجمالي مرتين بطرق مختلفة. ولو رقم مش منطقي بدور على سببه قبل ما أعدله.`,
+ l1En:`I match the source, check the movement, and reconcile the total two different ways. If a number does not make sense I find the cause before changing it.`,
+ ansAr:`أول حاجة المصدر: كل رقم في تقريري له ورقة أو ملف وراه. تاني حاجة براجع الحركة مش الرصيد بس: رصيد افتتاحي + إضافات − مصروف = الرصيد، ولو مش مطابق يبقى فيه حركة ناقصة. تالت حاجة بمطابقة الإجمالي بطريقتين: مرة بالجمع ومرة بالفرق. ولو رقم مش منطقي، مش بعدّله قبل ما أفهم سببه — «مش بعدّل رقم قبل ما أفهم الفرق».`,
+ ansEn:`First the source: every number in my report has a paper or a file behind it. Second I check the movement, not just the balance: opening plus additions minus issues equals the balance, and if it does not match there is a missing movement. Third I reconcile the total two ways: once by adding, once by difference. And if a number does not make sense I do not change it before I understand why: "I do not change a number before I understand the difference".`,
+ pts:[['كل رقم له مصدر',2],['مراجعة الحركة مش الرصيد بس',2],['مطابقة بطريقتين',2],['مش بتعدّل قبل ما تفهم',2],['مقولتش «براجع بصريًا»',1],['ذكرت مثال',1]],
+ tip:`قاعدة واحدة قوية: «مش بعدّل رقم قبل ما أفهم الفرق».`},
+
+{id:'s21', cat:'E', ar:`لو لقيت غلط في شغل حد تاني؟`, en:`What if you find a mistake in someone else's work?`,
+ l1Ar:`بقوله له لوحده الأول وبالورق، وأساعده يصلحه. لو متكرر أو خطير برفعه، بس بعد ما أكون قلت له.`,
+ l1En:`I tell him privately first, with the paper, and help fix it. If it repeats or is serious I escalate, but only after telling him.`,
+ ansAr:`بقوله له لوحده الأول، وبالورق: «الرقم ده مش مطابق، خلينا نشوفه مع بعض». مش بفضح حد قدام الفريق، لأن ده بيكسر الشغل. بساعده يصلح الغلط، وبكتب إيه اللي حصل في الملف. لو الغلط متكرر أو خطير — زي رقم في مستخلص أو تقرير للوزارة — برفعه للمدير بعد ما أكون قلت له، عشان محدش يتفاجئ.`,
+ ansEn:`I tell him privately first, with the paper: "this number does not match, let us look at it together". I do not expose anyone in front of the team, because that breaks the work. I help fix it and I write what happened in the file. If the mistake repeats or is serious, like a number in a certificate or a ministry report, I escalate after telling him, so nobody is surprised.`,
+ pts:[['بسيب النقاش لوحده',2],['بالورق مش بالكلام',2],['بساعد يصلح',2],['تصعيد بعد الإبلاغ',2],['مقولتش إنك بتفضحه',1],['وضحت الخطورة',1]],
+ tip:`لوحده → بالورق → مساعدة → تصعيد بعد الإبلاغ.`},
+
+{id:'s22', cat:'A', ar:`إيه اللي بيميّزك عن اللي في سنك؟`, en:`What sets you apart from people your age?`,
+ l1Ar:`إني اشتغلت في مجالات مختلفة — تقارير، تأمين، خدمة عملاء، ومستخلصات — وكل مرة بدأت من تحت واتعلمت. الخبرة دي مش موجودة عند حد في نفس السن بسهولة.`,
+ l1En:`That I worked across different fields: reporting, insurance, customer service and certificates, and each time I started at the bottom and learned. That range is not easy to find in someone my age.`,
+ ansAr:`إني اشتغلت في مجالات مختلفة: تقارير ودقة بيانات في eFinance، تأمين، خدمة عملاء، ومستخلصات ومقاولين في أجرو سكيب. كل مرة دخلت مجال جديد بدأت من تحت واتعلمت. يعني عندي خبرة إدارية ١٣ سنة بس مش في مكان واحد — عندي مرونة إني أفهم أي نظام بسرعة. وكمان أنا مستقر: مش بدور على تجربة، بدور على مكان أكمّل فيه.`,
+ ansEn:`That I have worked across different fields: reporting and data accuracy at eFinance, insurance, customer service, and certificates and contractors at Agro Scape. Each time I entered a new field I started from the bottom and learned. So I have thirteen years of administrative experience but not in one place, which gives me the flexibility to pick up any system quickly. And I am stable: I am not looking for an experiment, I am looking for somewhere to continue.`,
+ pts:[['ذكرت تنوع خبرتك كقوة',2],['وضحت إنك بدأت من تحت',2],['ربطت بالمرونة',2],['أكدت الاستقرار',2],['مقولتش كلام تفخيم',1],['جاوبت بثقة وهدوء',1]],
+ tip:`حوّل السن لخبرة وتنوع واستقرار. من غير تفخيم.`},
+
+{id:'s23', cat:'B', ar:`إيه أصعب قرار خدته في شغلك؟`, en:`What is the hardest decision you made at work?`,
+ l1Ar:`إني أوقف اعتماد مستخلص فيه فرق، وأرجّعه للمراجعة وأنا عارف إن ده هيأخر الدفع. بس الرقم كان غلط.`,
+ l1En:`Stopping a certificate approval that had a variance and sending it back for review, knowing it would delay payment. But the number was wrong.`,
+ ansAr:`في أجرو سكيب، مستخلص جه للاعتماد وفيه فرق في الكميات. القرار السهل إني أعتمده وأمشي، والقرار الصح إني أوقفه. وقفته ورجّعته للمراجعة، وده أخّر الدفع أسبوع، وقعدت مع المقاول أشرح له ليه. القرار كان صعب لأني عارف إنه هيزعّل ناس، بس الرقم كان غلط ولو عديته كان هيتكرر.`,
+ ansEn:`At Agro Scape a certificate came for approval with a variance in quantities. The easy decision was to approve and move on, the right one was to stop it. I stopped it and sent it back for review, which delayed payment by a week, and I sat with the contractor to explain why. It was hard because I knew it would upset people, but the number was wrong and letting it pass would make it repeat.`,
+ pts:[['قرار حقيقي مش قصة عامة',2],['وضحت البديل السهل',2],['وضحت ليه اخترت الصح',2],['ذكرت النتيجة والعلاقة',2],['مقولتش إنك ندمان',1],['جاوبت في دقيقة',1]],
+ tip:`قرار + بديل سهل + ليه اخترت الصح + النتيجة.`},
+
+{id:'s24', cat:'D', ar:`إزاي بتنظّم شغلك لما يكون عندك حاجات كتير في نفس الوقت؟`, en:`How do you organise work when everything lands at once?`,
+ l1Ar:`بكتب كل حاجة في ورقة، وأحدد اللي له ميعاد، وبعمل الصعب بدري. وبقول للمدير لو فيه حاجة هتتأخر.`,
+ l1En:`I write everything on one page, mark what has a deadline, do the hard one early, and tell the manager if something will slip.`,
+ ansAr:`بكتب كل حاجة في ورقة واحدة في أول اليوم: الطلبات، الميعاد، ومين مستنيها. بعدها بحدد اللي له ميعاد نهاري، وبعمل الحاجة الصعبة بدري وأنا فايق. الحاجات اللي مش مستعجلة بتستنى في نفس اللستة. ولو حسيت إن حاجة مش هتلحق، ببلغ المدير بدري وأقترح ترتيب بديل — مش بستنى لحد ما تتأخر.`,
+ ansEn:`I write everything on one page at the start of the day: the request, the deadline and who is waiting. Then I mark what has a same-day deadline and do the hard item early while I am fresh. Non-urgent items wait on the same list. If I sense something will not make it, I tell the manager early and suggest a different order, rather than waiting until it slips.`,
+ pts:[['لستة واحدة وواضحة',2],['بترتب بالميعاد',2],['الصعب بدري',2],['بتبلّغ بدري',2],['مقولتش «بشتغل تحت الضغط» بس',1],['ذكرت مثال',1]],
+ tip:`لستة + ميعاد + الصعب بدري + بلاغ بدري.`},
+
+{id:'s25', cat:'F', ar:`لو الشركة طلبت منك توقّع إقرار أو عقد، إيه اللي بتتأكد منه؟`, en:`If the company asks you to sign a contract or an acknowledgement, what do you check?`,
+ l1Ar:`الوظيفة والمهام، الراتب وطريقة الحساب، مدة التجربة، المواعيد، والإجازات. وباخد نسخة موقّعة.`,
+ l1En:`The role and duties, the salary and how it is calculated, the probation period, the hours and the leave. And I take a signed copy.`,
+ ansAr:`بقرأ الوظيفة والمهام الحقيقية، والراتب وطريقة حسابه (إجمالي ولا صافي)، ومدة التجربة، ومواعيد الشغل، والإجازات، وشروط الإنهاء. وبسأل عن الحاجات الغامضة قبل ما أوقّع. وباخد نسخة موقّعة من الطرفين. ده مش تشكيك — ده عشان ميبقاش فيه خلاف بعدين، وأنا شخص بيمشي بالورق.`,
+ ansEn:`I read the actual role and duties, the salary and how it is calculated (gross or net), the probation period, the working hours, the leave and the termination terms. I ask about anything vague before signing, and I take a signed copy from both sides. This is not suspicion, it is so there is no dispute later, and I am a person who runs on paper.`,
+ pts:[['قرأت المهام والراتب',2],['طريقة الحساب إجمالي/صافي',2],['التجربة والمواعيد',2],['أخدت نسخة موقّعة',2],['سألت عن الغامض قبل التوقيع',1],['مقولتش إنك بتشك',1]],
+ tip:`ده سؤال بيثبت نضج. متقولش «أنا بوقّع على طول».`},
+
+{id:'s26', cat:'A', ar:`إيه اللي بيخليك تصحى الصبح وتيجي الشغل؟`, en:`What gets you up in the morning for work?`,
+ l1Ar:`إن الشغل يخلص في ميعاده والورق يبقى سليم. بحب أشوف الملف مقفول — ده اللي بيريّحني.`,
+ l1En:`Getting the work done on time with clean paperwork. I like seeing a file closed, that is what settles me.`,
+ ansAr:`بحب أشوف الشغل مقفول: الملف مظبوط، الرقم مطابق، واللي مستني خد حاجته. لما الملف يبقى مقفول بحس إن اليوم عدى بحاجة. وكمان أنا بشتغل عشان بيتي، وده لوحده سبب كفاية إني أجي بدري وأعمل شغلي صح.`,
+ ansEn:`I like seeing work closed: the file right, the number matching, and whoever is waiting has what they need. When a file closes I feel the day counted. And I work for my home, which is reason enough to arrive early and do the job properly.`,
+ pts:[['جاوبت بحاجة حقيقية مش شعارات',2],['ربطت بإقفال الشغل والورق',2],['ذكرت المسؤولية',2],['مقولتش «الشغف» من غير مثال',2],['جاوبت بصدق',1],['مطولتش',1]],
+ tip:`مقولش «الشغف». قول حاجة ملموسة بتحصل في شغلك.`},
+
+{id:'s27', cat:'E', ar:`لو مديرك طلب منك حاجة غلط؟`, en:`What if your manager asks you to do something wrong?`,
+ l1Ar:`بقول له بصراحة إن ده مخالف وأشرح ليه، وبقترح البديل الصح. ولو أصر، بكتب اعتراضي وبمشي باللي أقدر أعمله بشكل سليم.`,
+ l1En:`I tell him plainly that it is wrong and why, and I suggest the right alternative. If he insists, I put my objection in writing and do only what I can do properly.`,
+ ansAr:`بقول له في وقته وبصراحة: «الحاجة دي مش صح، والسبب كذا»، وبقترح بديل. لو الموضوع إداري زي رقم في تقرير، بشرح إن الرقم لو خرج غلط هيضر الشغل وهيضرنا. ولو أصر، بكتب اعتراضي في إيميل وأحفظه، وبعمل الجزء اللي أقدر أعمله بشكل سليم. أنا مش برفض الأوامر، بس مش بوقّع على حاجة غلط.`,
+ ansEn:`I tell him at the time and plainly: "this is not right, and here is why", and I suggest an alternative. If it is something administrative like a number in a report, I explain that a wrong number will hurt the work and us. If he insists, I put my objection in an email and keep it, and I do the part I can do properly. I am not refusing orders, but I do not sign off on something wrong.`,
+ pts:[['قلت لأ في وقتها باحترام',2],['شرحت السبب',2],['اقترحت بديل',2],['كتبت اعتراضك',2],['مقولتش إنك بتنفّذ أي حاجة',1],['مقولتش إنك بتتحدى المدير',1]],
+ tip:`«بقول لأ باحترام وبكتب اعتراضي» — ده النضج اللي بيدوروا عليه.`},
+
+{id:'s28', cat:'B', ar:`إيه اللي اتعلمته من وظيفة مشيت منها؟`, en:`What did you learn from a job you left?`,
+ l1Ar:`اتعلمت إن الشغل من غير ورق مبيتعرفش. في eFinance اتعلمت إن كل رقم لازم يكون له مصدر تقدر ترجع له.`,
+ l1En:`I learned that work without paper cannot be tracked. At eFinance I learned every number needs a source you can go back to.`,
+ ansAr:`من eFinance اتعلمت إن كل رقم لازم يكون له مصدر: لو حد سألني بعد شهر منين الرقم ده، لازم أفتح الورقة وأوريه. ومن أجرو سكيب اتعلمت إن المتابعة أهم من الشكوى: بدل ما أقول «المقاول اتأخر»، بكتب الميعاد وأتابعه. والحاجتين دول مش بيسيبوني في أي شغل.`,
+ ansEn:`From eFinance I learned every number needs a source: if someone asks me a month later where it came from, I have to open the paper and show it. From Agro Scape I learned follow-up beats complaining: instead of saying "the contractor is late", I write the date and follow it. Those two things do not leave me in any job.`,
+ pts:[['اتعلمت حاجة محددة',3],['ربطتها بشغلك',2],['مقولتش كلام وحش عن الوظيفة',2],['وضحت إزاي بتطبقها',2],['مقولتش «اتعلمت أصبر»',1]],
+ tip:`درس محدد + إزاي بتطبقه. ومتقولش حاجة وحشة عن الشركة اللي مشيت منها.`},
+
+{id:'s29', cat:'D', ar:`إزاي بتتعامل مع زميل مش بيسلّم شغله في الميعاد؟`, en:`How do you handle a colleague who does not deliver on time?`,
+ l1Ar:`بسأله الأول هو واقف فين، وبعرض أساعده. لو كرر، بكتب الميعاد في إيميل وبلّغ المدير بالوقت مش بالشكوى.`,
+ l1En:`I ask him first where he is stuck and offer help. If it repeats, I put the deadline in an email and tell the manager with facts, not complaints.`,
+ ansAr:`بسأله الأول: «إنت واقف فين؟ محتاج حاجة مني؟» — أحيانًا الحاجة بتبقى بسيطة. لو الموضوع متكرر، بكتب الميعاد في إيميل أو رسالة عمل، وأتابع قبل الميعاد بيوم. لو لسه، ببلّغ المدير بالوقت والأثر: «الشغل هيقف يوم كذا لأن الجزء ده لسه»، من غير ما أقول إنه مهمل. الهدف الشغل يمشي، مش حد يتحاسب.`,
+ ansEn:`I ask him first: "where are you stuck, do you need anything from me?", because sometimes it is simple. If it repeats, I put the deadline in an email or work message and follow up a day before. If it is still late, I tell the manager with the date and the impact: "the work stops on this date because this part is not in", without saying he is careless. The goal is the work moving, not someone being blamed.`,
+ pts:[['سألت الأول وعرضت مساعدة',2],['حطيت الميعاد في إيميل',2],['تابعت قبل الميعاد',2],['بلّغت بالوقت والأثر',2],['مقولتش إنك بتشكيه',1],['وضحت هدفك',1]],
+ tip:`اسأل → إيميل → تابع → بلّغ بالوقت والأثر. مش شكوى.`},
+
+{id:'s30', cat:'A', ar:`كلمة أخيرة قبل ما نقفل المقابلة؟`, en:`Any last word before we close?`,
+ l1Ar:`أنا جاهز أبدأ، ومحتاج بس أعرف الشكل اللي بتحبوه في التقارير. شكرًا على وقتك.`,
+ l1En:`I am ready to start, and I only need to know the format you like for reports. Thank you for your time.`,
+ ansAr:`شكرًا على وقتك. أنا جاهز أبدأ في أقرب وقت، وأنا متأكد إني هقدر أمسك الملف من أول أسبوع لأن الشغل ده عملته قبل كده. محتاج بس أعرف الشكل اللي بتحبوه في التقارير والمتابعة، وأنا أظبط نفسي عليه. ولو فيه أي حاجة ناقصة في الورق، أبعتها في نفس اليوم.`,
+ ansEn:`Thank you for your time. I am ready to start at the earliest, and I am confident I can take the file over from the first week because I have done this work before. I only need to know the format you like for reports and follow-up, and I will match it. And if anything is missing from my papers, I will send it the same day.`,
+ pts:[['شكرت واختصرت',2],['أكدت الجاهزية',2],['ربطت بخبرتك',2],['سألت سؤال عملي',2],['مقولتش كلام طويل',1],['قفلت بثقة',1]],
+ tip:`جملتين وخلاص: شكرًا + جاهز + سؤال عملي.`}
+];
+Q_ACCEPT_STD.forEach(function(x){
+  x.sec='all'; x.size='all'; x.jobs=x.jobs||['admin','purchasing','stores','data','hr','cs','sales'];
+  x.accept='std';
+  QUESTIONS_ALL.push(x);
+});
+
+/* mieo Interview v6.0 — باكچ القبول: أسئلة الضغط والمصايد (١٥) + الرفض المهذب (٦) */
+const Q_ACCEPT_PRESSURE=[
+{id:'tp1', cat:'E', ar:`إنت كبير في السن على الوظيفة دي.`, en:`You are too old for this role.`,
+ l1Ar:`فاهم وجهة نظرك. أنا ١٣ سنة خبرة، وده معناه إني همسك الشغل من أول أسبوع من غير تدريب، وبقى مستقر — مش بدور على تجربة.`,
+ l1En:`I understand your point. I have thirteen years of experience, which means I take the work over in the first week with no training, and I am settled, not experimenting.`,
+ ansAr:`فاهم وجهة نظرك، وده سؤال منطقي لو الوظيفة محتاجة طاقة بدنية أو تدريب طويل. بس أنا شايفها ميزة: ١٣ سنة خبرة إدارية معناه إني همسك الملف من أول أسبوع، ومش هحتاج حد يعلّمني الأساسيات، وده بيوفر وقت وفLوس. وأنا مستقر — بدور على مكان أكمّل فيه ٥ و١٠ سنين، مش مكان أجرّب فيه. لو الشركة محتاجة حد يفضل معاها، السن ده في صالحي.`,
+ ansEn:`I understand your point, and it is a fair question if the role needs physical energy or long training. But I see it as an advantage: thirteen years of administrative experience means I take the file over in the first week, nobody needs to teach me the basics, and that saves time and money. And I am settled: I am looking for a place to continue for five or ten years, not to experiment. If the company needs someone who stays, my age works for you.`,
+ pts:[['مغضبتش ولا دافعت عن نفسك',2],['حوّلت السن لميزة بالدليل',2],['ذكرت توفير الوقت والتدريب',2],['أكدت الاستقرار',2],['مقولتش «أنا لسه شباب»',1],['جاوبت بهدوء',1]],
+ tip:`بيختبروا ثقتك وثباتك. متقولش «أنا لسه صغير» ولا تزعل — حوّلها لميزة بالدليل.`},
+
+{id:'tp2', cat:'E', ar:`إحنا محتاجين حد أرخص من كده.`, en:`We need someone cheaper than that.`,
+ l1Ar:`فاهم إن الميزانية ليها سقف. أنا مرن على الحزمة، ولو الرقم مختلف خلينا نتكلم في الإجمالي مش في الرقم لوحده.`,
+ l1En:`I understand budgets have a ceiling. I am flexible on the package, and if the number differs let us talk about the total, not the number alone.`,
+ ansAr:`فاهم إن الميزانية ليها سقف، ومش عايز أضيع وقتك. أنا مرن على الحزمة: التأمين والبدلات والمواصلات بتفرق في الإجمالي. لو الرقم اللي في دماغكم أقل، خلينا نتكلم في الإجمالي وفي مراجعة بعد التجربة — أنا مش بدور على أعلى رقم، بدور على رقم عادل مع استقرار.`,
+ ansEn:`I understand budgets have a ceiling and I do not want to waste your time. I am flexible on the package: insurance, allowances and transport change the total. If the number you have in mind is lower, let us talk about the total and about a review after probation. I am not after the highest number, I am after a fair number with stability.`,
+ pts:[['مغضبتش ولا بالغت',2],['مرن على الحزمة',2],['فتحت باب التفاوض في الإجمالي',2],['ذكرت مراجعة بعد التجربة',2],['مقولتش رقم أقل على طول',1],['حفظت كرامتك',1]],
+ tip:`مبتنزلش على طول ومبتقفلش الباب. «مرن على الحزمة + مراجعة بعد التجربة».`},
+
+{id:'tp3', cat:'E', ar:`إنجليزيتك ضعيفة.`, en:`Your English is weak.`,
+ l1Ar:`صح، مستواي متوسط. بستخدمه في التقارير والإيميلات، وبتدرب كل يوم. ولو الشغل محتاج مستوى أعلى، أنا مستعد أشتغل عليه بجدول.`,
+ l1En:`True, my level is intermediate. I use it for reports and emails and I practise daily. If the job needs a higher level, I am ready to work on it on a schedule.`,
+ ansAr:`صح، مستواي متوسط ومش هقول غير كده. بستخدمه في التقارير والإيميلات، وبقرأ وبتدرب كل يوم. اللي بعمله إني مش بسيب الحاجة ناقصة: بكتب الإيميل وأراجعه، وبستخدم قوالب جاهزة للصياغة الرسمية. ولو الشغل هنا محتاج مستوى أعلى، أنا مستعد آخد كورس بجدول وأوريك تقدمي بعد شهرين.`,
+ ansEn:`True, my level is intermediate and I will not claim otherwise. I use it for reports and emails, and I read and practise daily. What I do is not leave it there: I draft the email and review it, and I use ready templates for formal wording. If the job here needs a higher level, I am ready to take a course on a schedule and show you my progress in two months.`,
+ pts:[['اعترفت من غير ما تنكسر',2],['وضحت إزاي بتستخدمه',2],['عندك خطة تحسين بجدول',2],['ربطت باحتياج الشغل',2],['مقولتش «إنجليزيتي كويسة» وانت مش واثق',1],['مقولتش إنك مش محتاجه',1]],
+ tip:`الاعتراف + خطة بجدول = ثقة. الإنكار بيخسّرك المصداقية.`},
+
+{id:'tp4', cat:'E', ar:`فيه فجوة في الـCV بتاعك — إيه اللي حصل؟`, en:`There is a gap in your CV, what happened?`,
+ l1Ar:`مفيش فجوة حقيقية. بين الوظايف كنت بشتغل فريلانس في الطباعة والاستيكرز، وكنت بدور على شغل ثابت في نفس الوقت.`,
+ l1En:`There is no real gap. Between jobs I was doing freelance printing and stickers work while looking for a permanent role.`,
+ ansAr:`مفيش فجوة بالمعنى اللي بيقلق: بين eFinance والوظايف اللي بعدها كنت بشتغل فريلانس مشرف مبيعات في الطباعة والاستيكرز مع W&A وHMK، وده مستمر معايا لحد دلوقتي. اللي حصل إني كنت بدور على شغل ثابت في نفس الوقت، ومش بقبل أول حاجة تيجي — بدور على مكان أكمّل فيه. والفريلانس ده خلاني أكسب مهارة التعامل مع العملاء والأسعار.`,
+ ansEn:`There is no gap in the worrying sense: between eFinance and the roles after it I was doing freelance sales supervision in printing and stickers with W&A and HMK, and that continues today. What happened is that I was looking for a permanent role at the same time, and I do not take the first thing that comes: I look for somewhere to continue. The freelance work gave me client handling and pricing skills.`,
+ pts:[['وضحت الفجوة بحقيقة',2],['ذكرت الشغل الفريلانس',2],['مقولتش إنك كنت قاعد',2],['ربطت الفترة بمهارة',2],['مقولتش أسباب شخصية غامضة',1],['جاوبت بهدوء',1]],
+ tip:`أي فترة لازم يكون فيها شغل أو تعلم. «كنت قاعد» أسوأ إجابة.`},
+
+{id:'tp5', cat:'E', ar:`(المقابل يسكت ومش بيقول حاجة)`, en:`(The interviewer goes silent and says nothing)`,
+ l1Ar:`أستنى ثانية بهدوء، وبعدين أسأل: «تحب أوضح حاجة معينة؟» — مش بحشي الكلام.`,
+ l1En:`I wait a moment calmly, then ask: "would you like me to explain a specific part?" I do not fill the silence with talk.`,
+ ansAr:`بستنى ثانية أو اتنين بهدوء، وبعدين بسأل سؤال: «تحب أوضح حاجة معينة في الإجابة؟» أو «فيه نقطة تحب أتكلم عنها أكتر؟». الصمت مش هحشيه بكلام كتير — لأن الكلام الزيادة بيكشف قلق. أنا مرتاح مع الصمت، وبستخدمه إني أسمع.`,
+ ansEn:`I wait a moment or two calmly, then ask a question: "would you like me to explain a specific part of the answer?" or "is there a point you want me to expand on?". I do not fill the silence with talk, because extra talk shows nerves. I am comfortable with silence and I use it to listen.`,
+ pts:[['مسيبتش الصمت يلخبطك',3],['سألت سؤال بدل الحشو',3],['مقولتش كلام زيادة',2],['حافظت على هدوءك',1],['مقولتش إنك بتتكلم عشان تملأ الوقت',1]],
+ tip:`الصمت بيفحص ثقتك. استنى ثانية، وبعدها سؤال — مش كلام كتير.`},
+
+{id:'tp6', cat:'E', ar:`أنا مش مقتنع بكلامك — ده مش صح.`, en:`I am not convinced, that is not right.`,
+ l1Ar:`ممكن أكون شفت الحاجة من ناحية تانية. تحب أشرح اللي أنا شوفته بالتفصيل، ولو أنا غلطان أعدّله؟`,
+ l1En:`I may have seen it from a different side. Would you like me to explain what I saw in detail, and if I am wrong I will correct it?`,
+ ansAr:`ممكن أكون شفت الحاجة من ناحية تانية، وأنا مش متمسك برأيي لو الأرقام بتقول غير كده. تحب أشرح اللي أنا شوفته خطوة خطوة؟ ولو بعد الشرح طلع إنك صح، أنا بعدّل وأشكرك — أنا مش داخل أتناقش، أنا داخل أفهم.`,
+ ansEn:`I may have seen it from a different side, and I am not attached to my view if the numbers say otherwise. Would you like me to explain what I saw step by step? And if after that you are right, I correct it and thank you. I am not here to argue, I am here to understand.`,
+ pts:[['ماخدتهاش كإهانة',3],['عرضت تشرح بالتفصيل',2],['فتحت باب إنك تغلط',2],['مقولتش «لأ أنا صح»',1],['حافظت على هدوءك',2]],
+ tip:`«ممكن أكون شفتها من ناحية تانية» بتفك أي موقف. العناد بيخسّرك.`},
+
+{id:'tp7', cat:'E', ar:`(المقابل بيقاطعك كل ما تتكلم)`, en:`(The interviewer keeps interrupting you)`,
+ l1Ar:`بسكت وأسمعه للآخر، وبعدين أقول: «أكمل النقطة اللي كنت فيها؟» بجملة واحدة قصيرة.`,
+ l1En:`I stop and let him finish, then say: "shall I finish the point I was on?" in one short sentence.`,
+ ansAr:`بسكت وأسمعه للآخر — المقاطعة مش هتتحل بالمقاطعة. بعدين بقول جملة قصيرة: «أكمل النقطة اللي كنت فيها؟» أو «خليني أجاوب الجزء اللي سألته». وبحاول أجاوب في جملتين على قد السؤال، لأن المقاطعة أحيانًا معناها إن الإجابة طويلة.`,
+ ansEn:`I stop and let him finish; interrupting back does not solve it. Then I say one short sentence: "shall I finish the point I was on?" or "let me answer the part you asked". And I try to answer in two sentences, because interrupting sometimes means the answer is too long.`,
+ pts:[['مسيبتش المقاطعة تستفزك',2],['سكت وأسمع',2],['جملة قصيرة للعودة',2],['قصّرت الإجابة',2],['مقولتش إنك زعلت',1],['حافظت على الهدوء',1]],
+ tip:`اسكت → اسمع → جملة قصيرة → إجابة أقصر. المقاطعة غالبًا معناها إنك بتطول.`},
+
+{id:'tp8', cat:'E', ar:`إيه أسوأ حاجة في مديرك القديم؟`, en:`What was the worst thing about your previous manager?`,
+ l1Ar:`مش هتكلم عن حد بالوحش. اللي أقدر أقوله إني اتعلمت إني أكتب الاتفاقات في إيميل عشان ميبقاش فيه لبس.`,
+ l1En:`I will not speak badly of anyone. What I can say is that I learned to put agreements in an email so there is no ambiguity.`,
+ ansAr:`مش هتكلم عن حد بالوحش — دي حاجة مش بعملها، وكمان مش عادل. اللي أقدر أقوله إني اتعلمت من كل تجربة حاجة: إن الاتفاقات تتكتب في إيميل، وإن الأولويات تتسأل من الأول. لو فيه خلاف كان على ترتيب الأولويات، وده اتحل بالورق.`,
+ ansEn:`I will not speak badly of anyone; I do not do that, and it would not be fair. What I can say is that I learned something from every experience: put agreements in an email, and ask about priorities up front. Where there was disagreement it was about the order of priorities, and that was solved with paper.`,
+ pts:[['مقولتش كلام وحش',3],['حولت لدرس اتعلمته',3],['وضحت إن الخلاف إداري مش شخصي',2],['مقولتش «كلهم كويسين» بشكل مصطنع',1],['قفلت بسرعة',1]],
+ tip:`مصيدة. أي كلام وحش بيرجع عليك. حوّلها لدرس.`},
+
+{id:'tp9', cat:'E', ar:`لو قلنا لك ٨ آلاف وهتشتغل شغل أكتر؟`, en:`What if we said eight thousand and more work?`,
+ l1Ar:`الشغل الأكتر مش مشكلة لو واضح. بس ٨ آلاف أقل من اللي أنا فيه دلوقتي، فمحتاج نشوف الحزمة والمسار.`,
+ l1En:`More work is fine if it is clear. But eight thousand is below what I am on now, so we need to look at the package and the path.`,
+ ansAr:`الشغل الأكتر مش مشكلة لو مكتوب وواضح، أنا اتعودت على ده. بس ٨ آلاف أقل من اللي أنا فيه دلوقتي، ومش منطقي إني أنزل بمستواي. خلينا نتكلم في الإجمالي: تأمين وبدلات ومواصلات ومراجعة بعد ٣ شهور. لو الحزمة كلها منطقية، أنا مستعد أتناقش.`,
+ ansEn:`More work is fine if it is written and clear; I am used to that. But eight thousand is below what I am on now, and it does not make sense for me to step down. Let us talk about the total: insurance, allowances, transport and a review after three months. If the whole package makes sense, I am open to discussing it.`,
+ pts:[['مرن على الشغل الأكتر',2],['رفض النزول بمستواه',2],['فتح باب الإجمالي',2],['طلب مراجعة بعد ٣ شهور',2],['مغضبتش',1],['مقولتش «موافق» على طول',1]],
+ tip:`الشغل الأكتر مقبول، النزول في المستوى لأ. حوّل النقاش للإجمالي.`},
+
+{id:'tp10', cat:'E', ar:`إنت مش متأكد من قرارك — شكلك مش جاهز.`, en:`You do not seem sure — you do not look ready.`,
+ l1Ar:`أنا جاهز، وممكن أبان هادي بس ده مش تردد. عندي أسئلة عملية عن الشغل عشان أدخل وأنا فاهم.`,
+ l1En:`I am ready; I may look calm but that is not hesitation. I have practical questions about the job so I start with a clear picture.`,
+ ansAr:`أنا جاهز، وممكن أبان هادي — بس الهدوء مش تردد. أنا راجل بيمشي بالورق، فبسأل أسئلة عملية عن الشكل اليومي وعن أول ٣ شهور، عشان أدخل وأنا فاهم مش أستكشف وأنا شغال. لو فيه نقطة معينة شايف إني مش واضح فيها، قوللي وأنا أوضحها.`,
+ ansEn:`I am ready, and I may look calm, but calm is not hesitation. I am a paperwork person, so I ask practical questions about the day-to-day and the first three months, so I start with a clear picture instead of discovering things on the job. If there is a specific point where I am unclear, tell me and I will explain.`,
+ pts:[['أكدت جاهزيتك بثقة',2],['فرّقت بين الهدوء والتردد',2],['وضحت ليه بتسأل',2],['طلبت توضيح محدد',2],['مقولتش إنك متوتر',1],['مطولتش',1]],
+ tip:`الهدوء مش ضعف. قول إنك جاهز واشرح ليه بتسأل.`},
+
+{id:'tp11', cat:'E', ar:`ليه عندك ٥ وظايف في ٥ سنين؟`, en:`Why five jobs in five years?`,
+ l1Ar:`مش ٥ وظايف دائمة. فيه فريلانس جانبي مستمر، وفيه وظايف مؤقتة. أنا بدور على استقرار، وده سبب تقديمي هنا.`,
+ l1En:`Not five permanent jobs. Some of it is ongoing freelance and some were temporary. I am looking for stability, which is why I am applying here.`,
+ ansAr:`لازم أوضح الصورة: مش ٥ وظايف دائمة. فيه فريلانس مستمر معايا من سنين (W&A وHMK في الطباعة والاستيكرز)، وفيه وظايف كانت مؤقتة أو مشروع خلص. أنا عمري ما مشيت من غير سبب واضح. واللي خلاني أقدم هنا إني بدور على استقرار ومسار — مش على تجربة جديدة.`,
+ ansEn:`Let me be clear: it is not five permanent jobs. Some is freelance that has been with me for years (W&A and HMK in printing and stickers), and some were temporary roles or a project that ended. I never left without a clear reason. What brought me here is that I am looking for stability and a path, not a new experiment.`,
+ pts:[['وضحت الصورة بدقة',2],['فرّقت بين الفريلانس والدائم',2],['مقولتش إنك مشيت كتير',2],['ربطت بالاستقرار',2],['مقولتش أسباب سلبية',1],['جاوبت بهدوء',1]],
+ tip:`فكّك الرقم: فريلانس + مؤقت + مشروع خلص. واربطه بسبب تقديمك.`},
+
+{id:'tp12', cat:'E', ar:`لو مكانش عندنا وظيفة تناسبك، تقبل أي وظيفة تانية؟`, en:`If we do not have a role that fits, would you take any job?`,
+ l1Ar:`بسأل الأول إيه الوظيفة وشكلها. أنا مش برفض حاجة من الأول، بس مش هقبل حاجة مش هعرف أنجح فيها.`,
+ l1En:`First I ask what the role is. I do not refuse anything up front, but I will not take something I cannot succeed in.`,
+ ansAr:`بسأل الأول: الوظيفة إيه وشكلها إيه، وأنا هعمل فيها إيه. أنا مش برفض من الأول — أنا اشتغلت في مجالات مختلفة وبدأت من تحت كل مرة. بس مش هقبل حاجة عارف إني مش هنجح فيها، لأن ده هيضرني ويضر الشركة. لو الوظيفة قريبة من خبرتي، أنا جاهز.`,
+ ansEn:`First I ask what the role is and what I would be doing. I do not refuse up front; I have worked across fields and started from the bottom each time. But I will not take something I know I cannot succeed in, because that hurts me and the company. If it is close to my experience, I am ready.`,
+ pts:[['سألت عن الوظيفة الأول',2],['مقولتش «أي حاجة» على طول',2],['فتحت باب المرونة',2],['وضحت إنك بتحمي الشغل',2],['مقولتش «لأ» من غير سؤال',1],['جاوبت بهدوء',1]],
+ tip:`«أي حاجة» بتضعف قيمتك. اسأل الأول، وبعدين قرر.`},
+
+{id:'tp13', cat:'E', ar:`إنت متأخر عن ٩ صباحًا — إيه اللي هيحصل؟`, en:`You are late for a 9am start, what happens?`,
+ l1Ar:`مش بتأخر. ولو حصل ظرف ببلغ قبلها بوقت، ومش بستنى حد يسألني. والمواعيد عندي جزء من الشغل.`,
+ l1En:`I am not late. If something happens I report it in advance and I do not wait to be asked. Punctuality is part of the job.`,
+ ansAr:`مش بتأخر، ودي حاجة ١٣ سنة على نفس الحال. لو حصل ظرف طارئ، ببلغ قبل الميعاد بوقت مش بعده، وبقول السبب والوقت اللي هوصل فيه. وأنا عارف إن التأخير في الإداري بيعطّل ناس تانية، فمش بسمح بيه لنفسي.`,
+ ansEn:`I am not late, and that has been the case for thirteen years. If something urgent happens I report it before the time, not after, with the reason and when I will arrive. I know lateness in administration holds other people up, so I do not allow it in myself.`,
+ pts:[['جاوبت بثقة من غير تبرير',3],['ذكرت الإبلاغ المسبق',2],['وضحت الأثر على الفريق',2],['مقولتش «أحيانًا بتأخر»',2],['جاوبت في جملتين',1]],
+ tip:`«مش بتأخر» + «ببلغ قبلها» — جملتين وخلاص.`},
+
+{id:'tp14', cat:'E', ar:`إحنا بنشتغل ٦ أيام وبنطلب ساعات إضافية — تقدر؟`, en:`We work six days and ask for overtime, can you?`,
+ l1Ar:`أيوه أقدر، بس بحب أعرف الشكل قبلها: الإضافي كام مرة في الشهر ومحسوب إزاي. أنا مش هربان من الشغل.`,
+ l1En:`Yes I can, but I like to know the shape up front: how often overtime is and how it is counted. I am not running from work.`,
+ ansAr:`أيوه أقدر — أنا اشتغلت ٦ أيام وساعات إضافية قبل كده، وفي أجرو سكيب الشغل كان بيمتد. اللي بحب أعرفه قبلها: الإضافي كام مرة في الشهر تقريبًا، ومحسوب إزاي، وإيه الحالات الطارئة. أنا مش بدور على شغل ٩ لـ٥ بالضرورة، بس بحب الاتفاق يبقى واضح عشان مفيش مفاجآت.`,
+ ansEn:`Yes I can; I have worked six days and overtime before, and at Agro Scape the work extended. What I like to know up front is roughly how often overtime happens, how it is counted, and what counts as an emergency. I am not necessarily looking for a nine-to-five, but I like the agreement clear so there are no surprises.`,
+ pts:[['جاوبت أيوه بوضوح',2],['سألت عن الشكل والحساب',2],['ذكرت تجربة سابقة',2],['مقولتش «لأ» ولا «أيوه» من غير تفصيل',2],['وضحت إنك بتحب الوضوح',1],['حافظت على نبرة إيجابية',1]],
+ tip:`أيوه + سؤال عن الشكل. الوضوح مش رفض.`},
+
+{id:'tp15', cat:'E', ar:`إيه اللي يخليك تسيب شغل بعد شهر؟`, en:`What would make you leave a job after a month?`,
+ l1Ar:`حاجة واحدة بس: إن الشغل يكون مختلف تمامًا عن اللي اتفقنا عليه. غير كده أنا بكمّل.`,
+ l1En:`Only one thing: the job turning out completely different from what we agreed. Otherwise I stay.`,
+ ansAr:`حاجة واحدة بس: إن الشغل يطلع مختلف تمامًا عن اللي اتفقنا عليه — مهام تانية، أو مواعيد تانية، أو وعد مش موجود. أنا بستحمل الضغط والتعلّم، بس مش بستحمل الغموض. غير كده أنا بكمّل: أنا عمري ما مشيت بعد شهر من غير سبب كبير.`,
+ ansEn:`Only one thing: the job turning out completely different from what we agreed, other duties, other hours, or a promise that is not there. I can take pressure and learning, but not ambiguity. Otherwise I stay: I have never left a job after a month without a big reason.`,
+ pts:[['جاوبت بشرط واحد واضح',3],['ربطت بالاتفاق المكتوب',2],['أكدت إنك بكمّل',2],['مقولتش «لو الراتب قليل»',2],['جاوبت بهدوء',1]],
+ tip:`شرط واحد منطقي + تأكيد الاستقرار. متقولش الراتب.`}
+];
+Q_ACCEPT_PRESSURE.forEach(function(x){
+  x.sec='all'; x.size='all'; x.jobs=x.jobs||['admin','purchasing','stores','data','hr','cs','sales'];
+  x.accept='pressure';
+  QUESTIONS_ALL.push(x);
+});
+
+const Q_ACCEPT_REFUSE=[
+{id:'rf1', cat:'F', ar:`إزاي ترفض عرض راتب قليل من غير ما تحرق الجسر؟`, en:`How do you refuse a low offer without burning the bridge?`,
+ l1Ar:`بشكرهم وأقول إني مهتم بالشغل، وأشرح إن الرقم أقل من احتياجي، وأسيب باب مفتوح لو الحزمة اتظبطت.`,
+ l1En:`I thank them, say I am interested in the work, explain the number is below my need, and leave the door open if the package improves.`,
+ ansAr:`بشكرهم الأول وبأكد إني مهتم بالشغل نفسه. بعدها بقول الرقم بصراحة: «الرقم ده أقل من اللي أنا محتاجه عشان أنقل، وأنا محتاج كذا عشان أقدر أوافق». وبسأل لو فيه مجال للحزمة أو لمراجعة بعد التجربة. ولو مفيش، بقول إني أقدّر العرض وأتمنى نشتغل مع بعض في وقت تاني. مفيش زعل ومفيش كلام عن الشركة.`,
+ ansEn:`I thank them first and confirm I am interested in the work itself. Then I say the number plainly: "this is below what I need to move, and I would need X to accept". I ask whether the package can be adjusted or reviewed after probation. If not, I say I appreciate the offer and hope we work together another time. No anger and nothing negative about the company.`,
+ pts:[['شكرت وأكدت الاهتمام',2],['ذكرت الرقم المطلوب بوضوح',2],['سألت عن مجال للتعديل',2],['سِبت باب مفتوح',2],['مقولتش كلام وحش',1],['مقولتش «مستحيل»',1]],
+ tip:`شكر → رقمك → باب مفتوح. الرفض المحترم بيسيب اسمك كويس.`},
+
+{id:'rf2', cat:'D', ar:`حد سألك سؤال شخصي مش مناسب في المقابلة — ترد إزاي؟`, en:`Someone asks an inappropriate personal question in the interview, how do you answer?`,
+ l1Ar:`برد بأدب وأرجّع النقاش للشغل: «الحاجة دي شخصية، بس أقدر أقول إني مرتبط ومسؤولياتي متظبطة».`,
+ l1En:`I answer politely and bring it back to work: "that is personal, but I can say I am married and my responsibilities are organised".`,
+ ansAr:`مش بزعل ومش برد بحدّة. برد في جملة قصيرة وبأرجّع الكلام للشغل: «دي حاجة شخصية، بس أقدر أقول إني مرتبط ومسؤولياتي متظبطة، ومش بتأثر على مواعيدي». لو السؤال تعدى الحد — زي أسئلة عن البيت بالتفصيل — بقول بهدوء: «مش مرتاح أتكلم في ده، بس تحت أمرك في أي حاجة تخص الشغل». وبكمل عادي.`,
+ ansEn:`I do not get upset and I do not snap. I answer in one short sentence and bring it back to work: "that is personal, but I can say I am married, my responsibilities are organised, and it does not affect my hours". If the question crosses a line, like detailed questions about home, I say calmly: "I am not comfortable discussing that, but I am happy to talk about anything work-related". Then I carry on normally.`,
+ pts:[['مغضبتش ولا ردّيت بحدّة',2],['إجابة قصيرة وأدب',2],['رجّعت الكلام للشغل',2],['عرفت تحط حد بهدوء',2],['مقولتش «مش من حقك تسأل»',1],['كمّلت المقابلة عادي',1]],
+ tip:`أدب + جملة قصيرة + رجوع للشغل. الحد بيتحط بهدوء مش بخناق.`},
+
+{id:'rf3', cat:'D', ar:`المقابلة واضح إنها مش مناسبة — تقفلها إزاي بأدب؟`, en:`The interview is clearly not a fit, how do you close it politely?`,
+ l1Ar:`بستنى لحد ما يخلصوا أسئلتهم، وبعدين أقول إني شاكر ومرتاح إني فهمت الشغل، وأنا مش هكمّل في الترشيح.`,
+ l1En:`I let them finish their questions, then say I am grateful and glad I understood the role, and that I will not continue in the process.`,
+ ansAr:`بستنى لحد ما يخلصوا الأسئلة — مش بقاطع. وبعدين بقول بصراحة وبأدب: «شكرًا على وقتكم، أنا فهمت الشغل أكتر النهاردة، وبصراحة أنا مش شايف إنه مناسب ليّ، فمش عايز أضيع وقتكم في خطوات تانية». وبشكرهم وأمشي. مفيش داعي أقول السبب بالتفصيل، ومفيش داعي أجامله وأكمل وأنا عارف إني مش هقبل.`,
+ ansEn:`I let them finish their questions; I do not cut in. Then I say plainly and politely: "thank you for your time, I understand the role much better now, and honestly I do not see it as a fit for me, so I do not want to waste your time on further steps". I thank them and leave. No need to detail the reason, and no need to keep going knowing I would not accept.`,
+ pts:[['مسيبتش المقابلة في نصها',2],['شكرت الأول',2],['قلت إنه مش مناسب بوضوح',2],['مقولتش أسباب جارحة',2],['مقولتش إنك هتفكر وانت مش هتكمّل',1],['قفلت بأدب',1]],
+ tip:`خلّص أسئلتهم → شكر → «مش مناسب ليّ» → امشي. الصدق أرخص من المجاملة.`},
+
+{id:'rf4', cat:'F', ar:`وافقت شفهيًا وبعدين جالك عرض أحسن — تتصرف إزاي؟`, en:`You accepted verbally and then a better offer came, what do you do?`,
+ l1Ar:`ببلغ الشركة الأولى في أسرع وقت وبصراحة، وأعتذر باحترام. متأخرش الخبر عشان ميعطّلش عليهم.`,
+ l1En:`I tell the first company as fast as possible, honestly and politely. I do not delay the news and hold them up.`,
+ ansAr:`بحب أكون صريح في أسرع وقت. بكلم المسؤول وأقوله: «أنا وافقت شفهيًا وأنا محترم ده، بس جالي عرض مختلف وأنا محتاج أفكر في مصلحة بيتي. أنا آسف إني بعمل ده بعد الموافقة، وعايز أبلغك بدري عشان متضيعش وقت في إجراءات». وبعتذر بجد. اللي مش بعمله إني أختفي أو أقول بعد أسبوعين.`,
+ ansEn:`I want to be honest as fast as possible. I call the person and say: "I accepted verbally and I respect that, but a different offer came and I need to think about my family's interest. I am sorry to do this after accepting, and I want to tell you early so you do not waste time on paperwork". And I apologise sincerely. What I do not do is disappear or tell them two weeks later.`,
+ pts:[['بلّغت بسرعة',3],['اعترفت بالوعد الشفهي',2],['اعتذرت بجد',2],['وضحت إنك مش بتضيّع وقتهم',2],['مقولتش إنك هتختفي',1]],
+ tip:`السرعة والصراحة أرحم من الاختفاء. الاعتذار الواضح بيحفظ اسمك.`},
+
+{id:'rf5', cat:'D', ar:`طلبوا منك شغل إضافي بدون مقابل في المقابلة — ترد إزاي؟`, en:`They ask for unpaid extra work in the interview, how do you respond?`,
+ l1Ar:`بسأل الأول: ده استثنائي ولا النظام كده؟ وبعدين أقول إن الشغل الإضافي مقبول لو متظبط، بس مش بشكل دائم بدون مقابل.`,
+ l1En:`I ask first: is this exceptional or the norm? Then I say extra work is fine when it is organised, but not permanently unpaid.`,
+ ansAr:`بسأل سؤال واحد الأول: «ده استثنائي في موسم معين، ولا الشكل اليومي؟» — عشان أعرف أنا داخل على إيه. بعدها بقول: «أنا مش هربان من الشغل، واشتغلت ساعات إضافية قبل كده. بس لو ده الشكل الدائم، بحب يكون فيه تنظيم — إما مقابل أو رصيد إجازات». وبحافظ على نبرة إيجابية، لأن الرفض الجاف بيقفل الباب.`,
+ ansEn:`I ask one question first: "is this exceptional for a season, or the daily pattern?", so I know what I am walking into. Then I say: "I am not running from work, and I have worked overtime before. But if this is the permanent pattern, I like it organised: either compensated or against leave". And I keep a positive tone, because a flat refusal closes the door.`,
+ pts:[['سألت الأول عن الشكل',2],['مقولتش «لأ» فورًا',2],['وضحت إنك بتشتغل بجد',2],['طلبت تنظيم مش رفض',2],['حافظت على نبرة إيجابية',1],['مقولتش «مش هعمل حاجة ببلاش»',1]],
+ tip:`اسأل الأول، وبعدين اطلب تنظيم. الرفض الجاف بيقفل الباب.`},
+
+{id:'rf6', cat:'D', ar:`حد طلب منك معلومات عن شركتك القديمة — ترد إزاي؟`, en:`Someone asks for confidential information about your previous company, how do you answer?`,
+ l1Ar:`بقول إن اللي عندي شغل قديم ومش من حقي أتكلم فيه، وبحوّل للمعلومات العامة. ده بيثبت أمانتك.`,
+ l1En:`I say what I have belongs to the previous employer and it is not mine to share, and I move to public information. That proves my integrity.`,
+ ansAr:`برد بهدوء وبوضوح: «اللي عندي شغل الشركة القديمة، ومش من حقي أتكلم فيه ولا أدّي أرقامها — وأنا متأكد إنك مش عايز حد ياخد أسرار شركتك كمان». وبعدها بحوّل للمعلومات العامة: السوق، أو تجربتي الشخصية اللي مش سر. الرد ده بيثبت أمانة أكتر من أي كلام.`,
+ ansEn:`I answer calmly and clearly: "what I have belongs to my previous employer and it is not mine to discuss or to give its numbers for, and I am sure you would not want someone taking your company's secrets either". Then I move to public information: the market, or my own experience that is not confidential. That answer proves integrity better than any words.`,
+ pts:[['رفضت بوضوح من غير توتر',3],['ربطتها بأمانة الشركة الجديدة',3],['حوّلت للمعلومات العامة',2],['مقولتش أي رقم أو معلومة',1],['حافظت على الأدب',1]],
+ tip:`الرفض هنا بيثبت أمانتك. قول: «مش من حقي أتكلم في شغل شركة تانية».`}
+];
+Q_ACCEPT_REFUSE.forEach(function(x){
+  x.sec='all'; x.size='all'; x.jobs=x.jobs||['admin','purchasing','stores','data','hr','cs','sales'];
+  x.accept='refuse';
+  QUESTIONS_ALL.push(x);
+});
+
+/* mieo Interview v6.0 — باكچ القبول (ب): أسباب الرفض — السن، الراتب، التخصص، والقفلة المهذبة */
+const REJECT_REASONS=[
+{id:'age', tAr:'الرفض بسبب السن', tEn:'Rejection because of age',
+ subAr:'عندك ٣٩ سنة — ده أكتر سبب بيقابله. السؤال مش عن عمرك، السؤال عن قيمتك.',
+ subEn:'You are 39. This is the most common reason you will meet. The question is not your age, it is your value.',
+ realAr:'مش بيقيسوا عمرك، بيقيسوا حاجتين: هل هتستحمل إيقاع الشغل؟ وهل هتفضل معانا ولا هتمشي بعد سنة؟ في السوق المصري السن بيفتح باب سؤال تاني: «هو عايز راتب أكبر من اللي إحنا بنقدره». فإجابتك لازم تقفل السؤالين: إني مستقر، وإني مش هكلفك تدريب.',
+ realEn:'They are not measuring your age. They are measuring two things: can you keep up with the pace, and will you stay or leave after a year? In the Egyptian market age also opens a second question: "he will want more than we can pay". Your answer must close both: I am settled, and I will not cost you training.',
+ noAr:['متقولش «أنا لسه شباب» أو «أنا نشيط زي العشرين» — كلام دفاعي وبيكشف قلق.','متزعلش ولا تغيّر نبرتك. أي انفعال معناه إن النقطة دي حساسة عندك.','متحكيش عن صحتك ولا عن ظروفك الشخصية. مش موضوع المقابلة.','متقولش «أنا مش لاقي شغل» — ده بيوحي إنك مأخوذ بأي حاجة.'],
+ noEn:['Do not say "I am still young" or "I am as active as a twenty-year-old" — it sounds defensive and shows nerves.','Do not get upset or change your tone. Any reaction means the point is sensitive.','Do not talk about your health or personal circumstances. Not the subject.','Do not say "I cannot find work" — it says you will take anything.'],
+ ansAr:'فاهم إن السؤال منطقي لو الشغل فيه مجهود بدني أو تدريب طويل. أنا ١٣ سنة في الشغل الإداري، وده معناه إني همسك الملف من أول أسبوع من غير تدريب — مستخلصات، تقارير، متابعة دفعات، تنسيق بين إدارات. أنا مش بدور على تجربة، أنا بدور على مكان أكمّل فيه ٥ و١٠ سنين، وده في صالحك: الواحد في سني مش بيمشي بسهولة. ولو الشغل فيه ضغط مواسم، أنا اشتغلت سنين في مواسم وأنا عارف إني بستحمل.',
+ ansEn:'I understand the question is fair if the job involves physical effort or long training. I have thirteen years in administrative work, which means I take the file over in the first week with no training: certificates, reports, payment follow-up, coordination between departments. I am not experimenting; I am looking for a place to continue for five or ten years, which works in your favour, because someone my age does not leave easily. And if the job has seasonal pressure, I have worked seasons for years and I know I can carry it.',
+ doorAr:'اقفل بجملة تسيب الباب مفتوح: «ولو حضرتك شايف إن فيه نقطة تخص المجهود البدني، أنا مستعد نتفق على شكل واضح من الأول». كده بتبيّن مرونة من غير ما تنزل عن قيمتك.',
+ doorEn:'Close with a line that leaves the door open: "and if you see a point about physical effort, I am happy to agree a clear arrangement up front". That shows flexibility without lowering your value.'},
+
+{id:'salary', tAr:'الرفض بسبب الراتب', tEn:'Rejection because of salary',
+ subAr:'«غالي علينا» أو «العرض قليل». الاتنين نفس المهارة: تتكلم في الإجمالي، مش في الرقم لوحده.',
+ subEn:'"Too expensive" or "the offer is low". Both are the same skill: talk about the total, not the number alone.',
+ realAr:'لو قالوا غالي، بيختبروا: هل أنت رقم في ميزانية ولا حد بيفهم قيمة الشغل؟ ولو قالوا رقم قليل، بيختبروا: هل هتوافق على طول (يبقى رقمك مش حقيقي) ولا هتزعل وتقفل الباب (يبقى مش مرن)؟ الإجابة الصح في النص: مرن على الحزمة، ثابت على المستوى.',
+ realEn:'If they say you are expensive, they are testing whether you are a line in a budget or someone who understands the value of the work. If they give a low number, they are testing whether you accept immediately (so your number was not real) or get offended and close the door (so you are not flexible). The right answer is in between: flexible on the package, firm on the level.',
+ noAr:['متبدأش برقم في أول مقابلة. خلي الرقم في آخر خطوة، وبعد ما يعرفوا قيمتك.','متقولش رقم واحد نهائي من غير ما تسأل عن الحزمة: تأمين، بدلات، مواصلات، إضافي.','متوافقش على رقم أقل على طول عشان «مش عايز أضيّع الفرصة» — ده بيخسّرك احترامك.','متقارن نفسك بزميلك ولا تقول «فلان بياخد كذا».'],
+ noEn:['Do not open with a number in the first interview. Keep the number for the last step, after they know your value.','Do not give one final number without asking about the package: insurance, allowances, transport, overtime.','Do not accept a lower number immediately to "not lose the chance" — that costs you respect.','Do not compare yourself to a colleague or say "so-and-so gets X".'],
+ ansAr:'أنا مرن على الحزمة، ومش متمسك برقم واحد. عشان أقولك رقم دقيق محتاج أعرف الحزمة: التأمين، البدلات، المواصلات، والإضافي محسوب إزاي. لو الإجمالي منطقي، أنا مستعد أتكلم. واللي أنا مش هينفع معايا إني أنزل بمستواي — أنا دلوقتي في [رقمك] ومش منطقي أنقل عشان أقل. لو الميزانية محدودة، خلينا نتفق على رقم قريب ومراجعة بعد ٣ شهور على أساس شغلي — أنا واثق إني أقدر أوريك نتيجة.',
+ ansEn:'I am flexible on the package and not tied to one number. To give you an accurate figure I need to know the package: insurance, allowances, transport, and how overtime is counted. If the total makes sense, I am open to talking. What does not work for me is stepping down: I am on [your number] now and it does not make sense to move for less. If the budget is limited, let us agree a close number with a review after three months based on my work; I am confident I can show you a result.',
+ doorAr:'آخر جملة دايمًا: «وأنا مش عايز أضيع وقت حضرتك — لو الرقم مش ممكن، قوللي وأنا أقدر ده، وأنا بتمنى نشتغل مع بعض في وقت تاني». الرفض المحترم بيسيب اسمك في الملف.',
+ doorEn:'Always end with: "and I do not want to waste your time. If the number is not possible, tell me and I respect that, and I hope we work together another time." A respectful no keeps your name in their file.'},
+
+{id:'spec', tAr:'الرفض بسبب التخصص', tEn:'Rejection because of specialization',
+ subAr:'مؤهلك خدمة اجتماعية، وخبرتك مبيعات وإداري، والوظيفة عايزة تخصص تاني. الجسر مش كلام — جسر بمهام.',
+ subEn:'Your degree is social work, your experience is sales and admin, and the role wants something else. The bridge is not words, it is tasks.',
+ realAr:'بيقيسوا: هل هتقدر تشتغل من أول يوم ولا هتحتاج حد يعلّمك؟ وهل هتختفي ورا «أنا اتعلمت في الكلية حاجة تانية»؟ الجواب الصح إنك تحوّل الكلام من «مؤهل» لـ«مهام عملتها فعلًا»: تقارير، أرقام، تنسيق، متابعة، ملفات.',
+ realEn:'They are measuring whether you can work from day one or need someone to teach you, and whether you will hide behind "my degree was something else". The right answer moves the conversation from qualification to tasks you have actually done: reports, numbers, coordination, follow-up, files.',
+ noAr:['متعتذرش عن مؤهلك ولا تقول «أنا مش متخصص».','متبالغش: متقولش إنك اشتغلت حاجة مش موجودة في الـCV — هيتكشف.','متردش بـ«أنا بتعلم بسرعة» وبس. الكلام لوحده ضعيف.','متقولش «المؤهل مش مهم» — ده بيقلل من الشركة اللي بتسأل.'],
+ noEn:['Do not apologise for your degree or say "I am not specialised".','Do not exaggerate: do not claim work that is not in your CV; it will show.','Do not answer with "I learn fast" alone. Words by themselves are weak.','Do not say "the degree does not matter" — that dismisses the company asking.'],
+ ansAr:'مؤهلي خدمة اجتماعية، وده علّمني حاجة واحدة مهمة: أتعامل مع ناس وأفهم مشكلة وأرتّبها. لكن الشغل اللي أنا عايش منه ١٣ سنة مهام إدارية: تقارير فريق وتقارير جودة ودقة بيانات في eFinance، ومستخلصات مقاولين ومتابعة دفعات وتوريدات في أجرو سكيب، وفريلانس مبيعات وتحصيل. يعني أنا اشتغلت المهام نفسها اللي الوظيفة عايزاها، وبأدوات: إكسل وورق وإجراءات. لو فيه جزء تقني معين في الوظيفة، قوللي هو إيه بالظبط، وأنا أقولك بصراحة أنا فين فيه وإيه اللي محتاج أتعلمه.',
+ ansEn:'My degree is social work, and it taught me one useful thing: deal with people, understand a problem and organise it. But the work I have lived on for thirteen years is administrative: team reports, quality reports and data accuracy at eFinance, then contractor certificates, payment follow-up and supplies at Agro Scape, plus freelance sales and collection. So I have done the tasks this role needs, with tools: Excel, paperwork, procedures. If there is a specific technical part, tell me exactly what it is and I will tell you honestly where I stand and what I would need to learn.',
+ doorAr:'اقفل بالسؤال العملي: «إيه أول ٣ مهام في الوظيفة؟» — لما يجاوب، أنت بتربط كل مهمة بحاجة عملتها. ده بيخلي القرار عنده أسهل، وبيبين إنك بتفكر في الشغل مش في نفسك.',
+ doorEn:'Close with the practical question: "what are the first three tasks in the role?" When they answer, you link each task to something you have done. That makes their decision easier and shows you are thinking about the work, not yourself.'},
+
+{id:'door', tAr:'القفلة المهذبة — تسيب الباب مفتوح', tEn:'The polite ending — leave the door open',
+ subAr:'الرفض مش آخر الكلام. اللي بيبعت رسالة شكر بعد الرفض بيتذكر بعد ٦ شهور.',
+ subEn:'A rejection is not the last word. The person who sends a thank-you after a no is remembered six months later.',
+ realAr:'بيقيسوا شخصيتك في آخر دقيقتين أكتر من أي سؤال. هل هتقبل «لأ» باحترام؟ هل هتتكلم عنهم وحش؟ اللي بيقفل بأدب بيدخل قائمة الاحتياط، واللي بيزعل بيتشطب.',
+ realEn:'They read your character in the last two minutes more than in any question. Do you accept a no with respect? Will you speak badly of them? The person who closes politely goes on the backup list; the one who reacts badly is crossed off.',
+ noAr:['متسألش «ليه رفضتوني؟» في نفس اللحظة بنبرة اعتراض. لو سألت، اسأل «إيه اللي ينفع أطوره؟» بهدوء.','متقلش «كنت متوقع كده» ولا أي جملة فيها مرارة.','متسيبش المقابلة من غير كلمة شكر.','متبعتش رسالة طويلة بعدها فيها تبرير أو لوم.'],
+ noEn:['Do not ask "why did you reject me?" in the moment, in an objecting tone. If you ask, ask "what should I improve?" calmly.','Do not say "I expected that" or anything bitter.','Do not leave the interview without a word of thanks.','Do not send a long follow-up message with justification or blame.'],
+ ansAr:'في المقابلة: «شكرًا على وقتك، أنا استفدت من الكلام النهاردة وعرفت الشغل أكتر». وبعد الرفض، في نفس اليوم أو تاني يوم، رسالة قصيرة: «أستاذ [الاسم]، شكرًا على المقابلة. أنا فاهم إن الاختيار وقع على حد تاني، وأنا محترم ده. لو الوظيفة اتفتحت تاني أو فيه دور قريب من خبرتي، أنا مهتم جدًا وأنا جاهز أبدأ في أي وقت. تحياتي». ٤ سطور وخلاص — من غير تبرير ومن غير طلب.',
+ ansEn:'In the interview: "thank you for your time, I learned from today and I understand the role better." After a rejection, the same day or the next, a short message: "Mr [name], thank you for the interview. I understand the choice went to someone else and I respect that. If the role opens again or there is something close to my experience, I am very interested and ready to start at any time. Regards." Four lines, no justification, no request.',
+ doorAr:'دي القفلة اللي بتخليك في الملف: رسالة قصيرة، شكر، بلا لوم، وبلا طلب. ابعت مرة واحدة بس — ومتبعتش تاني. لو ردّوا بكلمة، رد بكلمة شكر واقفل.',
+ doorEn:'This is the close that keeps you in their file: short message, thanks, no blame, no request. Send it once only, and do not send again. If they reply with a word, thank them and stop.'}
+];
+
+/* mieo Interview v6.0 — باكچ القبول (د): قراءة المقابلة — علامات القبول، علامات الرفض، إمتى ترد، الوظيفة الأقل من مستواك، وقراءة الأوضة */
+const READ_INTERVIEW=[
+{id:'yes', tAr:'علامات إنهم عايزينك', tEn:'Signs they want you',
+ introAr:'مفيش حد بيقولك «قبلناك» في المقابلة. بس فيه علامات بتتقال من غير كلام. العلامات دي مش وعد، لكنها مؤشر إنك ماشي صح — وبتعرف منها إنك تقدر تسأل عن الخطوات الجاية بثقة.',
+ introEn:'Nobody tells you "you are hired" inside the interview. But there are signs said without words. They are not a promise, but they tell you that you are on the right track, and that you can ask about next steps with confidence.',
+ items:[
+  {ar:'بيسألوك «إمتى تقدر تبدأ؟» أو «إيه آخر يوم في شغلك الحالي؟» — ده أقوى مؤشر.','en':'They ask "when can you start?" or "what is your last day at your current job?" This is the strongest sign.'},
+  {ar:'بيدخلوك على حد تاني في الفريق أو مدير القسم ويقولوا «ده هيشتغل معاك».','en':'They bring someone else from the team or the department head in and say "this is who you will work with".'},
+  {ar:'بيتكلموا في تفاصيل الوظيفة: مين تتبع مين، والشغل اليومي إيه.','en':'They talk about the role in detail: who you report to and what the daily work is.'},
+  {ar:'بيسألوا عن الـnotice period أو لو عندك ارتباطات بتمنعك.','en':'They ask about your notice period or anything that would hold you back.'},
+  {ar:'بيتكلموا في الراتب بشكل محدد: رقم أو نطاق، مش «حسب الخبرة».','en':'They discuss salary concretely: a number or a range, not "depending on experience".'},
+  {ar:'المقابلة طالت عن الوقت المحدد، وبيعتذروا على التأخير.','en':'The interview runs past its scheduled time and they apologise for the delay.'},
+  {ar:'بيتكلموا بصيغة «إنت» و«أنت هتعمل» مش «الوظيفة بتعمل».','en':'They speak in "you" terms: "you will handle", not "the role handles".'}],
+ doAr:'لو شفت ٣ علامات من دول، اسأل في الآخر سؤال واحد محترم: «تحب أعرف الخطوات الجاية إيه والوقت المتوقع؟» — ده مش إلحاح، ده تنظيم.',
+ doEn:'If you see three of these, ask one respectful question at the end: "may I know the next steps and the expected timing?" That is not pushing, it is organising.',
+ tipAr:'متبنِش قرارك على علامة واحدة. ولو حسيت إنهم عايزينك، مترفعش سقفك في الراتب بشكل مفاجئ — القوة الحقيقية إنك هادي ومحدد.',
+ tipEn:'Do not build a decision on one sign. And if you feel they want you, do not suddenly raise your salary ceiling; real strength is being calm and specific.'},
+
+{id:'no', tAr:'علامات إنهم بيرفضوك بأدب', tEn:'Signs they are politely rejecting you',
+ introAr:'الرفض في مصر نادرًا ما بيقول «لأ». بيقول «هنكلمك». الفرق بين الأمل والوهم إنك تقرا العلامات وتسيب وقتك لفرصة تانية.',
+ introEn:'Rejection in Egypt rarely says "no". It says "we will call you". The difference between hope and illusion is reading the signs and giving your time to another chance.',
+ items:[
+  {ar:'أجوبة عامة على أسئلتك: «إحنا شركة كبيرة وبنكبر» من غير تفاصيل.','en':'Generic answers to your questions: "we are a big company and growing", with no detail.'},
+  {ar:'«هنكلمك» أو «هنبعتلك» من غير تاريخ ولا اسم حد تتابع معاه.','en':'"We will call you" or "we will send you something", with no date and no name to follow up with.'},
+  {ar:'بطّلوا يسألوا أسئلة متابعة (follow-up) — بقى كلام من طرف واحد.','en':'They stopped asking follow-up questions; the conversation became one-sided.'},
+  {ar:'بيستعجلوا النهاية: «خلاص كده، شكرًا على مجيئك».','en':'They rush the end: "that is all, thank you for coming".'},
+  {ar:'عمرهم ما ذكروا الخطوات الجاية ولا التوقيت.','en':'They never mention next steps or timing.'},
+  {ar:'بيركزوا على تنزيل الراتب عشان يقفلوا المقابلة بسرعة.','en':'They focus on pushing the salary down to close the interview quickly.'},
+  {ar:'بيتكلموا عن الوظيفة بصيغة عامة جدًا كأنها مش موجودة فعلًا.','en':'They describe the role so generally it sounds like it does not really exist.'}],
+ doAr:'لو شفت ٣ علامات، اسأل سؤال واحد يوضح: «فيه خطوة تانية بعد النهاردة، ولا كده خلصت؟» — السؤال ده بيوفر عليك أسابيع انتظار.',
+ doEn:'If you see three signs, ask one clarifying question: "is there a next step after today, or are we done?" That question saves you weeks of waiting.',
+ tipAr:'الانتظار من غير ميعاد مش أمل — ده تعطيل. ابعت رسالة شكر قصيرة، وكمّل تقديم في مكان تاني في نفس اليوم.',
+ tipEn:'Waiting without a date is not hope, it is delay. Send a short thank-you, and apply somewhere else the same day.'},
+
+{id:'push', tAr:'إمتى ترد وتثبت إنهم غلط', tEn:'When to push back and prove them wrong',
+ introAr:'فيه لحظة واحدة بس تستحق إنك ترد: لما يكون فيه كلام غلط عن خبرتك أو مهارتك، والكلام ده هو اللي بيخسّرك الوظيفة. ساعتها ترد مرة واحدة، بهدوء، بدليل — وبعدها تسكت.',
+ introEn:'There is exactly one moment worth pushing back: when something said about your experience or skills is wrong, and that wrong thing is what costs you the role. Then you correct it once, calmly, with evidence, and then you stop.',
+ items:[
+  {ar:'رد لو قالوا «إنت مبشتغلتش في المستخلصات» — وأنت ماسكها في أجرو سكيب. ده مش رأي، ده خطأ في الوقائع.','en':'Push back if they say "you have not worked on payment certificates" when you handle them at Agro Scape. That is not an opinion, it is a factual error.'},
+  {ar:'رد لو قالوا «إنت مالكش خبرة في التقارير» — وأنت عملت تقارير فريق وجودة ووزارة.','en':'Push back if they say "you have no reporting experience" when you produced team, quality and ministry reports.'},
+  {ar:'رد لو فهموا إنك بتدور على شغل مؤقت أو إنك هتمشي بسرعة.','en':'Push back if they understood you want temporary work or that you would leave quickly.'},
+  {ar:'متردش على رأي: «مش شايف إنك مناسب للثقافة بتاعتنا» — ده رأي، والرد عليه بيبان دفاعي.','en':'Do not push back on an opinion: "I do not see you fitting our culture". That is a judgement, and answering it looks defensive.'},
+  {ar:'متردش على الراتب بالسلب: «إزاي ٨ آلاف وأنتوا شركة كبيرة؟» — ده بيقفل الباب.','en':'Do not push back on salary with a jab: "how is eight thousand possible for a big company?" That closes the door.'},
+  {ar:'متردش على أسلوب الشخص: لو حد كان قليل الأدب، اسكت وخلّص المقابلة. الرد على الأسلوب بيخسّرك انت.','en':'Do not push back on the person\'s manner. If someone was rude, stay quiet and finish the interview; answering the manner costs you.'}],
+ doAr:'طريقة الرد (مرة واحدة): «ممكن أوضح نقطة واحدة بس؟ أنا في أجرو سكيب ماسك مستخلصات المقاولين ومتابعة الدفعات بنفسي، ودي حاجة أقدر أوريك عيّنة منها لو تحب». جملة واحدة + دليل + عرض إنك توري. وبعدها تكمل عادي، ومتعيدهاش تاني مهما حصل.',
+ doEn:'How to correct it (once): "may I clarify one point? At Agro Scape I handle contractor certificates and payment follow-up myself, and I can show you a sample if you like." One sentence, evidence, an offer to show. Then carry on normally and do not repeat it, whatever happens.',
+ tipAr:'القاعدة: صحّح الوقائع، متصحّحش الآراء. والتصحيح مرة واحدة بس — التاني بيبقى جدال.',
+ tipEn:'The rule: correct facts, not opinions. And correct once only; the second time becomes an argument.'},
+
+{id:'below', tAr:'لما الوظيفة أقل من مستواك', tEn:'When the role is below your level',
+ introAr:'وظيفة أصغر من خبرتك مش إهانة، ومش كارثة. بس لازم تعرف إنت بتقبلها ليه — وده اللي بيحدد إزاي تتكلم عنها. الغلط الأكبر إنك تقبلها وانت زعلان، لأن الزعل بيبان بعد شهرين.',
+ introEn:'A role smaller than your experience is not an insult and not a disaster. But you need to know why you are accepting it; that decides how you talk about it. The biggest mistake is accepting it while resentful, because the resentment shows after two months.',
+ items:[
+  {ar:'سيبك من كلمة «أقل» — قول «أضيق نطاقًا». الفرق في الكلمة فرق في النبرة.','en':'Drop the word "below". Say "narrower in scope". The word changes the tone.'},
+  {ar:'اسأل عن المسار قبل ما تسأل عن المسمى: «فيه مسار نمو من الوظيفة دي جوه الشركة؟»','en':'Ask about the path before the title: "is there a growth path from this role inside the company?"'},
+  {ar:'لو محتاج الشغل فعلًا، اقبل باحترام وقول الحقيقة في حدود: «أنا محتاج الشغل ده، ومستعد أثبت نفسي فيه».','en':'If you truly need the job, accept with respect and say the truth within limits: "I need this job and I am ready to prove myself in it".'},
+  {ar:'متقولش «أنا أكبر من الوظيفة دي» ولا «دي خطوة لورا» — حتى لو صح، مش هتتقال في المقابلة.','en':'Do not say "I am bigger than this role" or "this is a step back", even if true. Not in the interview.'},
+  {ar:'متبالغش في التطمين: «أنا مبسوط جدًا بالوظيفة دي» — الكلام الزيادة بيبان.','en':'Do not over-reassure: "I am very happy with this role" sounds forced.'},
+  {ar:'اتفق على مراجعة بعد ٦ شهور من الأول: «نراجع بعد ٦ شهور ونشوف الخطوة اللي بعدها».','en':'Agree a six-month review up front: "let us review in six months and look at the next step".'}],
+ doAr:'الصيغة اللي بتشتغل: «أنا عارف إن الوظيفة دي أضيق من اللي عملته قبل كده، وأنا مبسوط بيها لأني بدور على مكان أستقر فيه وأكبر. سؤالي الوحيد: فيه مسار من هنا لمسؤولية أكبر؟» — ده بيسأل عن المستقبل من غير ما يقلل من الوظيفة.',
+ doEn:'The wording that works: "I know this role is narrower than what I did before, and I am happy with it because I want somewhere to settle and grow. My only question: is there a path from here to bigger responsibility?" That asks about the future without belittling the role.',
+ tipAr:'متحاولش تقنعهم إنك مش أكبر من الوظيفة بالكلام — اقنعهم بالشغل بعد ما تدخل. في المقابلة: اقبل بهدوء واسأل عن المسار.',
+ tipEn:'Do not try to talk them out of thinking you are overqualified. Convince them with the work after you join. In the interview: accept calmly and ask about the path.'},
+
+{id:'room', tAr:'قراءة الأوضة — إيه اللي أسئلتهم بتقوله', tEn:'Reading the room — what their questions reveal',
+ introAr:'كل سؤال بيسألوه ليك بيقولك حاجة عن الشركة نفسها: عن مشكلتهم الحقيقية، وعن اللي فشلوا فيه قبل كده. اللي بيسمع الأسئلة بيفهم الوظيفة الحقيقية ورا الإعلان.',
+ introEn:'Every question they ask tells you something about the company: their real problem, and what failed before. Whoever listens to the questions understands the real job behind the ad.',
+ items:[
+  {ar:'«بتشتغل تحت ضغط؟» — يعني فيه مواسم أو مدير بيضغط، أو حد قبل كده مكملش.','en':'"Do you work under pressure?" means there are seasons or a demanding manager, or someone did not last before.'},
+  {ar:'«بتعرف إكسل؟» — يعني الشغل أرقام وتقارير، والملف متأخر أو ملخبط.','en':'"Do you know Excel?" means the work is numbers and reports, and the file is behind or messy.'},
+  {ar:'أسئلة كتير عن الالتزام والمواعيد — يعني عندهم مشكلة حضور متكررة.','en':'Lots of questions about commitment and punctuality means they have a recurring attendance problem.'},
+  {ar:'بيسألوا «هتعمل إيه لو حصل خلاف مع زميل؟» — يعني فيه خلافات أو فريق مش متفاهم.','en':'Asking "what would you do in a conflict with a colleague?" means there are conflicts or a team that does not get along.'},
+  {ar:'بيسألوا عن الراتب بدري جدًا — يعني الميزانية هي العامل الحاسم، والسعر أهم من الخبرة عندهم.','en':'Asking about salary very early means budget is the deciding factor and price matters more than experience to them.'},
+  {ar:'بيوصفوا الوظيفة بأكتر من مسمى — يعني الشغل كتير ومفيش حد محدد ليه. اسأل: «إيه أهم ٣ مهام في الشهر؟»','en':'They describe the role with more than one title, meaning there is a lot of work and nobody owns it. Ask: "what are the three most important tasks each month?"'},
+  {ar:'بيسألوا «إنت ساكن فين؟» بدري — يعني عندهم مشكلة مواصلات أو تأخير أو دوام طويل.','en':'Asking "where do you live?" early means they have a transport, lateness or long-shift problem.'}],
+ doAr:'استخدم اللي سمعته في آخر المقابلة: «من الأسئلة اللي سألتها، حسيت إن أهم حاجة عندكم هي [كذا]. أنا عملت [كذا] في نفس النقطة، وأقدر أبدأ بيها من أول أسبوع». ده بيحسّسهم إنك سمعت وفهمت.',
+ doEn:'Use what you heard at the end: "from your questions, I understood the priority here is [X]. I have done [X] on exactly that point and I can start there in the first week." That shows you listened and understood.',
+ tipAr:'خد بالك من التكرار: السؤال اللي بيتكرر مرتين هو المشكلة الحقيقية. والإعلان بيكتب الوظيفة، لكن الأسئلة بتكتب الشغل.',
+ tipEn:'Watch repetition: a question asked twice is the real problem. The ad writes the job; the questions write the work.'}
+];
+
+/* mieo Interview v6.0 — باكچ القبول (ج): STAR للأسئلة السلوكية + أسئلة المواقف */
+const STAR_GUIDE={
+ introAr:'الأسئلة السلوكية هي اللي بتبدأ بـ«احكيلي عن موقف…». مش عايزين رأيك، عايزين حكاية حصلت فعلًا. أسلوب STAR هو الترتيب اللي بيخلي الحكاية قصيرة ومقنعة: موقف، مهمة، تصرف، نتيجة. أهم قاعدة: الموقف والمهمة في جملتين، والتصرف هو الجزء الأطول، والنتيجة برقم أو أثر واضح.',
+ introEn:'Behavioural questions are the ones that start with "tell me about a time…". They do not want your opinion, they want a story that happened. STAR keeps the story short and convincing: Situation, Task, Action, Result. The key rule: situation and task in two sentences, action is the longest part, result with a number or a clear effect.',
+ steps:[
+  {k:'S', ar:'الموقف: جملة واحدة. فين وإمتى وإيه كان بيحصل. مثال: «في أجرو سكيب، قبل قفل الشهر، كان عندنا ٤٠ مستخلص مقاولين متأخرة عن ميعاد الصرف».', en:'Situation: one sentence. Where, when, what was happening. Example: "At Agro Scape, before month close, we had forty contractor certificates late for payment."'},
+  {k:'T', ar:'المهمة: دورك أنت بالظبط، مش دور الفريق. «أنا كنت المسؤول إن الأرقام تتطابق مع أجهزة المدن الجديدة قبل ما تروح للمالية».', en:'Task: your exact role, not the team\'s. "I was responsible for matching the numbers with the new-city authorities before they went to finance."'},
+  {k:'A', ar:'التصرف: خطواتك إنت، بضمير «أنا». «عملت جدول في إكسل يربط كل مستخلص بالمبلغ والجهة، وكلّمت المحاسبين قبل الموعد بيوم، وطلعت قايمة بالناقص».', en:'Action: your steps, in "I" form. "I built an Excel sheet linking each certificate to its amount and authority, called the accountants a day before, and produced a list of what was missing."'},
+  {k:'R', ar:'النتيجة: رقم أو أثر. لو مفيش رقم، قول الأثر بصدق. «خلصنا الشهر كله في الميعاد، ومبقاش فيه مستخلص بيرجع تاني».', en:'Result: a number or an effect. If there is no number, state the effect honestly. "We closed the month on time and no certificate came back again."'}],
+ hisAr:[
+  '١) دقة البيانات في eFinance: لقيت فرق في تقرير الوزارة، راجعته سطر سطر، صلّحت المصدر، وبلغت مديري قبل ما يطلع. النتيجة: التقرير طلع صح، وبقى فيه مراجعة قبل التسليم.',
+  '٢) مستخلصات المقاولين في أجرو سكيب: ٤٠ مستخلص متأخر قبل قفل الشهر. عملت جدول ربط، وكلمت المحاسبين، وطلعت قايمة ناقص. النتيجة: الشهر اتقفل في الميعاد.',
+  '٣) عميل غاضب في خدمة العملاء: كان مستني كارت واتأخر. سمعته للآخر، ودورت على الحالة في النظام، وقولتله الميعاد الحقيقي وبلغت المشرف. النتيجة: العميل هدي، والقرار اتظبط.',
+  '٤) فريلانس الطباعة والاستيكرز: عميل طلب كمية كبيرة في وقت قصير. اتفقت على الكميات بالمراحل، وظبطت المواعيد مع المطبعة. النتيجة: سلّمت في الميعاد والعميل كرر الطلب.'],
+ hisEn:[
+  '1) Data accuracy at eFinance: I found a difference in the ministry report, checked it line by line, fixed the source and told my manager before it went out. Result: the report went out correct and a pre-delivery check was added.',
+  '2) Contractor certificates at Agro Scape: forty certificates late before month close. I built a linking sheet, called the accountants and produced a list of what was missing. Result: the month closed on time.',
+  '3) An angry customer in customer service: he was waiting for a card that was late. I listened to the end, checked the case in the system, gave him the real date and told the supervisor. Result: he calmed down and the decision was corrected.',
+  '4) Freelance printing and stickers: a client wanted a large quantity fast. I agreed staged quantities and fixed the dates with the printer. Result: delivered on time and he ordered again.'],
+ timeAr:'الإجابة من دقيقة ونص لدقيقتين. لو طولت أكتر من كده، هتقاطعك — وده معناه إنك مش منظم مش إنك شاطر.',
+ timeEn:'Aim for ninety seconds to two minutes. Longer than that and they will cut in, which reads as disorganised, not thorough.',
+ noAr:['متقولش «إحنا عملنا» — المحاور عايز يعرف إنت عملت إيه.','متبالغش في الأرقام. لو مش متأكد من رقم، قول الأثر: «الملف بقى مظبوط» مش «وفّرت ٤٠٪».','متختارش موقف انتهى بفشل كامل من غير نتيجة. اختار موقف فيه مشكلة واتحلت.','متقولش «مفيش موقف حصل» — أي شغل فيه مواقف، ولو الشغل قليل خد موقف من الفريلانس.'],
+ noEn:['Do not say "we did" — the interviewer wants to know what you did.','Do not inflate numbers. If you are not sure of a figure, give the effect: "the file became accurate", not "saved forty percent".','Do not pick a story that ended in total failure with no outcome. Pick one with a problem that was solved.','Do not say "nothing comes to mind" — every job has situations; if yours is light, take one from freelance work.'],
+ closeAr:'اقفل الحكاية بسطر واحد يربطها بالوظيفة: «وده اللي بعمله عادةً: أرتّب الورق قبل ما يتحول لمشكلة».',
+ closeEn:'Close the story with one line linking it to the job: "and that is what I normally do: organise the paperwork before it turns into a problem".'
+};
+
+const Q_ACCEPT_STAR=[
+{id:'star1', cat:'E', ar:`احكيلي عن غلطة عملتها في الشغل — وإيه اللي اتعلمته؟`, en:`Tell me about a mistake you made at work and what you learned.`,
+ l1Ar:`في eFinance بعت تقرير فيه عمود غلط. اكتشفته بعد ساعة، بلغت مديري فورًا وصححته في نفس اليوم. من يومها بقيت أراجع التقرير مرتين قبل الإرسال.`,
+ l1En:`At eFinance I sent a report with a wrong column. I found it an hour later, told my manager immediately and fixed it the same day. Since then I check a report twice before sending.`,
+ ansAr:`الموقف: في eFinance بعت تقرير فريق فيه عمود محسوب غلط، وده كان بيأثر على رقم بيطلع للمدير. المهمة: أنا اللي عملت التقرير، فالمسؤولية مسؤوليتي. التصرف: اكتشفت بعد ساعة، بلغت مديري في نفس اللحظة قبل ما حد يسألني، صحّحت التقرير وبعت نسخة مصححة مع توضيح الفرق، وقعدت مع نفسي أشوف الغلط جه منين — كان نسخ معادلة من ملف قديم. النتيجة: الرقم اتصحح في نفس اليوم، ومحدش اتبنى على رقم غلط، ومن يومها عملت لنفسي قاعدة: مراجعة مرتين قبل الإرسال، وملف القوالب اتظبط. الدرس: الإبلاغ السريع أرخص بكتير من التغطية.`,
+ ansEn:`Situation: at eFinance I sent a team report with a wrongly calculated column, and that affected a number going to the manager. Task: I produced the report, so it was my responsibility. Action: I found it an hour later, told my manager at once before anyone asked, corrected the report and sent the corrected copy with the difference explained, then sat down to find the cause, which was a formula copied from an old file. Result: the number was corrected the same day, nobody built on a wrong figure, and since then I check twice before sending and fixed the template file. Lesson: reporting fast is much cheaper than covering up.`,
+ pts:[['اخترت غلطة حقيقية مش كارثية',2],['اعترفت بيها من غير تبرير',2],['وضحت إزاي صلحتها بسرعة',2],['ذكرت إنك بلغت قبل ما حد يسأل',2],['ذكرت الدرس واللي غيّرته بعدها',2]],
+ tip:`متبالغش: متقولش «مبعملش غلط». ومتختارش غلطة ضربت الشغل كله. غلطة + تصحيح سريع + درس = ثقة.`},
+
+{id:'star2', cat:'E', ar:`احكيلي عن موقف كان فيه ضغط ومواعيد نهائية — عملت إيه؟`, en:`Tell me about a time you were under pressure with a deadline. What did you do?`,
+ l1Ar:`قبل قفل الشهر في أجرو سكيب كان عندنا ٤٠ مستخلص متأخر. عملت جدول يربط كل مستخلص بالمبلغ والجهة، ورتّبتهم بالأهم، وبلغت مديري بالناقص بدري. الشهر اتقفل في الميعاد.`,
+ l1En:`Before month close at Agro Scape we had forty late contractor certificates. I built a sheet linking each one to its amount and authority, ordered them by priority, and told my manager early about what was missing. The month closed on time.`,
+ ansAr:`الموقف: في أجرو سكيب، قبل قفل الشهر، كان عندنا حوالي ٤٠ مستخلص مقاولين متأخرة، وبعضها ناقص ورق من أجهزة المدن الجديدة. المهمة: أنا المسؤول عن الملف ومطابقة الأرقام قبل ما يروح للمالية. التصرف: عملت جدول في إكسل يربط كل مستخلص بالمبلغ والجهة وحالة الورق، ورتّبتهم بالأهم — اللي عليه صرف مستحق أولًا — وكلمت المحاسبين قبل الموعد بيوم، وبلغت مديري بدري بالناقص عشان يتحرك في الوقت. النتيجة: الشهر اتقفل في الميعاد، ومفيش مستخلص رجع تاني، والجدول بقى هو اللي بستخدمه كل شهر. الدرس: الضغط مش بيتحل بالشغل أكتر، بيتحل بترتيب أوضح وإبلاغ بدري.`,
+ ansEn:`Situation: at Agro Scape, before month close, we had about forty late contractor certificates, some missing paperwork from the new-city authorities. Task: I owned the file and matching the numbers before it went to finance. Action: I built an Excel sheet linking each certificate to its amount, authority and paperwork status, ordered them by priority (the ones due for payment first), called the accountants a day ahead, and told my manager early about what was missing so he could move in time. Result: the month closed on time, no certificate came back, and that sheet is what I use every month. Lesson: pressure is not solved by working more, it is solved by clearer ordering and reporting early.`,
+ pts:[['وضحت الموقف بالأرقام',2],['ذكرت إنك رتّبت بالأهم',2],['ذكرت الإبلاغ المبكر',2],['النتيجة واضحة',2],['ذكرت إنك عملت أداة/نظام مش مجهود زيادة',1],['خلصت في دقيقتين',1]],
+ tip:`الضغط بيتحل بترتيب + إبلاغ، مش بـ«بشتغل ليل ونهار». اللي بيقول إنه بيشتغل ١٨ ساعة بيبان غير منظم.`},
+
+{id:'star3', cat:'D', ar:`احكيلي عن موقف اختلفت فيه مع زميل أو مدير — إزاي حلّيته؟`, en:`Tell me about a disagreement with a colleague or manager and how you resolved it.`,
+ l1Ar:`اختلفت مع زميل على ترتيب أولويات التوريد. طلبت نتكلم بهدوء، وقارنّا الطلبات بالورق، وطلع إن الاتنين مهمين فقسّمنا الشغل بالتواريخ. اتظبط.`,
+ l1En:`A colleague and I disagreed on the order of supply priorities. I asked to talk calmly, we compared the requests on paper, saw both were important, and split the work by dates. It worked.`,
+ ansAr:`الموقف: في أجرو سكيب اختلفت مع زميل على ترتيب أولويات التوريد — كل واحد كان شايف طلبه أهم. المهمة: لازم نتفق قبل ما الطلبات تتأخر. التصرف: طلبت نتكلم بعيد عن الناس بهدوء، وقلتله «خلينا نشوف الورق مش رأينا» — فتحنا الطلبات وقارنّا التواريخ والأثر لو اتأخر كل واحد، وطلع إن الاتنين مستحقين، فقسّمنا الشغل بالتواريخ وحددنا مين يتابع إيه. النتيجة: الطلبات مشيت في الميعاد، والعلاقة اتحسنت لأن الخلاف بقى على الورق مش على الشخص. الدرس: الخلاف بيتحل بالورق والمواعيد، مش بالصوت.`,
+ ansEn:`Situation: at Agro Scape a colleague and I disagreed on supply priorities; each of us saw his own request as more urgent. Task: we had to agree before the orders slipped. Action: I asked to talk away from the team, calmly, and said "let us look at the paper, not our opinions". We opened the requests, compared dates and the cost of each delay, found both were due, so we split the work by dates and agreed who follows what. Result: the orders moved on time and the relationship improved because the disagreement became about paper, not people. Lesson: conflict is settled with paperwork and dates, not volume.`,
+ pts:[['اخترت خلاف عمل مش خلاف شخصي',2],['ذكرت إنك طلبت الكلام بهدوء',2],['ذكرت إنك رجعت للورق/الأرقام',2],['النتيجة واضحة',2],['مقولتش إنك كسبت والزميل غلط',1],['مقولتش إنك بلّغت عليه',1]],
+ tip:`متقولش «كسبت» ولا «غلطه». الخلاف بيتحل بالورق، والنتيجة تكون مصلحة الشغل.`},
+
+{id:'star4', cat:'B', ar:`احكيلي عن مرة الشغل طلب منك حاجة أكبر من خبرتك — عملت إيه؟`, en:`Tell me about a time the job asked for more than your experience.`,
+ l1Ar:`في أجرو سكيب طلبوا مني أظبط ملف المقاولين كله من الصفر. مقدرتش أقول لأ. رتّبت الملف بنموذج واحد، وراجعته مع المحاسبين، وبقى هو المرجع.`,
+ l1En:`At Agro Scape they asked me to rebuild the entire contractors file from scratch. I could not say no. I built it on one template, reviewed it with the accountants, and it became the reference.`,
+ ansAr:`الموقف: في أجرو سكيب، أول ما مسكت الشغل، طلبوا مني أرتّب ملف المقاولين — كان مبعثر وكل حد عنده نسخة. المهمة: أطلّع ملف واحد مرجعي متطابق مع المحاسبة. التصرف: مقدرتش أقول «ده أكبر مني»، فبدأت بنموذج واحد بسيط فيه كل البيانات الأساسية، وجمعت النسخ القديمة، وراجعت الفروق مع المحاسبين سطر سطر، وحددت إجراء: أي مقاول جديد يدخل على النموذج ده بس. النتيجة: بقى فيه ملف واحد هو المرجع، والخلاف على الأرقام قلّ، وأنا اتعلمت إني أبدأ بنموذج بسيط مش بحل كامل من أول يوم. الدرس: لو الحاجة أكبر من خبرتك، ابدأ بأصغر نسخة تنفع، وحسّنها.`,
+ ansEn:`Situation: at Agro Scape, when I first took the role, they asked me to organise the contractors file, which was scattered with a copy on everyone's desk. Task: produce one reference file that matched accounting. Action: I could not say "that is beyond me", so I started with one simple template holding the core data, collected the old copies, reconciled the differences with the accountants line by line, and set a rule that any new contractor goes on that template only. Result: one reference file, fewer arguments about numbers, and I learned to start with the smallest version that works instead of a full solution on day one. Lesson: if something is bigger than your experience, start with the smallest usable version and improve it.`,
+ pts:[['اخترت موقف حقيقي من خبرتك',2],['مقولتش إنك عارف كل حاجة',2],['وضحت خطواتك',2],['ذكرت إنك سألت وراجعت مع حد أعرف',2],['النتيجة واضحة',1],['ذكرت الدرس',1]],
+ tip:`«مقدرتش أقول لأ» مش ضعف — بس لازم تقول خطوات. اللي بيقول «أنا بعرف أعمل أي حاجة» بيبان مش صادق.`}
+];
+Q_ACCEPT_STAR.forEach(function(x){
+  x.sec='all'; x.size='all'; x.jobs=x.jobs||['admin','purchasing','stores','data','hr','cs','sales'];
+  x.accept='star';
+  QUESTIONS_ALL.push(x);
+});
+
 /* mieo Interview v4.1 — levels: batch 1 */
 const QLVL = {
  'q1':{l1Ar:'أنا اسمي محمد، عندي ١٣ سنة خبرة إدارية وخدمة عملاء. اشتغلت ٦ سنين ونص في eFinance في التقارير ودقة البيانات، ودلوقتي مشرف إداري في أجرو سكيب بمسك مستخلصات المقاولين والتوريدات. بدور على شركة كبيرة فيها مسار واضح.', l1En:'I am Mohamed, with thirteen years in administrative work and customer support. I spent six and a half years at eFinance in reporting and data accuracy, and now I am an administrative supervisor at Agro Scape handling contractor certificates and supplies. I am looking for a large company with a clear path.', fu:[['إيه أكتر حاجة بتشوف نفسك فيها؟','What are you strongest at?','التقارير ومتابعة الأرقام: بطلّع تقرير فيه مستهدف وفعلي وفرق، وبلاقي سبب أي رقم غريب قبل ما حد يسأل.','Reports and following numbers: I produce a report with target, actual and variance, and I find the reason behind any strange number before anyone asks.'],['خبرتك ١٣ سنة في مجالات مختلفة — إيه الخط المشترك؟','Your experience spans different fields - what is the common thread?','كله إداري: ورق ومواعيد وأرقام وناس. أنا بشتغل على إن الشغل يمشي في ميعاده وبورق سليم.','All of it is administrative: paperwork, deadlines, numbers and people. My job is to make the work move on time with clean paperwork.']]},
@@ -1973,7 +2609,7 @@ const SCENARIOS = [
 var LS='mieoInterviewV4';
 var state=null, memOnly=false;
 
-function fresh(){return {version:4,scores:{},pointMisses:{},sessions:[],active:null,demo:false,daily:{last:'',streak:0,done:{}},sector:'factory',written:{},form:{},profile:{},createdAt:Date.now()};}
+function fresh(){return {version:4,scores:{},pointMisses:{},sessions:[],active:null,demo:false,daily:{last:'',streak:0,done:{}},sector:'all',written:{},form:{},profile:{},createdAt:Date.now()};}
 function load(){try{var s=localStorage.getItem(LS); if(s){var o=JSON.parse(s); if(o&&o.version===4) return o;}}catch(e){memOnly=true;} return fresh();}
 function save(){try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){ if(!memOnly){memOnly=true; toast('التقدم مش هيتحفظ بعد قفل الصفحة على المتصفح ده');} }}
 state=load();
@@ -2069,7 +2705,7 @@ function buildQueue(mode){
   p.forEach(function(x){var s=sc(x.id); if(s.mastered)done.push(x.id); else if(s.attempts>0)weak.push(x.id); else unseen.push(x.id);});
   weak.sort(function(a,b){return sc(b).misses-sc(a).misses;});
   var queue;
-  if(mode==='weak')queue=weak.slice();
+  if(mode==='weak')queue=weak.concat(unseen).slice();
   else if(mode==='all')queue=weak.concat(unseen).concat(done.slice(0,5));
   else if(mode==='daily'){var dq=weak.slice(0,3); for(var i=0;i<unseen.length&&dq.length<5;i++)dq.push(unseen[i]); if(!dq.length)dq=done.slice(0,3); queue=dq;}
   else if(mode==='random'){var all=p.map(function(x){return x.id;}); queue=[all[Math.floor(Math.random()*all.length)]];}
@@ -2234,7 +2870,7 @@ function viewQuestion(id){
   body+='<div class="card"><div class="row between"><h2 style="margin:0">المستوى ١ — ٢٠ لـ ٣٠ ثانية</h2><span class="badge n">تحفظه</span></div>'+(x.l1Ar?'<div class="answer">'+esc(x.l1Ar)+'</div><div class="btns" style="margin-top:8px"><button class="speak" data-action="speak" data-text="'+esc(x.l1Ar)+'" data-lang="ar-EG">🔊 اسمعه</button><button class="speak" data-action="speak-slow" data-text="'+esc(x.l1Ar)+'">🔊 ببطء</button></div>':'<div class="small muted">لسه بيتكتب.</div>')+(x.l1En?'<details style="margin-top:8px"><summary class="small" style="cursor:pointer;font-weight:700">English</summary>'+enLine(x.l1En)+'</details>':'')+'</div>';
   body+='<div class="card"><h2>المستوى ٢ — الإجابة الكاملة</h2><div class="answer">'+esc(x.ansAr).replace(/\n/g,'<br>')+'</div>';
   body+='<div class="btns" style="margin-bottom:10px"><button class="speak" data-action="speak" data-text="'+esc(x.ansAr)+'" data-lang="ar-EG">🔊 اسمع الإجابة</button><button class="speak" data-action="speak" data-text="'+esc(x.ansEn)+'" data-lang="en-US">🔊 English</button></div>';
-  body+='<details><summary class="small" style="cursor:pointer;font-weight:700">النسخة الإنجليزية (للحفظ)</summary>'+enLine(x.ansEn)+'</details>';
+  body+='<div style="margin-top:10px"><b class="small">النسخة الإنجليزية (للحفظ)</b>'+enLine(x.ansEn)+'</div>';
   body+='<div class="tip" style="margin-top:10px"><b>نصيحة:</b> '+esc(x.tip)+'</div></div>';
   if(x.fu&&x.fu.length){
     body+='<div class="card"><h2>المستوى ٣ — أسئلة المتابعة</h2><div class="small muted" style="margin-bottom:8px">دي اللي بتتسأل بعد الإجابة. لو عرفت ترد عليها، تبقى جاهز.</div>';
@@ -2467,6 +3103,7 @@ function viewEnglishDetail(i){
 /* ---------- summary ---------- */
 function viewSummary(){
   var body='<div class="row between noprint" style="margin-bottom:12px"><h1 style="margin:0">ملخص الطريق</h1><button class="btn" data-action="print">اطبع / احفظ PDF</button></div>';
+  body+='<div class="printonly"><h2>mieo Interview v6.0 — ملخص الطريق</h2><div class="meta">تدريب الإنترفيو · '+new Date().toLocaleDateString('ar-EG')+'</div></div>';
   body+='<div class="small muted noprint" style="margin-bottom:12px">من المتصفح: طباعة → حفظ كـ PDF. يبقى معاك على الموبايل تذاكره في المواصلات.</div>';
   body+='<div class="card"><h2>٦ قواعد</h2>';
   SUMMARY.rules.forEach(function(r){body+='<div class="pt"><div class="w" style="color:var(--navy)">'+r[0]+'</div><div style="flex:1">'+esc(r[1])+'</div></div>';});
@@ -2548,7 +3185,7 @@ function viewMore(){
   body+='<div class="card"><h2>التقدم والبيانات</h2><div class="small muted" style="margin-bottom:10px">تقدمك محفوظ على الجهاز ده لوحده. انقله من الموبايل للاب بالتصدير والاستيراد.</div><div class="btns"><button class="btn ghost" data-action="export">صدّر تقدمي</button><label class="btn ghost" style="cursor:pointer">استورد ملف<input type="file" id="importfile" accept="application/json,.json" style="display:none"></label></div></div>';
   body+='<div class="card"><h2>ديمو</h2><div class="small muted" style="margin-bottom:10px">بيانات تجريبية تشوف بيها التطبيق شغال، وتمسحها في أي وقت.</div><div class="btns"><button class="btn soft" data-action="demo">حمّل ديمو</button><button class="btn soft" data-action="clear-demo">امسح الديمو</button></div></div>';
   body+='<div class="card"><h2>تصفير</h2><div class="small muted" style="margin-bottom:10px">يمسح كل الدرجات والجلسات والإجابات المكتوبة. مش بيرجع.</div><button class="btn soft" data-action="reset">امسح كل التقدم</button></div>';
-  body+='<div class="card"><div class="row between"><div><b>mieo Interview v5.1</b><div class="small muted">'+QUESTIONS_ALL.length+' سؤال · '+SECTORS.length+' قطاعات · شفوي وتحريري</div></div><div class="small muted">أوفلاين</div></div></div>';
+  body+='<div class="card"><div class="row between"><div><b>mieo Interview v6.0</b><div class="small muted">'+QUESTIONS_ALL.length+' سؤال · '+SECTORS.length+' قطاعات · شفوي وتحريري</div></div><div class="small muted">أوفلاين</div></div></div>';
   return shell('more',body);
 }
 
@@ -2564,6 +3201,7 @@ function render(){
   else if(r==='#/written')body=viewHallWritten();
   else if(r==='#/written/all')body=viewWritten();
   else if((m=r.match(/^#\/w\/q\/(.+)$/)))body=viewWrittenQ(m[1]);
+  else if(r==='#/w/done')body=viewWrittenDone();
   else if((m=r.match(/^#\/w\/en\/(\d+)$/)))body=viewWrittenEn(parseInt(m[1],10));
   else if(r==='#/form')body=viewForm();
   else if(r==='#/formtrain')body=viewFormTrain();
@@ -2667,7 +3305,10 @@ document.addEventListener('click',function(ev){
     state.active.total++; state.active.sum+=g.score; if(g.score>=10)state.active.cleared++;
     state.active.attempts[qq.id]=(state.active.attempts[qq.id]||0)+1;
     state.active.lastScore=g.score; state.active.lastQ=qq.id; state.active.lastMissed=g.missed;
-    if(g.score<10&&state.active.attempts[qq.id]<4)state.active.queue.push(qq.id);
+    state.active.round=state.active.round||1;
+    state.active.roundResults=state.active.roundResults||{};
+    state.active.roundResults[qq.id]=g.score;
+    if(g.score<10){ state.active.retry=state.active.retry||[]; if(state.active.retry.indexOf(qq.id)<0)state.active.retry.push(qq.id); }
     state.active.step='result'; save(); render();
   }
   else if(a==='next-q'){
@@ -2858,7 +3499,7 @@ function importFile(f){
 function exportBank(){
   try{
     var L=[];
-    L.push('mieo Interview v5.1 — بنك الأسئلة ('+QUESTIONS_ALL.length+' سؤال)');
+    L.push('mieo Interview v6.0 — بنك الأسئلة ('+QUESTIONS_ALL.length+' سؤال)');
     L.push('للتدريب الشفهي مع حد أو أي استخدام بره التطبيق. كل سؤال: السؤال، الإجابة النموذجية، نقط التقييم (١٠ درجات)، نصيحة.');
     L.push('');
     SECTORS.forEach(function(sec){
@@ -3689,12 +4330,12 @@ function viewMock(){
   var M=mockState();
   var body='<button class="btn soft" style="margin-bottom:12px" data-action="back">‹ رجوع</button><h1>محاكاة مقابلة</h1>';
   body+='<div class="small muted" style="margin-bottom:12px">أسئلة ورا بعض بمؤقت، وبعدها تقييم ونقاط وملاحظات. اختيارية تمامًا — افتحها وقت ما تحب.</div>';
-  body+='<div class="card"><h2>مقابلة بالـAI</h2><div class="small muted" style="margin-bottom:10px">أسئلة مبنية على الوظيفة اللي بتقدم لها. اختيارية — محتاجة مفتاح من الإعدادات.</div><div class="btns"><button class="btn ghost block" data-action="go" data-to="#/ai">مقابلة بالـAI</button></div></div>';
   body+='<div class="card"><h2>ابدأ محاكاة</h2><div class="small muted" style="margin-bottom:10px">جزئي: ٨ أو ١٠ أسئلة من الفلتر الحالي (القطاع والوظيفة). جامع: كل الأسئلة — اختياري ومش الافتراضي.</div>'
    +'<div class="btns"><button class="btn block" data-action="mock-start" data-n="10">جزئي — ١٠ أسئلة (الافتراضي)</button>'
    +'<button class="btn ghost block" data-action="mock-start" data-n="8">جزئي — ٨ أسئلة</button>'
    +'<button class="btn ghost block" data-action="mock-start-all">جامع — كل الأسئلة ('+QUESTIONS_ALL.length+')</button></div>'
    +'<div class="small muted" style="margin-top:8px">الفلتر الحالي: '+esc(sectorOf(state.sector).short)+(filterJob&&filterJob!=='all'?' · '+esc(jobName(filterJob)):'')+'</div></div>';
+  body+='<div class="card"><h2>مقابلة بالـAI</h2><div class="small muted" style="margin-bottom:10px">أسئلة مبنية على الوظيفة اللي بتقدم لها. اختيارية — محتاجة مفتاح من الإعدادات.</div><div class="btns"><button class="btn ghost block" data-action="go" data-to="#/ai">مقابلة بالـAI</button></div></div>';
   body+='';
   if(M.attempts.length){
     body+='<div class="card"><h2>آخر المحاولات</h2>';
@@ -3738,7 +4379,7 @@ function viewMockResult(){
   var score=cnt?Math.round(sum/cnt):0;
   var body='<h1>نتيجة المحاكاة</h1>';
   body+='<div class="card"><div class="row between"><div><div class="scorebig">'+score+'/10</div><div class="small muted">'+cnt+' سؤال متقيّم من '+A.ids.length+'</div></div><div>'+(score>=8?'<span class="badge m">جاهز</span>':'<span class="badge n">كمّل تدريب</span>')+'</div></div>';
-  body+='<div class="small muted" style="margin-top:8px">الدرجة دي متوسط الأسئلة اللي قيّمتها بس ('+cnt+' من '+A.ids.length+'). الأسئلة المتخطية مش داخلة في الحساب.</div></div>';
+  body+='<div class="small muted" style="margin-top:8px">الدرجة دي متوسط الـ'+cnt+' سؤال اللي قيّمتها — الأسئلة المتخطية مش داخلة في الحساب.</div></div>';
   body+='<div class="card"><h2>التفصيل</h2>';
   A.ids.forEach(function(id,i){
     var q=QUESTIONS_ALL.filter(function(x){return x.id===id;})[0]; if(!q)return;
@@ -6093,6 +6734,650 @@ function fixHeaderFilter(){
                (typeof filterJob!=='undefined'&&filterJob&&filterJob!=='all');
   el.textContent=base+(filtered?' (فلتر)':'');
 }
+
+/* ===== mieo Interview v6.0 — قفل (تكملة للنظام الموجود)، رجوع لنفس المكان، تقييم بالصوت، التالي، محاكاة وظيفة ===== */
+
+/* ---------- ١) القفل: بيستخدم نظام الباسورد الموجود (#/p/lock) ---------- */
+function resumeTarget(){
+  if(state.mock&&state.mock.active)return '#/mock/run';
+  if(state.active)return '#/train/all';
+  var r=state.lastRoute||'';
+  if(r&&r.indexOf('#/')===0)return r;
+  return '#/home';
+}
+function lockNow(){
+  if(!lockState().on){ toast('مفيش باسورد — حطه من باسورد الواجهة'); return; }
+  state.lastRoute=(state.mock&&state.mock.active)?'#/mock/run':((state.active)?'#/train/all':route());
+  save();
+  mieUnlocked=false;
+  render();
+  window.scrollTo(0,0);
+}
+var idleAt=Date.now(), IDLE_MS=5*60*1000;
+['pointerdown','keydown','touchstart','wheel','scroll'].forEach(function(ev){
+  window.addEventListener(ev,function(){ idleAt=Date.now(); },{passive:true});
+});
+setInterval(function(){
+  if(!lockState().on||!mieUnlocked)return;
+  if(Date.now()-idleAt>=IDLE_MS)lockNow();
+},15000);
+
+/* فتح القفل: يرجع لنفس المكان اللي وقف عنده */
+function mieLockOpen(){
+  var el=document.getElementById('lock-pass');
+  var msg=document.getElementById('lock-msg');
+  if(el&&mieCheckPass(el.value)){
+    mieUnlocked=true;
+    var t=resumeTarget();
+    if(location.hash!==t){ location.hash=t; } else { render(); }
+    if(route()===t)render();
+    return;
+  }
+  if(msg)msg.textContent='الباسورد غلط';
+}
+/* نسيت الباسورد: تأكيد بكلمة → نسخة احتياطية → باسورد جديد. البيانات مش بتتمسح. */
+var FP={step:0,err:''};
+function mieLockView(){
+  var h='<div class="shell"><div class="main" style="padding-top:32px"><div class="wrap" style="max-width:440px;margin:0 auto">';
+  if(FP.step===0){
+    h+='<div class="card"><h1 style="margin-bottom:6px">مقفول</h1><div class="small muted" style="margin-bottom:12px">اكتب باسورد الواجهة عشان تفتح.</div>'
+      +'<input id="lock-pass" type="password" dir="ltr" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;text-align:left" placeholder="الباسورد">'
+      +'<div class="btns" style="margin-top:12px"><button class="btn block" data-action="mie-lock-open">افتح</button></div>'
+      +'<div id="lock-msg" class="small" style="color:var(--warn);margin-top:8px"></div>'
+      +'<hr class="sep"><div class="small muted">الباسورد ده قفل شكلي للواجهة، مش تشفير. أي حد فاهم يقدر يقرا البيانات من الملف.</div>'
+      +'<div class="btns" style="margin-top:10px"><button class="btn ghost block" data-action="fp-start">نسيت الباسورد؟</button></div></div>';
+  }else if(FP.step===1){
+    h+='<div class="card"><h1 style="margin-bottom:6px">نسيت الباسورد</h1><div class="small muted" style="margin-bottom:12px">مش هنمسح حاجة. اكتب الجملة دي بالظبط: <b>فقدت الباسورد</b></div>'
+      +'<input id="fp-confirm" placeholder="اكتب: فقدت الباسورد" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;text-align:center">'
+      +'<div class="small" style="color:var(--warn);margin-top:8px">'+esc(FP.err)+'</div>'
+      +'<div class="btns" style="margin-top:12px"><button class="btn block" data-action="fp-confirm">كمّل</button><button class="btn ghost block" data-action="fp-cancel">رجوع</button></div></div>';
+  }else if(FP.step===2){
+    h+='<div class="card"><h1 style="margin-bottom:6px">خد نسخة احتياطية الأول</h1><div class="small muted" style="margin-bottom:12px">هننزّل ملف فيه كل بياناتك ودرجاتك. بعد كده تحط باسورد جديد — مفيش حاجة بتتمسح.</div>'
+      +'<div class="btns"><button class="btn block" data-action="fp-backup">نزّل النسخة الاحتياطية</button><button class="btn ghost block" data-action="fp-next">نزّلتها — كمّل</button></div></div>';
+  }else{
+    h+='<div class="card"><h1 style="margin-bottom:6px">باسورد جديد</h1>'
+      +'<input id="fp-new1" type="password" placeholder="الباسورد الجديد" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;text-align:center;margin-bottom:8px">'
+      +'<input id="fp-new2" type="password" placeholder="اكتبه تاني" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;text-align:center">'
+      +'<div class="small" style="color:var(--warn);margin-top:8px">'+esc(FP.err)+'</div>'
+      +'<div class="btns" style="margin-top:12px"><button class="btn block" data-action="fp-save">احفظ وافتح</button></div></div>';
+  }
+  h+='</div></div></div>';
+  return h;
+}
+
+/* ---------- ٢) عدّاد الفاضل جنب فلتر القطاع ---------- */
+function sectorChips(){
+  var h='<div class="chips">';
+  SECTORS.forEach(function(s){h+='<button class="chip'+(state.sector===s.id?' on':'')+'" data-action="sector" data-id="'+s.id+'">'+s.short+'</button>';});
+  h+='</div>';
+  var tot=QUESTIONS_ALL.filter(function(x){return inSector(x)&&inSize(x)&&inJob(x);}).length;
+  var left=QUESTIONS_ALL.filter(function(x){return inSector(x)&&inSize(x)&&inJob(x)&&!sc(x.id).mastered;}).length;
+  h+='<div class="small muted" style="margin:6px 0 2px">فاضلك '+left+' سؤال في '+sectorOf(state.sector).short+' — من '+tot+'.</div>';
+  return h;
+}
+
+/* ---------- ٣) التقييم بالصوت ---------- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+var VOICE_STOP={'من':1,'في':1,'على':1,'عن':1,'الي':1,'إلى':1,'انا':1,'أنا':1,'هو':1,'هي':1,'ده':1,'دي':1,'اللي':1,'مع':1,'كان':1,'كانت':1,'مش':1,'ما':1,'لا':1,'بس':1,'او':1,'أو':1,'ثم':1,'قد':1,'كل':1,'بعد':1,'قبل':1,'عند':1,'عندي':1,'لما':1,'لو':1,'إن':1,'ان':1,'أن':1,'the':1,'and':1,'for':1,'that':1,'with':1,'you':1,'was':1,'are':1,'have':1,'this':1,'but':1,'not':1,'from':1};
+function normTxt(t){
+  return String(t||'').toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+    .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+    .replace(/[^\u0600-\u06FF0-9a-z\s]/g,' ')
+    .replace(/\s+/g,' ').trim();
+}
+function keyTokens(t){
+  var seen={}, out=[];
+  normTxt(t).split(' ').forEach(function(w){ if(w.length>=3&&!VOICE_STOP[w]&&!seen[w]){seen[w]=1;out.push(w);} });
+  return out;
+}
+function voiceScore(model,said){
+  var m=keyTokens(model), s=' '+normTxt(said)+' ';
+  var saidWords=normTxt(said).split(' ').filter(Boolean).length;
+  var matched=m.filter(function(w){
+    if(s.indexOf(' '+w+' ')>=0)return true;
+    if(w.length>5&&s.indexOf(' '+w.slice(0,4))>=0)return true;
+    return false;
+  });
+  var ratio=m.length?matched.length/m.length:0;
+  if(saidWords<6)ratio=Math.min(ratio,0.25);
+  var score=Math.round(Math.pow(ratio,0.75)*10);
+  if(matched.length>=2&&score<2)score=2;
+  if(saidWords<6)score=Math.min(score,4);
+  return {score:Math.max(0,Math.min(10,score)),matched:matched.length,total:m.length,
+    missing:m.filter(function(w){return matched.indexOf(w)<0;}).slice(0,6),words:saidWords};
+}
+function voiceCardHTML(x){
+  var h='<h2>قيّم إجابتك بالصوت</h2>';
+  h+='<div class="small muted" style="margin-bottom:8px">جاوب بصوت عالي، والتطبيق يسمعك ويقارن كلامك بالإجابة النموذجية ويطلعلك درجة من ١٠.</div>';
+  if(!SR){
+    h+='<div class="tip">المتصفح ده مش بيدعم تحويل الكلام. استخدم التقييم اليدوي، أو افتح التطبيق من Chrome أو Safari.</div>';
+  }else{
+    h+='<div class="btns"><button class="btn" data-action="voice-start" data-qid="'+x.id+'" data-lang="ar-EG">🎤 جاوب بالعربي</button><button class="btn ghost" data-action="voice-start" data-qid="'+x.id+'" data-lang="en-US">🎤 Answer in English</button></div>';
+  }
+  h+='<div id="voice-out" style="margin-top:10px"></div>';
+  return h;
+}
+function injectVoice(){
+  var wrap=document.querySelector('.main > .wrap'); if(!wrap)return;
+  var old=document.getElementById('voice-card'); if(old&&old.parentNode)old.parentNode.removeChild(old);
+  var r=route(), m, x=null;
+  if((m=r.match(/^#\/q\/(.+)$/)))x=q(m[1]);
+  else if((m=r.match(/^#\/w\/q\/(.+)$/)))x=q(m[1]);
+  else if(r==='#/train/all'&&state.active&&state.active.step==='answer')x=curQ();
+  if(!x)return;
+  var card=document.createElement('div'); card.className='card'; card.id='voice-card';
+  card.innerHTML=voiceCardHTML(x);
+  var first=wrap.querySelector('.card');
+  if(first&&first.parentNode===wrap)wrap.insertBefore(card,first.nextSibling); else wrap.appendChild(card);
+  try{ if(typeof arDigitsAll==='function')arDigitsAll(card); }catch(e){}
+}
+function startVoice(qid,lang){
+  if(!SR){ toast('المتصفح مش بيدعم تحويل الكلام'); return; }
+  var out=document.getElementById('voice-out');
+  if(out)out.innerHTML='<div class="small muted">بسمعك… اتكلم عادي.</div>';
+  var rec=new SR();
+  rec.lang=lang||'ar-EG'; rec.interimResults=false; rec.continuous=false; rec.maxAlternatives=1;
+  var done=false;
+  rec.onresult=function(ev){
+    done=true;
+    var said='';
+    for(var i=0;i<ev.results.length;i++)said+=ev.results[i][0].transcript+' ';
+    var x=q(qid); if(!x)return;
+    var model=(lang==='en-US')?(x.ansEn||''):(x.ansAr||'');
+    var r=voiceScore(model,said);
+    var o=document.getElementById('voice-out');
+    if(!o)return;
+    var h='<div class="card tight" style="text-align:right"><div class="row between"><b>درجتك بالصوت</b><span class="badge '+(r.score>=7?'m':'n')+'">'+r.score+' من ١٠</span></div>';
+    h+='<div class="small muted" style="margin-top:6px">قلت '+r.words+' كلمة، وطابقت '+r.matched+' من '+r.total+' نقط أساسية في الإجابة النموذجية.</div>';
+    if(r.missing.length)h+='<div class="tip" style="margin-top:8px"><b>ناقصك تتكلم عن:</b> '+esc(r.missing.join(' · '))+'</div>';
+    h+='<div class="small" style="margin-top:8px"><b>اللي سمعته:</b> '+esc(said.trim())+'</div>';
+    h+='<div class="small muted" style="margin-top:6px">الدرجة تقريبية على المعنى — اسمع الإجابة النموذجية وقارن.</div></div>';
+    o.innerHTML=h;
+    try{ if(typeof arDigitsAll==='function')arDigitsAll(o); }catch(e){}
+  };
+  rec.onerror=function(e){
+    var o=document.getElementById('voice-out');
+    if(o)o.innerHTML='<div class="tip">مش عارف أسمعك ('+esc(e.error||'خطأ')+'). اسمح للمايك من المتصفح وجرب تاني، أو استخدم التقييم اليدوي.</div>';
+  };
+  rec.onend=function(){ if(!done){ var o=document.getElementById('voice-out'); if(o&&!o.innerHTML)o.innerHTML='<div class="small muted">مفيش كلام اتسجل — جرب تاني.</div>'; } };
+  try{ rec.start(); }catch(e){ var o=document.getElementById('voice-out'); if(o)o.innerHTML='<div class="tip">مش عارف أشغل المايك — جرب تاني.</div>'; }
+}
+
+/* ---------- ٤) «التالي» في التحريري (زرار واحد، وفي آخر الفلتر بيبقى نتيجة) ---------- */
+function nextQuestionId(id){
+  var list=pool(), i=-1, k;
+  for(k=0;k<list.length;k++){ if(list[k].id===id){i=k;break;} }
+  if(i<0)list=QUESTIONS_ALL.slice();
+  for(k=0;k<list.length;k++){ if(list[k].id===id&&k+1<list.length)return list[k+1].id; }
+  return '';
+}
+function injectNext(){
+  var r=route(), m;
+  if(!(m=r.match(/^#\/w\/q\/(.+)$/)))return;
+  var id=m[1];
+  var old=document.getElementById('next-card'); if(old&&old.parentNode)old.parentNode.removeChild(old);
+  var rec=state.written&&state.written[id];
+  if(!rec||!rec.checked)return;
+  var R=wRound();
+  if(R.ids.indexOf(id)<0)R.ids.push(id);
+  wRoundRecord(id);
+  var i=R.ids.indexOf(id);
+  var nx=(i>=0&&i+1<R.ids.length)?R.ids[i+1]:'';
+  var left=Math.max(0,R.ids.length-(i+1));
+  var wrap=document.querySelector('.main > .wrap'); if(!wrap)return;
+  var card=document.createElement('div'); card.className='card'; card.id='next-card';
+  var score=wScoreOf(id);
+  card.innerHTML='<div class="small muted" style="margin-bottom:8px">الجولة '+R.round+' — '+(left?'فاضلك '+arCount(left,'سؤال واحد','سؤالين','أسئلة')+' في الجولة':'دي آخر حاجة في الجولة')+(score!==null&&score<10?' · السؤال ده هيرجع في الجولة اللي بعدها':'')+'</div>'
+   +'<div class="btns">'+(nx?'<button class="btn block" data-action="go" data-to="#/w/q/'+nx+'">التالي — السؤال اللي بعده ›</button>':'<button class="btn block" data-action="go" data-to="#/w/done">التالي — نتيجة الجولة ›</button>')+'</div>';
+  wrap.appendChild(card);
+  try{ if(typeof arDigitsAll==='function')arDigitsAll(card); }catch(e){}
+}
+function viewWrittenDone(){
+  var R=wRound();
+  var rows=(R.ids||[]).map(function(id,k){
+    var x=q(id); if(!x)return '';
+    var v=(R.results[id]!==undefined)?R.results[id]:wScoreOf(id);
+    return '<div class="row between" style="padding:6px 0;border-bottom:1px solid var(--line)"><div style="flex:1">'+(k+1)+'. '+esc(x.ar.slice(0,60))+'</div><div class="small"><b>'+(v===null?'—':v)+'</b> من ١٠</div></div>';
+  }).join('');
+  var retry=R.retry||[];
+  var body='<button class="btn soft" style="margin-bottom:12px" data-action="go" data-to="#/written">‹ تحريري</button><h1>نتيجة الجولة '+R.round+'</h1>';
+  body+='<div class="card">'+(rows||'<div class="small muted">لسه ماكتبتش حاجة في الجولة دي.</div>')+'</div>';
+  if(retry.length){
+    body+='<div class="card"><div class="tip"><b>فاضلك '+arCount(retry.length,'سؤال واحد','سؤالين','أسئلة')+' في الجولة</b> — اللي كتبتهم بأقل من ١٠ هيرجعوا في جولة تانية.</div><div class="btns" style="margin-top:10px"><button class="btn block" data-action="w-round-next">ابدأ الجولة اللي بعدها ('+retry.length+')</button></div></div>';
+  }else{
+    body+='<div class="card"><div class="tip"><b>كل اللي كتبته ١٠/١٠ في الجولة دي.</b> الأسئلة اللي اتقنتها بترجع في المراجعة بس.</div></div>';
+  }
+  body+='<div class="btns"><button class="btn ghost block" data-action="go" data-to="#/written/all">كل الأسئلة</button><button class="btn ghost block" data-action="go" data-to="#/summary">حمّل ملخص الطريق PDF</button></div>';
+  return shell('written',body);
+}
+
+/* ---------- ٥) تدريب الضعيف: بيكمّل الزرار الموجود (data-mode="weak") ---------- */
+var startSessionV6=startSession;
+startSession=function(mode){
+  startSessionV6(mode);
+  if(mode==='weak'&&state.active&&typeof state.active.baseline!=='number'){
+    var ids=state.active.queue||[], b=0;
+    ids.forEach(function(id){b+=(sc(id).best||0);});
+    state.active.baseline=ids.length?Math.round(b/ids.length*10)/10:0;
+    save();
+  }
+};
+function injectWeakButton(){
+  if(route()!=='#/home')return;
+  if(document.querySelector('[data-mode="weak"]'))return;   /* الزرار موجود أصلاً في كارت «أضعف ٣ عندك» */
+  var old=document.getElementById('weak-card'); if(old&&old.parentNode)old.parentNode.removeChild(old);
+  var wrap=document.querySelector('.main > .wrap'); if(!wrap)return;
+  var left=QUESTIONS_ALL.filter(function(x){return !sc(x.id).mastered;}).length;
+  var card=document.createElement('div'); card.className='card'; card.id='weak-card';
+  card.innerHTML='<h2 style="margin:0">درّبني على اللي أنا ضعيف فيه</h2><div class="small muted">'+(left?left+' سؤال: اللي جبت فيه أقل من ١٠ + اللي ماجربتوش':'كله متقن')+'</div>'
+   +'<div class="btns" style="margin-top:10px"><button class="btn block" data-action="start" data-mode="weak">درّبني على اللي وقعت فيه بس</button></div>';
+  var h1=wrap.querySelector('h1');
+  if(h1&&h1.nextSibling)wrap.insertBefore(card,h1.nextSibling); else wrap.insertBefore(card,wrap.firstChild);
+  try{ if(typeof arDigitsAll==='function')arDigitsAll(card); }catch(e){}
+}
+function injectWeakEnd(){
+  if(route()!=='#/train/all')return;
+  var old=document.getElementById('weak-end'); if(old&&old.parentNode)old.parentNode.removeChild(old);
+  if(!state.active||state.active.mode!=='weak'||typeof state.active.baseline!=='number')return;
+  if((document.body.innerText||'').indexOf('خلصت الجلسة')<0)return;
+  var ids=state.active.queue||[], now=0;
+  ids.forEach(function(id){now+=(sc(id).best||0);});
+  now=ids.length?Math.round(now/ids.length*10)/10:0;
+  var diff=Math.round((now-state.active.baseline)*10)/10;
+  var wrap=document.querySelector('.main > .wrap'); if(!wrap)return;
+  var card=document.createElement('div'); card.className='card'; card.id='weak-end';
+  card.innerHTML='<h2>قد إيه اتحسنت</h2><div class="row between"><div><div class="small muted">قبل</div><div class="big">'+state.active.baseline+' من ١٠</div></div><div><div class="small muted">بعد</div><div class="big">'+now+' من ١٠</div></div><div><div class="small muted">الفرق</div><div class="big">'+(diff>0?'+':'')+diff+'</div></div></div>'
+   +'<div class="btns" style="margin-top:10px"><button class="btn block" data-action="go" data-to="#/summary">حمّل ملخص الطريق PDF</button><button class="btn ghost block" data-action="start" data-mode="weak">درّبني تاني على الضعيف</button></div>';
+  wrap.appendChild(card);
+  try{ if(typeof arDigitsAll==='function')arDigitsAll(card); }catch(e){}
+}
+
+/* ---------- ٦) محاكاة وظيفة ---------- */
+function startJobMock(jobId){
+  var list=QUESTIONS_ALL.filter(function(x){return (x.jobs||[]).indexOf(jobId)>=0;});
+  var per={A:2,B:2,C:2,D:2,E:1,F:1}, ids=[];
+  ['A','B','C','D','E','F'].forEach(function(c){
+    var part=list.filter(function(x){return x.cat===c;});
+    part=part.slice().sort(function(){return Math.random()-0.5;});
+    part.slice(0,per[c]).forEach(function(x){ids.push(x.id);});
+  });
+  if(ids.length<5){ toast('مفيش أسئلة كفاية للوظيفة دي'); return; }
+  state.mock.active={ids:ids,idx:0,startedAt:Date.now(),scores:{},notes:'',perQ:60,job:jobId};
+  save(); go('#/mock/run');
+}
+function injectJobMockCard(){
+  if(route()!=='#/mock')return;
+  var old=document.getElementById('jobmock-card'); if(old&&old.parentNode)old.parentNode.removeChild(old);
+  var wrap=document.querySelector('.main > .wrap'); if(!wrap)return;
+  var card=document.createElement('div'); card.className='card'; card.id='jobmock-card';
+  var h='<h2>محاكاة وظيفة</h2><div class="small muted" style="margin-bottom:10px">اختار وظيفتك، والأسئلة تيجي بترتيب المقابلة: تعريف، خبرة، أرقام وتقارير، تنسيق، ضغط، وأخيرًا الراتب.</div><div class="chips">';
+  JOBS.forEach(function(j){ h+='<button class="chip" data-action="job-mock" data-id="'+j.id+'">'+j.name+'</button>'; });
+  card.innerHTML=h+'</div>';
+  var first=wrap.querySelector('.card');
+  if(first&&first.parentNode===wrap)wrap.insertBefore(card,first.nextSibling); else wrap.appendChild(card);
+  try{ if(typeof arDigitsAll==='function')arDigitsAll(card); }catch(e){}
+}
+function injectJobReport(){
+  if(route()!=='#/mock/result')return;
+  var old=document.getElementById('job-report'); if(old&&old.parentNode)old.parentNode.removeChild(old);
+  var M=mockState(), A=M.active;
+  if(!A||!A.job)return;
+  var wrap=document.querySelector('.main > .wrap'); if(!wrap)return;
+  var byCat={}, cnt={};
+  A.ids.forEach(function(id){
+    var x=q(id); if(!x)return;
+    var v=A.scores[id]; if(v===undefined)return;
+    byCat[x.cat]=(byCat[x.cat]||0)+v; cnt[x.cat]=(cnt[x.cat]||0)+1;
+  });
+  var rows=Object.keys(byCat).map(function(c){return {c:c,avg:Math.round(byCat[c]/cnt[c]*10)/10,n:cnt[c]};}).sort(function(a,b){return b.avg-a.avg;});
+  var card=document.createElement('div'); card.className='card'; card.id='job-report';
+  var h='<h2>تقرير محاكاة '+esc(jobOf(A.job).name)+'</h2>';
+  if(rows.length){
+    h+='<div class="small muted" style="margin-bottom:8px">أقوى حاجة: '+catName(rows[0].c)+' ('+rows[0].avg+' من ١٠) · أضعف حاجة: '+catName(rows[rows.length-1].c)+' ('+rows[rows.length-1].avg+' من ١٠)</div>';
+    rows.forEach(function(r){ h+='<div class="row between" style="padding:6px 0;border-bottom:1px solid var(--line)"><div>'+catName(r.c)+'</div><div class="small"><b>'+r.avg+'</b> من ١٠ · '+r.n+' سؤال</div></div>'; });
+  }
+  h+='<div class="btns" style="margin-top:10px"><button class="btn block" data-action="go" data-to="#/summary">حمّل ملخص الطريق PDF</button><button class="btn ghost block" data-action="job-mock-again" data-id="'+A.job+'">محاكاة تانية لنفس الوظيفة</button></div>';
+  card.innerHTML=h;
+  wrap.appendChild(card);
+  try{ if(typeof arDigitsAll==='function')arDigitsAll(card); }catch(e){}
+}
+
+/* ---------- ٧) صفحة أكتر بتلات مجموعات ---------- */
+function viewMore(){
+  function card(to,title,sub){ return '<button class="card tight" style="text-align:right" data-action="go" data-to="'+to+'"><h3 style="margin:0">'+title+'</h3><div class="small muted">'+sub+'</div></button>'; }
+  var body='<h1>أكتر</h1>';
+  body+='<div class="btns" style="margin-bottom:12px"><button class="btn soft block" data-action="lock-now">🔒 اقفل دلوقتي</button></div>';
+  body+='<h2 style="margin:16px 0 8px">تدريب</h2><div class="grid two">';
+  body+=card('#/questions','كل الأسئلة',QUESTIONS_ALL.length+' سؤال بفلتر القطاع والوظيفة');
+  body+=card('#/task','التاسك العملي','تقرير + أرقام مش متطابقة');
+  body+=card('#/english','أسئلة الإنجليزي','١٠ أسئلة + عبارات');
+  body+=card('#/engtest','اختبار الإنجليزي','٢٣ سؤال · ١٠ دقايق · من ١٠');
+  body+=card('#/formtrain','مدرب النموذج','١٦ خانة + تمرين للفورم');
+  body+=card('#/memorize','احفظ','تعريفك + فيلم شفته');
+  body+=card('#/scenarios','المواقف والضغط',SCENARIOS.length+' موقف — سؤال صعب وردّ');
+  body+=card('#/roles','الوظايف','٨ وظايف: يومك ومهامك وأسئلتها');
+  body+=card('#/accept','باكچ القبول','٣٠ سؤال معروف + ضغط + أسباب الرفض + قراءة المقابلة');
+  body+=card('#/review','مراجعة','اللي اتقنته يرجعلك في ميعاده');
+  body+=card('#/plan','خطة التدريب','ساعة أو ساعة ونص');
+  body+='</div>';
+  body+='<h2 style="margin:18px 0 8px">بياناتك</h2><div class="grid two">';
+  body+=card('#/progress','تقدمي','إيه اللي بيتحسن وإيه اللي واقف');
+  body+=card('#/summary','ملخص الطريق','للطباعة وحفظ PDF');
+  body+=card('#/myq','أسئلتي','ضيف سؤالك ويدخل البنك');
+  body+=card('#/profile','بياناتي','مرة واحدة — وتنتقل بملف');
+  body+='</div>';
+  body+='<h2 style="margin:18px 0 8px">إعدادات</h2><div class="grid two">';
+  body+=card('#/settings','الإعدادات','بياناتك وإعداداتك');
+  body+=card('#/p/lock','باسورد الواجهة',(lockState().on?'مقفول — بيتقفل تلقائي بعد ٥ دقايق':'مفيش باسورد'));
+  body+=card('#/form','الفورم','بياناتك للـapplication');
+  body+='</div>';
+  body+='<div class="card" style="margin-top:10px"><h2>نطق بالعربي</h2><div class="small muted" style="margin-bottom:10px">لما تشغّله، تحت كل جملة إنجليزي هيظهر سطر بالحروف العربية يساعدك تنطقها. تقريبي — الصوت هو الأصل.</div><div class="chips">'+translitBtn()+'</div></div>';
+  body+='<div class="card"><h2>بنك الأسئلة</h2><div class="small muted" style="margin-bottom:10px">ينزّل ملف فيه كل الأسئلة والإجابات والنقط — للتدريب الشفهي مع حد، أو تستخدمه بره التطبيق.</div><button class="btn ghost block" data-action="export-bank">نزّل بنك الأسئلة (نص)</button></div>';
+  body+='<div class="card"><h2>التقدم والبيانات</h2><div class="small muted" style="margin-bottom:10px">تقدمك محفوظ على الجهاز ده لوحده. انقله من الموبايل للاب بالتصدير والاستيراد.</div><div class="btns"><button class="btn ghost" data-action="export">صدّر تقدمي</button><label class="btn ghost" style="cursor:pointer">استورد ملف<input type="file" id="importfile" accept="application/json,.json" style="display:none"></label></div></div>';
+  body+='<div class="card"><h2>ديمو</h2><div class="small muted" style="margin-bottom:10px">بيانات تجريبية تشوف بيها التطبيق شغال، وتمسحها في أي وقت.</div><div class="btns"><button class="btn soft" data-action="demo">حمّل ديمو</button><button class="btn soft" data-action="clear-demo">امسح الديمو</button></div></div>';
+  body+='<div class="card"><h2>تصفير</h2><div class="small muted" style="margin-bottom:10px">يمسح كل الدرجات والجلسات والإجابات المكتوبة. مش بيرجع.</div><button class="btn soft" data-action="reset">امسح كل التقدم</button></div>';
+  body+='<div class="card"><div class="row between"><div><b>mieo Interview v6.0</b><div class="small muted">'+QUESTIONS_ALL.length+' سؤال · '+SECTORS.length+' قطاعات · شفوي وتحريري ومحاكاة</div></div><span class="badge u">'+(state.gate&&state.gate.level?state.gate.level:'—')+'</span></div></div>';
+  return shell('more',body);
+}
+
+
+function arCount(n,one,two,many){
+  n=Number(n)||0;
+  if(n===1)return one;
+  if(n===2)return two;
+  if(n>=3&&n<=10)return n+' '+many;
+  return n+' سؤال';
+}
+/* ---------- ١٠) الجولات: السؤال اللي أقل من ١٠/١٠ يرجع في نفس الجلسة لحد ما يبقى ١٠ ---------- */
+function roundStartNext(){
+  var a=state.active; if(!a)return;
+  var ids=(a.retry||[]).slice();
+  if(!ids.length)return;
+  a.queue=ids; a.retry=[]; a.idx=0; a.step='answer'; a.checks={}; a.round=(a.round||1)+1;
+  save(); render();
+  toast('الجولة '+(a.round)+' — '+ids.length+' سؤال');
+}
+function injectRoundCounter(){
+  if(route()!=='#/train/all'||!state.active)return;
+  var old=document.getElementById('round-line'); if(old&&old.parentNode)old.parentNode.removeChild(old);
+  var a=state.active;
+  if(!a.queue||!a.queue.length)return;
+  var left=Math.max(0,a.queue.length-a.idx);
+  var retry=(a.retry||[]).length;
+  var wrap=document.querySelector('.main > .wrap'); if(!wrap)return;
+  var d=document.createElement('div'); d.id='round-line'; d.className='small muted';
+  d.style.cssText='margin:0 0 8px;font-weight:700';
+  d.textContent='الجولة '+(a.round||1)+' — فاضلك '+arCount(left,'سؤال واحد','سؤالين','أسئلة')+' في الجولة'+(retry?' · فاضل '+arCount(retry,'سؤال واحد','سؤالين','أسئلة')+' هيرجع في الجولة اللي بعدها':'');
+  var first=wrap.querySelector('.card');
+  if(first&&first.parentNode===wrap)wrap.insertBefore(d,first); else wrap.appendChild(d);
+  try{ if(typeof arDigitsAll==='function')arDigitsAll(d); }catch(e){}
+}
+var roundTimer=null;
+function injectRoundEnd(){
+  if(route()!=='#/train/all'||!state.active)return;
+  var a=state.active;
+  var old=document.getElementById('round-end'); if(old&&old.parentNode)old.parentNode.removeChild(old);
+  var t=document.body.innerText||'';
+  if(t.indexOf('خلصت الجلسة')<0)return;
+  var retry=(a.retry||[]);
+  var wrap=document.querySelector('.main > .wrap'); if(!wrap)return;
+  var d=document.createElement('div'); d.className='card'; d.id='round-end';
+  var res=a.roundResults||{};
+  var rows=(a.queue||[]).map(function(id,i){
+    var x=q(id); if(!x)return '';
+    var sc2=(res[id]!==undefined)?res[id]:0;
+    return '<div class="row between" style="padding:6px 0;border-bottom:1px solid var(--line)"><div style="flex:1">'+(i+1)+'. '+esc(x.ar.slice(0,60))+'</div><div class="small"><b>'+sc2+'</b> من ١٠</div></div>';
+  }).join('');
+  var h='<h2 style="margin:0">خلصت الجولة '+(a.round||1)+'</h2>';
+  h+=rows?'<div style="margin-top:8px">'+rows+'</div>':'';
+  if(retry.length){
+    h+='<div class="tip" style="margin-top:10px"><b>فاضلك '+arCount(retry.length,'سؤال واحد','سؤالين','أسئلة')+' في الجولة</b> — اللي جبت فيهم أقل من ١٠ هيرجعوا حالًا.</div>';
+    h+='<div class="btns" style="margin-top:10px"><button class="btn block" data-action="round-next">ابدأ الجولة اللي بعدها ('+retry.length+')</button></div>';
+    h+='<div class="small muted" style="margin-top:6px" id="round-count">هتبدأ لوحدها بعد ٤ ثواني…</div>';
+  }else{
+    h+='<div class="tip" style="margin-top:10px"><b>كله ١٠/١٠ في الجولة دي.</b> الأسئلة اللي اتقنتها بترجع في المراجعة بس.</div>';
+  }
+  d.innerHTML=h;
+  wrap.insertBefore(d,wrap.firstChild);
+  try{ if(typeof arDigitsAll==='function')arDigitsAll(d); }catch(e){}
+  if(retry.length){
+    if(roundTimer){clearTimeout(roundTimer);roundTimer=null;}
+    roundTimer=setTimeout(function(){ roundTimer=null; roundStartNext(); },4000);
+  }
+}
+
+/* ---------- ١١) جولات التحريري ---------- */
+function wRound(){ if(!state.wRound)state.wRound={ids:[],round:1,retry:[],results:{},done:false}; return state.wRound; }
+function wRoundStart(list){
+  state.wRound={ids:(list||pool().map(function(x){return x.id;})),round:1,retry:[],results:{},done:false};
+  save();
+}
+function wScoreOf(id){
+  var x=q(id), w=state.written&&state.written[id];
+  if(!x||!w||!w.checked)return null;
+  var s=0;
+  for(var i in (w.checks||{})){ if(w.checks[i]&&x.pts[+i])s+=x.pts[+i][1]; }
+  return Math.min(10,s);
+}
+function wRoundRecord(id){
+  var R=wRound(), sc2=wScoreOf(id);
+  if(sc2===null)return;
+  R.results[id]=sc2;
+  if(sc2<10){ if(R.retry.indexOf(id)<0)R.retry.push(id); }
+  else { var k=R.retry.indexOf(id); if(k>=0)R.retry.splice(k,1); }
+  save();
+}
+function injectWrittenRound(){
+  if(route()!=='#/written/all')return;
+  var R=state.wRound;
+  if(!R||R.done||!R.ids||!R.ids.length)wRoundStart();
+}
+
+/* ---------- ٨) الهوك ---------- */
+var prevAfter26=mieAfterRender;
+mieAfterRender=function(){
+  prevAfter26();
+  if(lockState().on&&!mieUnlocked)return;
+  injectVoice();
+  injectWrittenRound();
+  injectNext();
+  injectRoundCounter();
+  injectRoundEnd();
+  injectWeakButton();
+  injectWeakEnd();
+  injectJobMockCard();
+  injectJobReport();
+};
+
+/* ---------- ٩) الأفعال ---------- */
+document.addEventListener('click',function(ev){
+  var t=ev.target.closest('[data-action]'); if(!t)return;
+  var a=t.getAttribute('data-action');
+  if(a==='lock-now'){ lockNow(); }
+  else if(a==='fp-start'){ FP={step:1,err:''}; render(); }
+  else if(a==='fp-cancel'){ FP={step:0,err:''}; render(); }
+  else if(a==='fp-confirm'){
+    var c=document.getElementById('fp-confirm'), v=c?c.value.trim():'';
+    if(v==='فقدت الباسورد'){ FP={step:2,err:''}; render(); }
+    else { FP={step:1,err:'اكتب الجملة زي ما هي: فقدت الباسورد'}; render(); }
+  }
+  else if(a==='fp-backup'){ exportFile(); FP={step:3,err:''}; render(); }
+  else if(a==='fp-next'){ FP={step:3,err:''}; render(); }
+  else if(a==='fp-save'){
+    var n1=document.getElementById('fp-new1'), n2=document.getElementById('fp-new2');
+    var p1=n1?n1.value:'', p2=n2?n2.value:'';
+    if(p1.length<4){ FP={step:3,err:'الباسورد ٤ حروف على الأقل'}; render(); return; }
+    if(p1!==p2){ FP={step:3,err:'الباسوردين مش زي بعض'}; render(); return; }
+    var L=lockState(); L.on=true; mieSetPass(p1); save();
+    mieUnlocked=true; FP={step:0,err:''};
+    var tgt=resumeTarget();
+    if(location.hash!==tgt)location.hash=tgt; else render();
+    toast('الباسورد الجديد اتحفظ');
+  }
+  else if(a==='round-next'){ if(roundTimer){clearTimeout(roundTimer);roundTimer=null;} roundStartNext(); }
+  else if(a==='w-round-next'){
+    var RW=wRound();
+    if(!RW.retry.length){ toast('مفيش أسئلة فاضلة'); return; }
+    RW.ids=RW.retry.slice(); RW.retry=[]; RW.round=(RW.round||1)+1; save();
+    go('#/w/q/'+RW.ids[0]);
+  }
+  else if(a==='voice-start'){ startVoice(t.getAttribute('data-qid'), t.getAttribute('data-lang')); }
+  else if(a==='job-mock'||a==='job-mock-again'){ startJobMock(t.getAttribute('data-id')); }
+});
+document.addEventListener('keydown',function(ev){
+  if(ev.key!=='Enter')return;
+  var t=ev.target||{};
+  if(t.id==='lock-pass'){ var b=document.querySelector('[data-action="mie-lock-open"]'); if(b)b.click(); }
+  else if(t.id==='fp-confirm'){ var b2=document.querySelector('[data-action="fp-confirm"]'); if(b2)b2.click(); }
+});
+
+/* ===== mieo Interview v6.0 — باكچ القبول: شاشة قراءة (أسباب الرفض + قراءة المقابلة) ===== */
+
+function acceptNav(){
+  var h='<div class="chips">';
+  h+='<button class="chip'+(route()==='#/accept'?' on':'')+'" data-action="go" data-to="#/accept">الفهرس</button>';
+  h+='<button class="chip" data-action="go" data-to="#/accept/r/age">أسباب الرفض</button>';
+  h+='<button class="chip" data-action="go" data-to="#/accept/w/yes">قراءة المقابلة</button>';
+  h+='<button class="chip" data-action="go" data-to="#/accept/s">STAR</button>';
+  h+='<button class="chip" data-action="go" data-to="#/questions">بنك الأسئلة</button>';
+  return h+'</div>';
+}
+
+function acceptHub(){
+  var std=(typeof Q_ACCEPT_STD!=='undefined')?Q_ACCEPT_STD.length:0;
+  var pres=(typeof Q_ACCEPT_PRESSURE!=='undefined')?Q_ACCEPT_PRESSURE.length:0;
+  var refu=(typeof Q_ACCEPT_REFUSE!=='undefined')?Q_ACCEPT_REFUSE.length:0;
+  var h='<h1 style="margin-bottom:6px">باكچ القبول</h1>';
+  h+='<div class="small muted" style="margin-bottom:12px">الأسئلة اللي بتتسأل فعلًا في مقابلات مصر، وأسباب الرفض الحقيقية، وإزاي تقرا المقابلة وانت جواها. عربي وإنجليزي.</div>';
+
+  h+='<div class="card"><div class="row between"><h2 style="margin:0">الأسئلة المعروفة</h2><span class="badge n">'+std+' سؤال</span></div>'
+   +'<div class="small muted" style="margin:6px 0 10px">التعريف، ليه بتدور على شغل، الراتب، الالتزام، والقفلة. كلهم دخلوا بنك الأسئلة — بتتدرب عليهم شفوي وتحريري زي أي سؤال.</div>'
+   +'<div class="btns"><button class="btn block" data-action="go" data-to="#/questions">افتحهم في بنك الأسئلة</button></div></div>';
+
+  h+='<div class="card"><div class="row between"><h2 style="margin:0">أسباب الرفض</h2><span class="badge n">٤</span></div>'
+   +'<div class="small muted" style="margin:6px 0 10px">السن، الراتب، التخصص، والقفلة المهذبة. كل واحدة بنفس الشكل: إيه اللي بيتقاس فعلًا، متقولش إيه، الإجابة النموذجية، وإزاي تسيب الباب مفتوح.</div>';
+  REJECT_REASONS.forEach(function(r){
+    h+='<button class="qitem" data-action="go" data-to="#/accept/r/'+r.id+'"><div class="num">›</div><div class="qt">'+esc(r.tAr)+'<div class="small muted" style="margin-top:3px">'+esc(r.subAr)+'</div></div><div class="qm">›</div></button>';
+  });
+  h+='</div>';
+
+  h+='<div class="card"><div class="row between"><h2 style="margin:0">الضغط والمصايد</h2><span class="badge n">'+(pres+refu)+' سؤال</span></div>'
+   +'<div class="small muted" style="margin:6px 0 10px">'+pres+' سؤال ضغط (سكوت، مقاطعة، «إنت كبير على الوظيفة»، «إحنا عايزين أرخص») و'+refu+' موقف رفض مهذب. دخلوا البنك كمان — بيتقيّموا بنفس النقط.</div>'
+   +'<div class="btns"><button class="btn ghost block" data-action="go" data-to="#/questions">شوفهم في البنك</button></div></div>';
+
+  h+='<div class="card"><div class="row between"><h2 style="margin:0">قراءة المقابلة</h2><span class="badge n">٥</span></div>'
+   +'<div class="small muted" style="margin:6px 0 10px">علامات إنهم عايزينك، علامات الرفض المهذب، إمتى ترد وتثبت إنهم غلط، الوظيفة الأقل من مستواك، وإيه اللي أسئلتهم بتقوله عن الشركة.</div>';
+  READ_INTERVIEW.forEach(function(s){
+    h+='<button class="qitem" data-action="go" data-to="#/accept/w/'+s.id+'"><div class="num">›</div><div class="qt">'+esc(s.tAr)+'<div class="small muted" style="margin-top:3px">'+esc(s.introAr).slice(0,90)+'…</div></div><div class="qm">›</div></button>';
+  });
+  h+='</div>';
+
+  h+='<div class="card"><div class="row between"><h2 style="margin:0">الأسئلة السلوكية — STAR</h2><span class="badge n">'+Q_ACCEPT_STAR.length+' سؤال</span></div>'
+   +'<div class="small muted" style="margin:6px 0 10px">«احكيلي عن موقف…» بتتجاب بترتيب STAR: موقف، مهمة، تصرف، نتيجة. مع ٤ مواقف جاهزة من خبرتك، والأسئلة دخلت البنك.</div>'
+   +'<div class="btns"><button class="btn block" data-action="go" data-to="#/accept/s">افتح دليل STAR</button></div></div>';
+
+  h+='</div>';
+  return h;
+}
+
+function acceptStar(){
+  var g=STAR_GUIDE;
+  var h='<div class="small muted" style="margin-bottom:6px"><button class="btn ghost" style="padding:6px 10px" data-action="go" data-to="#/accept">‹ باكچ القبول</button></div>';
+  h+='<h1 style="margin:6px 0 4px">الأسئلة السلوكية — STAR</h1><div style="line-height:1.9;margin-bottom:6px">'+esc(g.introAr)+'</div>'
+   +'<div class="small muted" dir="ltr" style="text-align:left;line-height:1.7;margin-bottom:12px">'+esc(g.introEn)+'</div>';
+  h+='<div class="card"><h2 style="margin:0 0 8px">الترتيب</h2>';
+  g.steps.forEach(function(st){
+    h+='<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div><b style="color:var(--gold2,#76591A)">'+st.k+'</b> — <span style="line-height:1.9">'+esc(st.ar)+'</span></div>'
+     +'<div class="small muted" dir="ltr" style="text-align:left;line-height:1.6;margin-top:4px">'+esc(st.en)+'</div></div>';
+  });
+  h+='</div>';
+  h+='<div class="card"><h2 style="margin:0 0 8px">٤ مواقف جاهزة من خبرتك</h2>';
+  g.hisAr.forEach(function(x,k){
+    h+='<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div style="line-height:1.9">'+esc(x)+'</div>'
+     +'<div class="small muted" dir="ltr" style="text-align:left;line-height:1.6;margin-top:4px">'+esc(g.hisEn[k])+'</div></div>';
+  });
+  h+='<div class="small muted" style="margin-top:8px;line-height:1.8">'+esc(g.timeAr)+'</div></div>';
+  h+='<div class="card"><h2 style="margin:0 0 8px">متقولش</h2>';
+  g.noAr.forEach(function(x){ h+='<div class="small" style="padding:6px 0;border-bottom:1px solid var(--line);line-height:1.8">✕ '+esc(x)+'</div>'; });
+  h+='</div>';
+  h+='<div class="card" style="background:var(--soft)"><div style="line-height:1.9"><b>القفلة: </b>'+esc(g.closeAr)+'</div><div class="small muted" dir="ltr" style="text-align:left;margin-top:6px;line-height:1.7">'+esc(g.closeEn)+'</div></div>';
+  h+='<div class="card"><h2 style="margin:0 0 8px">الأسئلة — درّب عليها</h2>';
+  Q_ACCEPT_STAR.forEach(function(q){
+    h+='<button class="qitem" data-action="go" data-to="#/w/q/'+q.id+'"><div class="num">›</div><div class="qt">'+esc(q.ar)+'<div class="small muted" style="margin-top:3px">'+esc(q.en)+'</div></div><div class="qm">›</div></button>';
+  });
+  h+='<div class="btns" style="margin-top:10px"><button class="btn ghost block" data-action="go" data-to="#/questions">شوفهم في بنك الأسئلة</button></div></div>';
+  return h;
+}
+
+function acceptReject(id){
+  var r=null;
+  REJECT_REASONS.forEach(function(x){ if(x.id===id)r=x; });
+  if(!r)return acceptHub();
+  var h='<div class="small muted" style="margin-bottom:6px"><button class="btn ghost" style="padding:6px 10px" data-action="go" data-to="#/accept">‹ باكچ القبول</button></div>';
+  h+='<h1 style="margin:6px 0 4px">'+esc(r.tAr)+'</h1><div class="small muted" style="margin-bottom:12px">'+esc(r.subAr)+'</div>';
+
+  h+='<div class="card"><h2 style="margin:0 0 8px">١) إيه اللي بيتقاس فعلًا</h2><div style="line-height:1.9">'+esc(r.realAr)+'</div><div class="small muted" dir="ltr" style="text-align:left;margin-top:8px;line-height:1.7">'+esc(r.realEn)+'</div></div>';
+
+  h+='<div class="card"><h2 style="margin:0 0 8px">٢) متقولش إيه</h2>';
+  r.noAr.forEach(function(x){ h+='<div class="small" style="padding:6px 0;border-bottom:1px solid var(--line);line-height:1.8">✕ '+esc(x)+'</div>'; });
+  h+='<div class="small muted" dir="ltr" style="text-align:left;margin-top:8px;line-height:1.7">'+r.noEn.map(function(x){return '✕ '+esc(x);}).join('<br>')+'</div></div>';
+
+  h+='<div class="card"><h2 style="margin:0 0 8px">٣) الإجابة النموذجية</h2><div style="line-height:2">'+esc(r.ansAr)+'</div>'
+   +'<hr class="sep"><div class="small muted" dir="ltr" style="text-align:left;line-height:1.8">'+esc(r.ansEn)+'</div>'
+   +'<div class="btns" style="margin-top:10px"><button class="btn ghost block" data-action="speak" data-text="'+esc(r.ansAr).replace(/"/g,'&quot;')+'" data-lang="ar-EG">اسمع الإجابة بالعربي</button></div></div>';
+
+  h+='<div class="card"><h2 style="margin:0 0 8px">٤) تسيب الباب مفتوح</h2><div style="line-height:1.9">'+esc(r.doorAr)+'</div><div class="small muted" dir="ltr" style="text-align:left;margin-top:8px;line-height:1.7">'+esc(r.doorEn)+'</div></div>';
+
+  var i=0; REJECT_REASONS.forEach(function(x,k){ if(x.id===id)i=k; });
+  var nx=REJECT_REASONS[(i+1)%REJECT_REASONS.length];
+  h+='<div class="btns"><button class="btn block" data-action="go" data-to="#/accept/r/'+nx.id+'">اللي بعده: '+esc(nx.tAr)+'</button></div>';
+  return h;
+}
+
+function acceptRead(id){
+  var s=null;
+  READ_INTERVIEW.forEach(function(x){ if(x.id===id)s=x; });
+  if(!s)return acceptHub();
+  var h='<div class="small muted" style="margin-bottom:6px"><button class="btn ghost" style="padding:6px 10px" data-action="go" data-to="#/accept">‹ باكچ القبول</button></div>';
+  h+='<h1 style="margin:6px 0 4px">'+esc(s.tAr)+'</h1><div style="line-height:1.9;margin-bottom:6px">'+esc(s.introAr)+'</div>'
+   +'<div class="small muted" dir="ltr" style="text-align:left;line-height:1.7;margin-bottom:12px">'+esc(s.introEn)+'</div>';
+  h+='<div class="card"><h2 style="margin:0 0 8px">العلامات</h2>';
+  s.items.forEach(function(it,k){
+    h+='<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div style="line-height:1.8"><b>'+(k+1)+'.</b> '+esc(it.ar)+'</div>'
+     +'<div class="small muted" dir="ltr" style="text-align:left;line-height:1.6;margin-top:4px">'+esc(it.en)+'</div></div>';
+  });
+  h+='</div>';
+  h+='<div class="card"><h2 style="margin:0 0 8px">تعمل إيه</h2><div style="line-height:1.9">'+esc(s.doAr)+'</div><div class="small muted" dir="ltr" style="text-align:left;margin-top:8px;line-height:1.7">'+esc(s.doEn)+'</div></div>';
+  h+='<div class="card" style="background:var(--soft)"><div style="line-height:1.9"><b>خد بالك: </b>'+esc(s.tipAr)+'</div><div class="small muted" dir="ltr" style="text-align:left;margin-top:6px;line-height:1.7">'+esc(s.tipEn)+'</div></div>';
+  var i=0; READ_INTERVIEW.forEach(function(x,k){ if(x.id===id)i=k; });
+  var nx=READ_INTERVIEW[(i+1)%READ_INTERVIEW.length];
+  h+='<div class="btns"><button class="btn block" data-action="go" data-to="#/accept/w/'+nx.id+'">اللي بعده: '+esc(nx.tAr)+'</button></div>';
+  return h;
+}
+
+function viewAccept(r){
+  var m;
+  var body;
+  if(r==='#/accept/s')body=acceptStar();
+  else if((m=r.match(/^#\/accept\/r\/([a-z]+)$/)))body=acceptReject(m[1]);
+  else if((m=r.match(/^#\/accept\/w\/([a-z]+)$/)))body=acceptRead(m[1]);
+  else body=acceptHub();
+  body=acceptNav()+body;
+  return shell('more',body);
+}
+
+/* ربط الشاشة بالراوتر الموجود من غير ما نلمس render الأصلية */
+var __mieRenderAccept=render;
+render=function(){
+  var r=route();
+  if(r==='#/accept'||r.indexOf('#/accept/')===0){
+    document.getElementById('app').innerHTML=viewAccept(r);
+    window.scrollTo(0,0);
+    return;
+  }
+  __mieRenderAccept();
+};
 
 /* boot */
 if(typeof applyMyQuestions==='function')applyMyQuestions();
