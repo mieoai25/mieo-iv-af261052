@@ -3515,12 +3515,13 @@ function viewMockResult(){
   A.ids.forEach(function(id){var v=A.scores[id]; if(v){sum+=v;cnt++;}});
   var score=cnt?Math.round(sum/cnt):0;
   var body='<h1>نتيجة المحاكاة</h1>';
-  body+='<div class="card"><div class="row between"><div><div class="scorebig">'+score+'/10</div><div class="small muted">'+cnt+' سؤال متقيّم من '+A.ids.length+'</div></div><div>'+(score>=8?'<span class="badge m">جاهز</span>':'<span class="badge n">كمّل تدريب</span>')+'</div></div></div>';
+  body+='<div class="card"><div class="row between"><div><div class="scorebig">'+score+'/10</div><div class="small muted">'+cnt+' سؤال متقيّم من '+A.ids.length+'</div></div><div>'+(score>=8?'<span class="badge m">جاهز</span>':'<span class="badge n">كمّل تدريب</span>')+'</div></div>';
+  body+='<div class="small muted" style="margin-top:8px">الدرجة دي متوسط الأسئلة اللي قيّمتها بس ('+cnt+' من '+A.ids.length+'). الأسئلة المتخطية مش داخلة في الحساب.</div></div>';
   body+='<div class="card"><h2>التفصيل</h2>';
   A.ids.forEach(function(id,i){
     var q=QUESTIONS_ALL.filter(function(x){return x.id===id;})[0]; if(!q)return;
     var v=A.scores[id]||0;
-    body+='<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line)"><div style="flex:1">'+(i+1)+'. '+esc(q.ar.slice(0,70))+'</div><div class="small" style="font-weight:700">'+v+'/10</div></div>';
+    body+='<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line)"><div style="flex:1">'+(i+1)+'. '+esc(q.ar.slice(0,70))+'</div><div class="small" style="font-weight:700">'+(v>0?(v+'/10'):'<span class="muted">متخطي</span>')+'</div></div>';
   });
   body+='</div>';
   if(A.notes)body+='<div class="card"><h2>ملاحظاتك</h2><div>'+esc(A.notes)+'</div></div>';
