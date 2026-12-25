@@ -1,0 +1,16 @@
+{
+ "codes": [
+  {
+   "code": "MIEO-DEMO-1",
+   "name": "عميل تجريبي ١",
+   "expires": "2027-06-30T23:59:59Z",
+   "active": true
+  },
+  {
+   "code": "MIEO-DEMO-2",
+   "name": "عميل تجريبي ٢",
+   "expires": "2027-12-31T23:59:59Z",
+   "active": true
+  }
+ ]
+}
