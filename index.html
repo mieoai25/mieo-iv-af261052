@@ -3807,6 +3807,942 @@ function aiSummary(){
   }).catch(function(){ toast('الملخص مش متاح دلوقتي'); });
 }
 
+/* mieo Interview v4.5 — profile + fill my answers (part 1) */
+
+function mpState(){
+  if(!state.myprof)state.myprof={jobs:[],skills:'',langs:''};
+  if(!state.myprof.jobs)state.myprof.jobs=[];
+  if(state.myprof.skills==null)state.myprof.skills='';
+  if(state.myprof.langs==null)state.myprof.langs='';
+  return state.myprof;
+}
+function maState(){ if(!state.myAns)state.myAns={}; return state.myAns; }
+function mpNextJobId(){ var n=1,ids={}; mpState().jobs.forEach(function(j){ids[j.id]=1;}); while(ids['j'+n])n++; return 'j'+n; }
+function mpJob(id){ var L=mpState().jobs; for(var i=0;i<L.length;i++){ if(L[i].id===id)return L[i]; } return null; }
+function mpHas(){
+  return !!(profVal('first')||profVal('surname')||profVal('years')||profVal('education')||profVal('salary')||mpState().jobs.length||mpState().skills);
+}
+function mpLastJob(){
+  var L=mpState().jobs.slice(0);
+  L.sort(function(a,b){ return String(b.to||'').localeCompare(String(a.to||'')); });
+  return L[0]||null;
+}
+function mpField(label,id,val,ph,dir){
+  return '<div style="margin-bottom:12px"><label class="small" style="font-weight:700;display:block;margin-bottom:4px">'+esc(label)+'</label>'
+    +'<input id="'+id+'" '+(dir?'dir="'+dir+'"':'')+' value="'+esc(val||'')+'" placeholder="'+esc(ph||'')+'" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card)'+(dir==='ltr'?';text-align:left':'')+'"></div>';
+}
+function mpArea(label,id,val,ph,rows){
+  return '<div style="margin-bottom:12px"><label class="small" style="font-weight:700;display:block;margin-bottom:4px">'+esc(label)+'</label>'
+    +'<textarea id="'+id+'" rows="'+(rows||3)+'" placeholder="'+esc(ph||'')+'" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card)">'+esc(val||'')+'</textarea></div>';
+}
+
+/* ---------- profile screen ---------- */
+function viewMieProfile(){
+  var mp=mpState();
+  var body='<button class="btn soft" style="margin-bottom:12px" data-action="back">‹ رجوع</button><h1>بروفايلي</h1>';
+  body+='<div class="small muted" style="margin-bottom:12px">اكتب بياناتك مرة واحدة هنا، والتطبيق يعمر منها إجاباتك ويستخرج منها الـCV. بتتخزن على جهازك بس ومش بتنزل في الملف اللي بيتنشر.</div>';
+  body+='<div class="card"><h2>الأساسيات</h2>';
+  body+='<div class="grid two">';
+  body+=mpField('الاسم الأول','p-first',profVal('first'),'مثال: محمد','');
+  body+=mpField('اسم العائلة','p-surname',profVal('surname'),'مثال: أحمد','');
+  body+='</div>';
+  body+='<div class="grid two">';
+  body+=mpField('المؤهل','p-edu',profVal('education'),'مثال: بكالوريوس تجارة','');
+  body+=mpField('سنة التخرج','p-grad',profVal('gradyear'),'2012','ltr');
+  body+='</div>';
+  body+='<div class="grid two">';
+  body+=mpField('سنين الخبرة','p-years',profVal('years'),'مثال: 13','ltr');
+  body+=mpField('الراتب المتوقع','p-salary',profVal('salary'),'مثال: 15000 جنيه','');
+  body+='</div>';
+  body+=mpField('اللغات','p-langs',mp.langs,'مثال: عربي (أم) · إنجليزي (جيد)','');
+  body+=mpArea('المهارات','p-skills',mp.skills,'مثال: Excel · تقارير · متابعة موردين · دقة في الأرقام',3);
+  body+='<div class="btns"><button class="btn" data-action="mie-prof-save">احفظ بياناتي</button><button class="btn ghost" data-action="go" data-to="#/p/fill">عمّر إجاباتي من ده</button></div></div>';
+  /* jobs */
+  body+='<div class="card"><div class="row between"><h2 style="margin:0">الوظايف</h2><span class="badge n">'+mp.jobs.length+'</span></div>';
+  body+='<div class="small muted" style="margin:8px 0 12px">كل وظيفة: الشركة، الدور، من–إلى، وأهم إنجاز بالأرقام لو تقدر. الإنجاز ده هو اللي بيتحط كدليل في إجاباتك.</div>';
+  if(!mp.jobs.length){
+    body+='<div class="small muted">مفيش وظايف مضافة.</div>';
+  } else {
+    mp.jobs.forEach(function(j,i){
+      body+='<div class="card tight" style="margin-bottom:10px;background:var(--bg)"><div class="row between" style="align-items:flex-start"><div style="flex:1"><b>'+esc(j.role||'وظيفة')+'</b>'+(j.co?' — '+esc(j.co):'')+'<div class="small muted">'+esc((j.from||'')+(j.to?' – '+j.to:''))+'</div>'+(j.ach?'<div class="small" style="margin-top:6px">'+esc(j.ach)+'</div>':'')+'</div><span class="badge n">'+(i+1)+'</span></div>'
+        +'<div class="btns" style="margin-top:10px"><button class="btn ghost" data-action="go" data-to="#/p/job/'+j.id+'">تعديل</button><button class="btn soft" data-action="mie-job-del" data-id="'+j.id+'">امسح</button></div></div>';
+    });
+  }
+  body+='<div class="btns" style="margin-top:12px"><button class="btn" data-action="go" data-to="#/p/job/new">+ ضيف وظيفة</button></div></div>';
+  body+='<div class="card"><h2>الاستيراد</h2><div class="small muted" style="margin-bottom:10px">لو عندك CV جاهز، الصقه في «استيراد CV» والتطبيق يملأ الخانات دي لوحده وتعدّلها.</div><div class="btns"><button class="btn ghost" data-action="go" data-to="#/p/cv">استيراد CV</button><button class="btn ghost" data-action="go" data-to="#/profile">بياناتي للتقديم</button></div></div>';
+  return shell('more',body);
+}
+
+function viewMieJob(id){
+  var j=(id&&id!=='new')?mpJob(id):null;
+  var v=j||{co:'',role:'',from:'',to:'',ach:''};
+  var body='<button class="btn soft" style="margin-bottom:12px" data-action="go" data-to="#/p/profile">‹ بروفايلي</button>';
+  body+='<h1>'+(j?'تعديل وظيفة':'وظيفة جديدة')+'</h1>';
+  body+='<div class="card">';
+  body+=mpField('الشركة','j-co',v.co,'مثال: إي فاينانس','');
+  body+=mpField('الدور','j-role',v.role,'مثال: منسق إداري','');
+  body+='<div class="grid two">';
+  body+=mpField('من','j-from',v.from,'2022','ltr');
+  body+=mpField('إلى','j-to',v.to,'2024 أو لحد الآن','ltr');
+  body+='</div>';
+  body+=mpArea('أهم إنجاز','j-ach',v.ach,'مثال: ظبطت ملف الموردين وقللت فروق الجرد 30%','3');
+  body+='<div class="btns"><button class="btn" data-action="mie-job-save" data-id="'+(j?j.id:'')+'">احفظ</button><button class="btn ghost" data-action="go" data-to="#/p/profile">إلغاء</button></div></div>';
+  return shell('more',body);
+}
+
+function mieProfSave(){
+  state.profile=state.profile||{};
+  var map=[['p-first','first'],['p-surname','surname'],['p-edu','education'],['p-grad','gradyear'],['p-years','years'],['p-salary','salary']];
+  map.forEach(function(m){ var el=document.getElementById(m[0]); if(el)state.profile[m[1]]=el.value.trim(); });
+  var mp=mpState();
+  var lg=document.getElementById('p-langs'); if(lg)mp.langs=lg.value.trim();
+  var sk=document.getElementById('p-skills'); if(sk)mp.skills=sk.value.trim();
+  save(); applyName(); toast('بياناتك اتحفظت'); render();
+}
+function mieJobSave(id){
+  function g(i){ var el=document.getElementById(i); return el?el.value.trim():''; }
+  var co=g('j-co'),role=g('j-role');
+  if(!co&&!role){ toast('اكتب الشركة أو الدور على الأقل'); return; }
+  var mp=mpState();
+  if(id){ var j=mpJob(id); if(j){ j.co=co; j.role=role; j.from=g('j-from'); j.to=g('j-to'); j.ach=g('j-ach'); } }
+  else { mp.jobs.push({id:mpNextJobId(),co:co,role:role,from:g('j-from'),to:g('j-to'),ach:g('j-ach')}); }
+  save(); toast('اتحفظ'); go('#/p/profile');
+}
+function mieJobDel(id){
+  var mp=mpState();
+  mp.jobs=mp.jobs.filter(function(j){return j.id!==id;});
+  save(); toast('اتمسح'); render();
+}
+
+/* ---------- fill my answers from profile ---------- */
+var mieDraft=null;
+
+var MIE_OPENERS=[
+  'أنا {NAME}{YRS}{LAST}.',
+  'من واقع {YRS2}شغلي — ',
+  'اللي بعمله فعليًا في الشغل: ',
+  'مثال من خبرتي: '
+];
+function mieYearsTxt(){
+  var y=profVal('years');
+  if(!y)return '';
+  return y;
+}
+function mieOpener(x){
+  var nm=nameToken(), yrs=mieYearsTxt(), last=mpLastJob();
+  var lastTxt=last?((last.role?'آخر دور '+last.role:'')+(last.co?' في '+last.co:'')):'';
+  var i=(qIndex(x.id)-1)%MIE_OPENERS.length;
+  var s=MIE_OPENERS[i];
+  s=s.replace('{NAME}',nm==='[your name]'?'':' '+nm);
+  s=s.replace('{YRS}',yrs?'، عندي '+yrs+' سنة خبرة':'');
+  s=s.replace('{LAST}',lastTxt?'، '+lastTxt:'');
+  s=s.replace('{YRS2}',yrs?yrs+' سنة ':'');
+  return s;
+}
+var MIE_JOB_KEYS={
+  A:['خبرة','شغل','إدارة','فريق'],
+  B:['خبرة','إنجاز','شغل','مشروع'],
+  C:['تقرير','أرقام','بيانات','جودة','جرد','مطابقة','Excel'],
+  D:['تنسيق','متابعة','موردين','تواصل','مواعيد','مخازن'],
+  E:['ضغط','خطأ','أزمة','مشكلة','موعد'],
+  F:['راتب','مقابل','عرض']
+};
+function mieBestJob(x){
+  var L=mpState().jobs; if(!L.length)return null;
+  var keys=MIE_JOB_KEYS[x.cat]||[];
+  var best=null,bestScore=-1;
+  L.forEach(function(j){
+    var hay=((j.role||'')+' '+(j.co||'')+' '+(j.ach||'')).toLowerCase();
+    var s=0;
+    keys.forEach(function(k){ if(hay.indexOf(String(k).toLowerCase())>=0)s+=2; });
+    if(j.ach)s+=1;
+    if(s>bestScore){ bestScore=s; best=j; }
+  });
+  return best;
+}
+function mieGenOne(x){
+  var job=mieBestJob(x);
+  var ev='';
+  if(job){
+    var head=(job.role||'')+(job.co?' في '+job.co:'');
+    ev=(job.ach?('وأقرب دليل: '+job.ach):'وأقرب مثال من شغلي: '+(head||'شغلي السابق'))+(head?' — وده كان '+head+'.':'');
+  }
+  var base=String(x.ansAr||'').trim();
+  var op=mieOpener(x);
+  var out=(op?op+'\n\n':'')+base+(ev?'\n\n'+ev:'');
+  return out;
+}
+function mieGenDraft(){
+  if(!mpHas()){ toast('اكتب بياناتك الأول'); go('#/p/profile'); return; }
+  var d={};
+  QUESTIONS_ALL.forEach(function(x){ d[x.id]=mieGenOne(x); });
+  mieDraft=d; toast('جاهز للمراجعة — عدّل اللي تحبه واحفظ');
+  go('#/p/fill');
+  render();
+}
+function viewMieFill(){
+  var body='<button class="btn soft" style="margin-bottom:12px" data-action="go" data-to="#/p/profile">‹ بروفايلي</button><h1>عمّر إجاباتي</h1>';
+  if(!mpHas()){
+    body+='<div class="card"><div class="small muted">محتاج بياناتك الأول: الاسم وسنين الخبرة ووظيفة واحدة على الأقل. من غيرهم القوالب هتطلع فاضية.</div><div class="btns" style="margin-top:12px"><button class="btn" data-action="go" data-to="#/p/profile">افتح بروفايلي</button></div></div>';
+    return shell('more',body);
+  }
+  if(!mieDraft){
+    body+='<div class="card"><h2>قبل ما نعمّر</h2><div class="small muted" style="margin-bottom:10px">التطبيق هيكتب مسودة لكل سؤال من '+QUESTIONS_ALL.length+' سؤال: افتتاحية من بياناتك + الإجابة النموذجية + دليل من وظيفة مناسبة ليك. مفيش حاجة بتتحفظ غير لما توافق، ومفيش حاجة بتتكتب فوق إجابة عدّلتها بنفسك من غير سؤالك.</div><div class="btns"><button class="btn" data-action="mie-fill-gen">اعمل المسودة</button></div></div>';
+    var done=Object.keys(maState()).length;
+    body+='<div class="card"><div class="row between"><div><b>عندك '+done+' إجابة شخصية محفوظة</b><div class="small muted">بتظهر تحت كل سؤال في البنك.</div></div><span class="badge n">'+done+'</span></div></div>';
+    return shell('more',body);
+  }
+  var ids=Object.keys(mieDraft);
+  var edited=ids.filter(function(id){ return maState()[id]&&maState()[id].edited; });
+  body+='<div class="card tight"><div class="row between"><div><b>مسودة '+ids.length+' إجابة</b><div class="small muted">عدّل أي واحدة قبل الحفظ. اللي مش عايزه شيل علامة ✓.</div></div></div>';
+  if(edited.length)body+='<div class="small" style="color:var(--warn);margin-top:8px">فيه '+edited.length+' إجابة عدّلتها بنفسك قبل كده — علامتها مش متعلمة، ولو علمتها هتتسأل قبل الاستبدال.</div>';
+  body+='<div class="btns" style="margin-top:12px"><button class="btn" data-action="mie-fill-save">احفظ المختار</button><button class="btn ghost" data-action="mie-fill-cancel">إلغاء المسودة</button></div></div>';
+  ids.forEach(function(id){
+    var x=q(id); if(!x)return;
+    var old=maState()[id];
+    var keep=!(old&&old.edited);
+    body+='<div class="card tight" data-fillrow="'+id+'">'
+      +'<label class="row" style="gap:8px;align-items:flex-start"><input type="checkbox" class="fillchk" data-id="'+id+'" '+(keep?'checked':'')+' style="margin-top:6px;width:22px;height:22px"><span style="flex:1"><b>'+esc(x.ar)+'</b></span>'+(old?'<span class="badge n">'+(old.edited?'عدّلتها':'من البروفايل')+'</span>':'')+'</label>'
+      +'<textarea class="fillta" data-id="'+id+'" rows="5" style="width:100%;margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card)">'+esc(mieDraft[id])+'</textarea>'
+      +'</div>';
+  });
+  return shell('more',body);
+}
+function mieFillSave(){
+  var tas=document.querySelectorAll('.fillta'), chks=document.querySelectorAll('.fillchk');
+  var vals={};
+  for(var i=0;i<tas.length;i++){ vals[tas[i].getAttribute('data-id')]=tas[i].value; }
+  var pick=[];
+  for(var k=0;k<chks.length;k++){ if(chks[k].checked)pick.push(chks[k].getAttribute('data-id')); }
+  if(!pick.length){ toast('مفيش إجابة متعلمة'); return; }
+  var A=maState();
+  var conflicts=pick.filter(function(id){ return A[id]&&A[id].edited; });
+  if(conflicts.length){
+    if(!confirm('فيه '+conflicts.length+' إجابة عدّلتها بنفسك وهتتستبدل بمسودة من البروفايل. أستبدلها؟')){ return; }
+  }
+  pick.forEach(function(id){
+    var txt=String(vals[id]||'').trim();
+    if(!txt)return;
+    A[id]={ar:txt,en:(A[id]&&A[id].en)||'',edited:false,src:'profile',at:Date.now()};
+  });
+  save(); mieDraft=null; toast('اتحفظت '+pick.length+' إجابة'); go('#/p/fill'); render();
+}
+function mieFillCancel(){ mieDraft=null; toast('اتلغت المسودة'); render(); }
+
+/* ---------- my answer on the question screen ---------- */
+function mieAnswerCard(id){
+  var A=maState(), a=A[id];
+  var h='<div class="card" id="myans"><div class="row between"><h2 style="margin:0">إجابتي أنا</h2>'+(a?'<span class="badge n">'+(a.edited?'عدّلتها':'من البروفايل')+'</span>':'')+'</div>';
+  h+='<div class="small muted" style="margin:8px 0 10px">'+(a?'دي إجابتك الشخصية على السؤال ده. تعديلها هنا مش بيغيّر الإجابة النموذجية.':'لسه مفيش إجابة شخصية للسؤال ده. اكتبها أو عمّرها من بروفايلك.')+'</div>';
+  h+='<textarea id="myans-ta" rows="5" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card)">'+esc(a?a.ar:'')+'</textarea>';
+  h+='<div class="btns" style="margin-top:10px"><button class="btn" data-action="mie-ans-save" data-id="'+id+'">احفظ إجابتي</button>'
+    +(a?'<button class="btn soft" data-action="mie-ans-del" data-id="'+id+'">امسح</button>':'')
+    +'<button class="btn ghost" data-action="go" data-to="#/p/fill">عمّر من بروفايلي</button></div></div>';
+  return h;
+}
+function mieAnsSave(id){
+  var el=document.getElementById('myans-ta'); if(!el)return;
+  var txt=el.value.trim();
+  var A=maState();
+  if(!txt){ delete A[id]; save(); toast('اتمسحت'); render(); return; }
+  var a=A[id]||{};
+  a.ar=txt; a.en=a.en||''; a.edited=true; a.at=Date.now();
+  A[id]=a; save(); toast('إجابتك اتحفظت'); render();
+}
+function mieAnsDel(id){ delete maState()[id]; save(); toast('اتمسحت'); render(); }
+
+/* mieo Interview v4.5 — CV import (offline rules + optional AI) (part 2) */
+
+var mieCvDraft=null;
+var CV_ROLE_KW=/(منسق|مشرف|مدير|محاسب|سكرتير|مسؤول|مسئول|أخصائي|اخصائي|فني|بائع|مندوب|موظف|مساعد|coordinator|supervisor|manager|accountant|admin|assistant|specialist|officer|clerk)/i;
+
+function cvNormDigits(s){
+  return String(s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-0x0660);})
+                       .replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-0x06F0);});
+}
+function cvLines(t){
+  return cvNormDigits(t).split(/\r?\n/).map(function(l){return l.replace(/\s+/g,' ').trim();}).filter(function(l){return l.length>0;});
+}
+function cvClean(s){ return String(s||'').replace(/^[\s\-–—•*:،,]+|[\s\-–—•*:،,]+$/g,'').trim(); }
+
+function cvRules(text){
+  var raw=String(text||''), norm=cvNormDigits(raw), L=cvLines(raw);
+  var out={first:'',surname:'',email:'',mobile:'',edu:'',gradyear:'',years:'',langs:'',skills:'',jobs:[]};
+  var m=norm.match(/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/);
+  if(m)out.email=m[0];
+  var phone=norm.replace(/[\s\-().]/g,'');
+  var pm=phone.match(/(?:\+?20|0020)?0?1[0125]\d{8}/);
+  if(pm)out.mobile=pm[0];
+  /* name */
+  for(var i=0;i<L.length;i++){
+    var nm=L[i].match(/^(?:الاسم|الاسم بالكامل|name|full name)\s*[:\-]\s*(.+)$/i);
+    if(nm){ out.first=cvClean(nm[1]); break; }
+  }
+  if(!out.first){
+    for(var j=0;j<Math.min(L.length,4);j++){
+      var line=L[j];
+      if(line.length<4||line.length>40)continue;
+      if(/[@\d]/.test(line))continue;
+      if(/(سيرة|cv|resume|curriculum)/i.test(line))continue;
+      var w=line.split(' ').filter(function(x){return x.length>1;});
+      if(w.length>=2&&w.length<=4){ out.first=line; break; }
+    }
+  }
+  if(out.first){
+    var parts=out.first.split(' ').filter(function(x){return x;});
+    if(parts.length>2){ out.first=parts.slice(0,2).join(' '); out.surname=parts.slice(2).join(' '); }
+    else if(parts.length===2){ out.first=parts[0]; out.surname=parts[1]; }
+  }
+  /* education */
+  for(var k=0;k<L.length;k++){
+    if(/(بكالوريوس|ليسانس|دبلوم|ماجستير|دكتوراه|جامعة|كلية|bachelor|b\.?sc|b\.?a\b|master|diploma|university)/i.test(L[k])){
+      out.edu=cvClean(L[k]).slice(0,90);
+      var gy=L[k].match(/((?:19|20)\d{2})/);
+      if(gy)out.gradyear=gy[1];
+      break;
+    }
+  }
+  if(!out.gradyear){
+    var g2=norm.match(/تخرج[^\d]{0,12}((?:19|20)\d{2})/);
+    if(g2)out.gradyear=g2[1];
+  }
+  /* years of experience */
+  var ym=norm.match(/(\d{1,2})\s*(?:سنة|سنوات|سنين|years?|yrs?)/i);
+  if(ym)out.years=ym[1];
+  /* skills & languages */
+  for(var s=0;s<L.length;s++){
+    var sk=L[s].match(/^(?:المهارات|مهارات|skills)\s*[:\-]\s*(.+)$/i);
+    if(sk&&!out.skills)out.skills=cvClean(sk[1]).slice(0,160);
+    var lg=L[s].match(/^(?:اللغات|لغات|languages?)\s*[:\-]\s*(.+)$/i);
+    if(lg&&!out.langs)out.langs=cvClean(lg[1]).slice(0,120);
+  }
+  /* jobs: lines with a year range */
+  var yr=/((?:19|20)\d{2})\s*(?:-|–|—|to|until|إلى|لحد|حتى|ـ)\s*((?:19|20)\d{2}|الآن|حتى الآن|present|now)/i;
+  var jobs=[];
+  for(var q2=0;q2<L.length;q2++){
+    var mm=L[q2].match(yr);
+    if(!mm)continue;
+    var line=cvClean(L[q2]);
+    var co=cvClean(line.replace(yr,'')).replace(/[()]/g,' ').replace(/[|·]/g,' ').replace(/\s{2,}/g,' ').trim();
+    var role='';
+    var prev=(q2>0)?L[q2-1]:'';
+    if(/\s[-—|]\s/.test(co)){
+      var seg=co.split(/\s[-—|]\s/).map(cvClean).filter(function(x){return x;});
+      if(seg.length>=2){
+        if(CV_ROLE_KW.test(seg[0])){ role=seg[0]; co=seg.slice(1).join(' '); }
+        else { role=seg.slice(1).join(' '); co=seg[0]; }
+      }
+    } else if(prev&&prev.length<=40&&!yr.test(prev)&&!/@/.test(prev)&&CV_ROLE_KW.test(prev)){
+      role=cvClean(prev);
+    }
+    co=cvClean(co.replace(/\s*[-—|]\s*$/,'')); role=cvClean(role.replace(/\s*[-—|]\s*$/,''));
+    jobs.push({co:co.slice(0,60),role:role.slice(0,60),from:mm[1],to:mm[2],ach:''});
+  }
+  /* years fallback from job ranges */
+  if(!out.years&&jobs.length){
+    var years=jobs.map(function(j){return parseInt(j.from,10);}).filter(function(n){return n>1950;});
+    if(years.length){
+      var first=Math.min.apply(null,years);
+      var now=new Date().getFullYear();
+      var diff=now-first;
+      if(diff>0&&diff<60)out.years=String(diff);
+    }
+  }
+  out.jobs=jobs.slice(0,6);
+  return out;
+}
+
+function cvHasDraft(){
+  if(!mieCvDraft)return false;
+  for(var k in mieCvDraft){ if(k==='jobs'){ if(mieCvDraft.jobs.length)return true; } else if(String(mieCvDraft[k]||'').trim())return true; }
+  return false;
+}
+
+function viewMieCv(){
+  var body='<button class="btn soft" style="margin-bottom:12px" data-action="go" data-to="#/p/profile">‹ بروفايلي</button><h1>استيراد CV</h1>';
+  body+='<div class="small muted" style="margin-bottom:12px">الصق نص الـCV أو افتح ملف .txt، والتطبيق يستخرج الاسم والإيميل والتليفون وسنين الخبرة والشركات والتعليم ويحطهم في بروفايلك للمراجعة. كل ده بيشتغل أوفلاين.</div>';
+  body+='<div class="card"><h2>نص الـCV</h2>';
+  body+='<textarea id="cv-text" rows="10" dir="auto" placeholder="الصق هنا…" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card)">'+esc(mieCvDraft&&mieCvDraft._src?mieCvDraft._src:'')+'</textarea>';
+  body+='<div class="btns" style="margin-top:12px"><label class="btn ghost" style="cursor:pointer">افتح ملف .txt<input type="file" id="cvfile" accept=".txt,text/plain" style="display:none"></label><button class="btn" data-action="mie-cv-run">استخرج البيانات</button></div>';
+  body+='<div class="small muted" style="margin-top:8px">'+(aiAvailable()?'فيه مفتاح AI محفوظ — لو النت شغال الاستخراج بيبقى أدق، ولو فشل يرجع للقواعد النصية بهدوء.':'شغال بالقواعد النصية. لو حطيت مفتاح AI من الإعدادات، الاستخراج بيبقى أدق لما النت يكون شغال.')+'</div></div>';
+  if(cvHasDraft())body+=mieCvReview();
+  return shell('more',body);
+}
+
+function mieCvReview(){
+  var d=mieCvDraft;
+  var h='<div class="card"><div class="row between"><h2 style="margin:0">اللي اتقرا</h2><span class="badge n">'+(d._src2||'قواعد نصية')+'</span></div><div class="small muted" style="margin:8px 0 12px">راجع وعدّل، وبعدين احفظ في بروفايلك.</div>';
+  h+='<div class="grid two">';
+  h+=mpField('الاسم الأول','cv-first',d.first,'','');
+  h+=mpField('اسم العائلة','cv-surname',d.surname,'','');
+  h+='</div><div class="grid two">';
+  h+=mpField('الإيميل','cv-email',d.email,'','ltr');
+  h+=mpField('الموبايل','cv-mobile',d.mobile,'','ltr');
+  h+='</div><div class="grid two">';
+  h+=mpField('المؤهل','cv-edu',d.edu,'','');
+  h+=mpField('سنة التخرج','cv-gradyear',d.gradyear,'','ltr');
+  h+='</div><div class="grid two">';
+  h+=mpField('سنين الخبرة','cv-years',d.years,'','ltr');
+  h+=mpField('اللغات','cv-langs',d.langs,'','');
+  h+='</div>';
+  h+=mpArea('المهارات','cv-skills',d.skills,'','2');
+  if(d.jobs&&d.jobs.length){
+    h+='<h3 style="margin-top:8px">الوظايف اللي اتقرت ('+d.jobs.length+')</h3>';
+    d.jobs.forEach(function(j,i){
+      h+='<div class="card tight" style="background:var(--bg);margin-bottom:8px"><div class="small"><b>'+esc(j.role||'وظيفة')+'</b>'+(j.co?' — '+esc(j.co):'')+'</div><div class="small muted">'+esc((j.from||'')+(j.to?' – '+j.to:''))+'</div></div>';
+    });
+  } else {
+    h+='<div class="small muted">مفيش وظايف بسنين واضحة في النص — ضيفها يدوي من بروفايلك.</div>';
+  }
+  h+='<div class="btns" style="margin-top:12px"><button class="btn" data-action="mie-cv-save">احفظ في بروفايلي</button><button class="btn ghost" data-action="mie-cv-cancel">إلغاء</button></div></div>';
+  return h;
+}
+
+function mieCvRun(){
+  var el=document.getElementById('cv-text');
+  var txt=el?el.value:'';
+  if(!txt.trim()){ toast('الصق نص الـCV الأول'); return; }
+  var rules=cvRules(txt);
+  rules._src=txt;
+  if(aiAvailable()){
+    toast('بستخرج بالـAI…');
+    var prompt='استخرج بيانات السيرة الذاتية دي كـJSON بالمفاتيح: first, surname, email, mobile, edu, gradyear, years, langs, skills, jobs (مصفوفة من co, role, from, to, ach). سيب أي حاجة مش موجودة فاضية. النص:\n'+txt.slice(0,6000);
+    aiJSON([{role:'user',content:prompt}]).then(function(o){
+      var d={first:o.first||rules.first,surname:o.surname||rules.surname,email:o.email||rules.email,mobile:o.mobile||rules.mobile,
+        edu:o.edu||rules.edu,gradyear:String(o.gradyear||rules.gradyear||''),years:String(o.years||rules.years||''),
+        langs:o.langs||rules.langs,skills:o.skills||rules.skills,
+        jobs:(o.jobs&&o.jobs.length?o.jobs:rules.jobs).map(function(j){return {co:j.co||'',role:j.role||'',from:String(j.from||''),to:String(j.to||''),ach:j.ach||''};}),
+        _src:txt,_src2:'AI'};
+      mieCvDraft=d; toast('جاهز للمراجعة'); render();
+    }).catch(function(){
+      mieCvDraft=rules; mieCvDraft._src2='قواعد نصية';
+      toast('رجعت للقواعد النصية'); render();
+    });
+    return;
+  }
+  mieCvDraft=rules; mieCvDraft._src2='قواعد نصية';
+  toast('اتقرا — راجعه واحفظ'); render();
+}
+function mieCvSave(){
+  var d=mieCvDraft; if(!d)return;
+  function g(i){ var el=document.getElementById(i); return el?el.value.trim():''; }
+  state.profile=state.profile||{};
+  state.profile.first=g('cv-first')||state.profile.first||'';
+  state.profile.surname=g('cv-surname')||state.profile.surname||'';
+  state.profile.education=g('cv-edu')||state.profile.education||'';
+  state.profile.gradyear=g('cv-gradyear')||state.profile.gradyear||'';
+  state.profile.years=g('cv-years')||state.profile.years||'';
+  if(g('cv-email'))state.profile.email=g('cv-email');
+  if(g('cv-mobile'))state.profile.mobile=g('cv-mobile');
+  var mp=mpState();
+  mp.langs=g('cv-langs')||mp.langs;
+  mp.skills=g('cv-skills')||mp.skills;
+  if(d.jobs&&d.jobs.length){
+    d.jobs.forEach(function(j){
+      var dup=mp.jobs.filter(function(x){ return x.co&&j.co&&x.co===j.co; })[0];
+      if(dup){ dup.role=dup.role||j.role; dup.from=dup.from||j.from; dup.to=dup.to||j.to; }
+      else mp.jobs.push({id:mpNextJobId(),co:j.co,role:j.role,from:j.from,to:j.to,ach:j.ach||''});
+    });
+  }
+  save(); applyName(); mieCvDraft=null; toast('اتحفظ في بروفايلك'); go('#/p/profile'); render();
+}
+function mieCvCancel(){ mieCvDraft=null; toast('اتلغى'); render(); }
+function mieCvFile(f){
+  if(!f)return; var r=new FileReader();
+  r.onload=function(){ var el=document.getElementById('cv-text'); if(el){el.value=String(r.result||'').slice(0,20000);} mieCvRun(); };
+  r.readAsText(f);
+}
+
+/* mieo Interview v4.5 — UI password, activation code, clean sale copy, render hooks (part 3) */
+
+/* ---------- simple hash (documented: cosmetic, not crypto) ---------- */
+function mieHash(s){
+  var h=2166136261;
+  for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619)>>>0; }
+  return ('0000000'+(h>>>0).toString(16)).slice(-8);
+}
+function lockState(){ if(!state.lock)state.lock={on:false,hash:'',salt:''}; return state.lock; }
+function mieSetPass(p){
+  var L=lockState();
+  L.salt=Math.random().toString(36).slice(2,10);
+  L.hash=mieHash(L.salt+'|'+p); L.on=true;
+}
+function mieCheckPass(p){ var L=lockState(); return !!(L.hash&&mieHash(L.salt+'|'+p)===L.hash); }
+var mieUnlocked=false;
+
+/* ---------- activation code ---------- */
+var LIC_SALT='mieo-iv-2026';
+function licState(){ if(!state.lic)state.lic={code:'',exp:''}; return state.lic; }
+function licChk(ym){
+  var h=2166136261, s=LIC_SALT+'|'+ym+'|m7';
+  for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619)>>>0; }
+  var b=(h>>>0).toString(36).toUpperCase();
+  while(b.length<4)b='0'+b;
+  return b.slice(-4);
+}
+function licMake(ym){ return 'MIO-'+ym+'-'+licChk(ym); }
+function licParse(code){
+  var c=String(code||'').toUpperCase().replace(/\s+/g,'');
+  var m=c.match(/^MIO-?(\d{2})(\d{2})-?([A-Z0-9]{4})$/);
+  if(!m)return {ok:false,why:'الشكل مش صح — المفروض MIO-YYMM-XXXX'};
+  var mo=parseInt(m[2],10);
+  if(!(mo>=1&&mo<=12))return {ok:false,why:'الشهر في الكود مش صح'};
+  var ym=m[1]+m[2];
+  if(licChk(ym)!==m[3])return {ok:false,why:'الكود غلط'};
+  var y=2000+parseInt(m[1],10);
+  var end=new Date(y,mo,0);
+  return {ok:true,ym:ym,expDefault:(end.getFullYear()+'-'+pad(end.getMonth()+1)+'-'+pad(end.getDate()))};
+}
+function licDaysLeft(){
+  var L=licState(); if(!L.exp)return null;
+  var a=new Date(L.exp+'T00:00:00'), b=new Date(todayKey()+'T00:00:00');
+  return Math.round((a-b)/86400000);
+}
+function mieLicBlocked(){
+  var L=licState();
+  if(!L.code)return !!window.MIE_SALE;
+  if(!L.exp)return false;
+  return todayKey()>L.exp;
+}
+
+/* ---------- views: lock + license ---------- */
+function mieLockView(){
+  return '<div class="shell"><div class="main" style="padding-top:32px"><div class="wrap" style="max-width:440px;margin:0 auto">'
+    +'<div class="card"><h1 style="margin-bottom:6px">مقفول</h1><div class="small muted" style="margin-bottom:12px">اكتب باسورد الواجهة عشان تفتح.</div>'
+    +'<input id="lock-pass" type="password" dir="ltr" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;text-align:left" placeholder="الباسورد">'
+    +'<div class="btns" style="margin-top:12px"><button class="btn" data-action="mie-lock-open">افتح</button></div>'
+    +'<div id="lock-msg" class="small" style="color:var(--warn);margin-top:8px"></div>'
+    +'<hr class="sep"><div class="small muted">الباسورد ده قفل شكلي للواجهة، مش تشفير. أي حد فاهم يقدر يقرا البيانات من المتصفح، وبيتحمى منه اللي بيفتح من غير إذن بس.</div>'
+    +'<div class="btns" style="margin-top:10px"><button class="btn ghost" data-action="mie-lock-reset">نسيت الباسورد</button></div></div></div></div></div>';
+}
+function mieLicView(mode){
+  var expired=(mode!=='activate');
+  var h='<div class="shell"><div class="main" style="padding-top:32px"><div class="wrap" style="max-width:460px;margin:0 auto">';
+  h+='<div class="card"><h1 style="margin-bottom:6px">'+(expired?'الاشتراك منتهي':'فعّل نسختك')+'</h1>';
+  h+='<div class="small muted" style="margin-bottom:12px">'+(expired?'المدة خلصت. اكتب كود تفعيل جديد عشان تكمّل. باقي التطبيق مقفول لحد ساعتها.':'دي نسخة للبيع. اكتب الكود اللي وصلك عشان تفتح التطبيق.')+'</div>';
+  h+='<input id="lic-code" dir="ltr" placeholder="MIO-YYMM-XXXX" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;text-align:left">';
+  h+='<div class="btns" style="margin-top:12px"><button class="btn" data-action="mie-lic-save">فعّل</button></div>';
+  h+='<div id="lic-msg" class="small" style="color:var(--warn);margin-top:8px"></div>';
+  h+='<hr class="sep"><div class="small muted">التفعيل بيتحقق منه محليًا على الجهاز. الإلغاء عن بُعد (يعني تسحب النسخة بعد ما تبيعها) مش ممكن من غير سيرفر، وده محتاج نسخة سيرفر بعدين.</div></div></div></div></div>';
+  return h;
+}
+function viewMieLic(){
+  var L=licState(), left=licDaysLeft();
+  var body='<button class="btn soft" style="margin-bottom:12px" data-action="go" data-to="#/settings">‹ الإعدادات</button><h1>كود التفعيل</h1>';
+  var stateTxt=!L.code?'مفيش كود — التطبيق مفتوح':(left===null?'مفعّل من غير تاريخ':(left>=0?'مفعّل — باقي '+left+' يوم':'منتهي من '+(0-left)+' يوم'));
+  body+='<div class="card"><div class="row between"><h2 style="margin:0">الحالة</h2><span class="badge n">'+(L.code?(left!==null&&left<0?'منتهي':'مفعّل'):'مفتوح')+'</span></div>';
+  body+='<div class="small muted" style="margin-top:8px">'+esc(stateTxt)+(L.code?' · الكود: '+esc(L.code):'')+(L.exp?' · ينتهي: '+esc(L.exp):'')+'</div></div>';
+  body+='<div class="card"><h2>تفعيل كود</h2><div class="small muted" style="margin-bottom:10px">الكود شكله MIO-YYMM-XXXX. لو سبت التاريخ فاضي، الانتهاء بيبقى آخر يوم في الشهر اللي في الكود.</div>';
+  body+='<input id="lic-in" dir="ltr" placeholder="MIO-YYMM-XXXX" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;text-align:left">';
+  body+='<div class="small" style="font-weight:700;margin:12px 0 4px">تاريخ انتهاء مخصص (اختياري)</div>';
+  body+='<input id="lic-exp" dir="ltr" placeholder="YYYY-MM-DD" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;text-align:left">';
+  body+='<div class="btns" style="margin-top:12px"><button class="btn" data-action="mie-lic-save">فعّل</button>'+(L.code?'<button class="btn soft" data-action="mie-lic-clear">شيل الكود</button>':'')+'</div><div id="lic-msg" class="small" style="color:var(--warn);margin-top:8px"></div></div>';
+  if(!window.MIE_SALE){
+    body+='<div class="card"><h2>توليد كود (لك انت)</h2><div class="small muted" style="margin-bottom:10px">اكتب الشهر بالشكل YYMM — مثلاً 2703 لشهر ٣ سنة ٢٠٢٧ — ويطلعلك الكود اللي تديه للعميل. الخانة دي مخفية في نسخة البيع.</div>';
+    body+='<div class="btns"><input id="lic-gen" dir="ltr" placeholder="2703" style="padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;width:120px;text-align:left"><button class="btn ghost" data-action="mie-lic-gen">طلع الكود</button></div>';
+    body+='<div id="lic-genout" class="small" style="margin-top:10px;font-weight:700"></div></div>';
+  }
+  body+='<div class="card"><div class="small muted">التفعيل محلي: الكود بيتحقق منه على الجهاز، فحد فاهم يقدر يتخطاه. الإلغاء الحقيقي عن بُعد محتاج سيرفر — لما نضيفه، الكود هيتأكد منه السيرفر وده اللي يخلي السحب ممكن.</div></div>';
+  return shell('more',body);
+}
+function mieLicSave(){
+  var inp=document.getElementById('lic-in')||document.getElementById('lic-code');
+  var code=inp?inp.value.trim():'';
+  var expEl=document.getElementById('lic-exp');
+  var custom=expEl?expEl.value.trim():'';
+  var msg=document.getElementById('lic-msg');
+  var r=licParse(code);
+  if(!r.ok){ if(msg)msg.textContent=r.why; toast(r.why); return; }
+  var exp=custom||r.expDefault;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(exp)){ if(msg)msg.textContent='تاريخ الانتهاء شكله غلط — YYYY-MM-DD'; return; }
+  state.lic={code:'MIO-'+r.ym+'-'+licChk(r.ym),exp:exp};
+  save(); toast('اتفعّل لحد '+exp);
+  if(mieLicBlocked()){ render(); return; }
+  go('#/settings'); render();
+}
+function mieLicClear(){ state.lic={code:'',exp:''}; save(); toast('اتشال'); render(); }
+function mieLicGen(){
+  var el=document.getElementById('lic-gen'); var ym=(el?el.value:'').replace(/\D/g,'');
+  var out=document.getElementById('lic-genout');
+  if(ym.length!==4){ if(out)out.textContent='اكتب ٤ أرقام: YYMM'; return; }
+  var mo=parseInt(ym.slice(2),10);
+  if(!(mo>=1&&mo<=12)){ if(out)out.textContent='الشهر غلط'; return; }
+  var r=licParse(licMake(ym));
+  if(out)out.textContent=licMake(ym)+' · ينتهي '+r.expDefault;
+}
+
+/* ---------- UI password screen ---------- */
+function viewMieLock(){
+  var L=lockState();
+  var body='<button class="btn soft" style="margin-bottom:12px" data-action="go" data-to="#/settings">‹ الإعدادات</button><h1>باسورد الواجهة</h1>';
+  body+='<div class="card"><div class="row between"><h2 style="margin:0">الحالة</h2><span class="badge n">'+(L.on?'مفعّل':'مقفول')+'</span></div>';
+  body+='<div class="small muted" style="margin-top:8px">لما يكون مفعّل، التطبيق بيطلب الباسورد في كل مرة يتفتح.</div></div>';
+  body+='<div class="card"><h2>'+(L.on?'تغيير الباسورد':'تعيين باسورد')+'</h2>';
+  if(L.on){ body+='<div class="small" style="font-weight:700;margin-bottom:4px">الباسورد الحالي</div><input id="lock-cur" type="password" dir="ltr" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;text-align:left">'; }
+  body+='<div class="small" style="font-weight:700;margin:12px 0 4px">الباسورد الجديد</div><input id="lock-new" type="password" dir="ltr" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;text-align:left">';
+  body+='<div class="small" style="font-weight:700;margin:12px 0 4px">تأكيد الباسورد</div><input id="lock-new2" type="password" dir="ltr" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;text-align:left">';
+  body+='<div class="btns" style="margin-top:12px"><button class="btn" data-action="mie-lock-set">'+(L.on?'غيّر الباسورد':'فعّل الباسورد')+'</button>'+(L.on?'<button class="btn soft" data-action="mie-lock-off">اقفل الباسورد</button>':'')+'</div>';
+  body+='<div id="lock-msg2" class="small" style="color:var(--warn);margin-top:8px"></div></div>';
+  body+='<div class="card"><h2>مهم</h2><div class="small muted">ده قفل شكلي للواجهة مش تشفير: البيانات بتتخزن زي ما هي على الجهاز، وأي حد يعرف يفتح أدوات المتصفح يقدر يقراها. بيمنع حد يفتح التطبيق من غير إذنك، ومش بيحمي من حد عنده الجهاز ومتعمق.</div></div>';
+  return shell('more',body);
+}
+function mieLockSet(){
+  var L=lockState();
+  var msg=document.getElementById('lock-msg2');
+  var cur=document.getElementById('lock-cur');
+  var n1=document.getElementById('lock-new'), n2=document.getElementById('lock-new2');
+  var p1=n1?n1.value:'', p2=n2?n2.value:'';
+  if(L.on&&cur&&!mieCheckPass(cur.value)){ if(msg)msg.textContent='الباسورد الحالي غلط'; return; }
+  if(String(p1).length<4){ if(msg)msg.textContent='خليه ٤ حروف أو أرقام على الأقل'; return; }
+  if(p1!==p2){ if(msg)msg.textContent='التأكيد مش مطابق'; return; }
+  mieSetPass(p1); save(); mieUnlocked=true; toast('الباسورد اتحفظ'); render();
+}
+function mieLockOff(){
+  var L=lockState();
+  var cur=document.getElementById('lock-cur');
+  var msg=document.getElementById('lock-msg2');
+  if(!cur||!mieCheckPass(cur.value)){ if(msg)msg.textContent='اكتب الباسورد الحالي الأول'; return; }
+  L.on=false; L.hash=''; L.salt=''; save(); mieUnlocked=true; toast('القفل اتشال'); render();
+}
+function mieLockOpen(){
+  var el=document.getElementById('lock-pass');
+  var msg=document.getElementById('lock-msg');
+  if(el&&mieCheckPass(el.value)){ mieUnlocked=true; render(); return; }
+  if(msg)msg.textContent='الباسورد غلط';
+}
+function mieLockReset(){
+  if(!confirm('قفل الواجهة شكلي مش تشفير. لو مسحت الباسورد التطبيق هيفتح على طول وبياناتك هتفضل زي ما هي. أكمل؟'))return;
+  var L=lockState(); L.on=false; L.hash=''; L.salt=''; save(); mieUnlocked=true; render();
+}
+
+/* ---------- clean sale copy ---------- */
+var mieSaleLast=null;
+function mieSaleBuild(){
+  var doc=document.documentElement.cloneNode(true);
+  var app=doc.querySelector('#app'); if(app)app.innerHTML='';
+  var t=doc.querySelector('#toast'); if(t){ t.className='toast'; var inner=t.firstElementChild; if(inner)inner.textContent=''; }
+  var s=doc.querySelector('#search'); if(s)s.value='';
+  var html='<!doctype html>\n'+doc.outerHTML;
+  html=html.replace("var LS='mieoInterviewV4';","var LS='mieoInterviewSALE1';");
+  html=html.replace(/'mieoRecV1'/g,"'mieoRecSale1'");
+  html=html.replace('</head>','<script>window.MIE_SALE=1;<\/script></head>');
+  return html;
+}
+function mieSaleProbe(){
+  /* كل حاجة ظاهرة في الصفحة بره #app و#toast — المكان الوحيد اللي ممكن بيانات شخصية تتسرب منه */
+  var parts=[];
+  var clone=document.body.cloneNode(true);
+  var a=clone.querySelector('#app'); if(a&&a.parentNode)a.parentNode.removeChild(a);
+  var t=clone.querySelector('#toast'); if(t&&t.parentNode)t.parentNode.removeChild(t);
+  parts.push(clone.textContent||'');
+  var f=document.querySelectorAll('input,textarea');
+  for(var i=0;i<f.length;i++){ parts.push(f[i].value||''); }
+  return parts.join('\n');
+}
+function mieSaleLeaks(){
+  var out=[], p=state.profile||{}, mp=mpState();
+  var probe=mieSaleProbe();
+  var vals=[];
+  vals.push(['الموبايل',p.mobile]); vals.push(['الإيميل',p.email]); vals.push(['الراتب',p.salary]);
+  var nm=nameToken(); if(nm&&nm!=='[your name]'&&nm.length>=5)vals.push(['الاسم',nm]);
+  mp.jobs.forEach(function(j,i){ if(j.co)vals.push(['شركة '+(i+1),j.co]); if(j.ach&&j.ach.length>=6)vals.push(['إنجاز '+(i+1),j.ach]); });
+  myqState().forEach(function(m,i){ if(m.ar&&m.ar.length>=6)vals.push(['سؤالي '+(i+1),m.ar]); });
+  var A=maState(); for(var k in A){ if(A[k]&&A[k].ar&&A[k].edited)vals.push(['إجابة عدّلتها',A[k].ar]); }
+  vals.forEach(function(v){
+    var val=String(v[1]||'').trim();
+    if(val.length<4)return;
+    if(probe.indexOf(val)>=0)out.push(v[0]);
+  });
+  return out;
+}
+function mieSaleRun(){
+  var html=mieSaleBuild();
+  var leaks=mieSaleLeaks();
+  mieSaleLast={size:html.length,leaks:leaks};
+  if(leaks.length){ toast('الملف فيه بيانات — مش هينزل'); render(); return; }
+  try{
+    var blob=new Blob([html],{type:'text/html'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+    a.download='mieo-Interview-clean.html';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);
+    toast('نزلت نسخة نظيفة');
+  }catch(e){ toast('التنزيل مش متاح'); }
+  render();
+}
+function viewMieSale(){
+  var body='<button class="btn soft" style="margin-bottom:12px" data-action="go" data-to="#/settings">‹ الإعدادات</button><h1>نسخة للبيع</h1>';
+  body+='<div class="small muted" style="margin-bottom:12px">بيطلعلك ملف HTML جديد فيه نفس التطبيق ونفس المحتوى، بس من غير أي حاجة خاصة بيك: لا بروفايل ولا إجابات شخصية ولا تقدم ولا تسجيلات ولا أسئلة خاصة. التطبيق فيه بيبدأ نضيف ويطلب كود تفعيل.</div>';
+  body+='<div class="card"><h2>اللي بيتشال</h2><div class="small">بياناتك · إجاباتك · تقدمك ودرجاتك · التسجيلات · أسئلتك · مفاتيح الـAI · الباسورد · الكود بتاعك</div></div>';
+  body+='<div class="card"><h2>اللي بيفضل</h2><div class="small">٧٧ سؤال بثلاث مستويات · الوظايف · المواقف · التدريبات · الإنجليزي · المحاكاة · الخطة · البروفايل فاضي عشان العميل يملا بتاعه</div></div>';
+  body+='<div class="card"><div class="btns"><button class="btn" data-action="mie-sale-run">نزّل نسخة البيع</button><button class="btn ghost" data-action="go" data-to="#/settings">رجوع</button></div>';
+  if(mieSaleLast){
+    body+='<div class="small" style="margin-top:12px">آخر محاولة: '+Math.round(mieSaleLast.size/1024)+' كيلوبايت · '+(mieSaleLast.leaks.length?('لقيت بيانات: '+esc(mieSaleLast.leaks.join(' · '))):'مفيش أي بيانات شخصية في الملف')+'</div>';
+  }
+  body+='</div>';
+  body+='<div class="card"><div class="small muted">الفحص بيدور على اسمك وتليفونك وإيميلك وراتبك وشركاتك وأسئلتك وإجاباتك جوه الملف الناتج. لو لقى حاجة، الملف مش بينزل.</div></div>';
+  return shell('more',body);
+}
+
+/* ---------- settings cards + question card ---------- */
+function mieSettingsCards(){
+  var mp=mpState(), L=lockState(), lic=licState(), left=licDaysLeft();
+  var h='<div class="card"><h2>بياناتي وإجاباتي</h2><div class="small muted" style="margin-bottom:12px">من هنا التطبيق يعمر إجاباتك من خبرتك انت، مش من إجابات عامة.</div>';
+  h+='<div class="btns"><button class="btn" data-action="go" data-to="#/p/profile">بروفايلي ('+mp.jobs.length+' وظيفة)</button>'
+   +'<button class="btn ghost" data-action="go" data-to="#/p/fill">عمّر إجاباتي</button>'
+   +'<button class="btn ghost" data-action="go" data-to="#/p/cv">استيراد CV</button></div></div>';
+  h+='<div class="card"><h2>قفل وبيع</h2><div class="small muted" style="margin-bottom:12px">باسورد الواجهة، كود التفعيل، ونسخة نظيفة للبيع.</div>';
+  h+='<div class="btns"><button class="btn ghost" data-action="go" data-to="#/p/lock">باسورد الواجهة ('+(L.on?'مفعّل':'مقفول')+')</button>'
+   +'<button class="btn ghost" data-action="go" data-to="#/p/lic">كود التفعيل ('+(!lic.code?'مفتوح':(left!==null&&left<0?'منتهي':'مفعّل'))+')</button>'
+   +'<button class="btn ghost" data-action="go" data-to="#/p/sale">نسخة للبيع</button></div></div>';
+  return h;
+}
+function miePage(r){
+  if(r==='#/p/profile')return viewMieProfile();
+  if(r==='#/p/fill')return viewMieFill();
+  if(r==='#/p/cv')return viewMieCv();
+  if(r==='#/p/lock')return viewMieLock();
+  if(r==='#/p/lic')return viewMieLic();
+  if(r==='#/p/sale')return viewMieSale();
+  var m=r.match(/^#\/p\/job\/([a-z0-9]+)$/);
+  if(m)return viewMieJob(m[1]);
+  return viewMieProfile();
+}
+
+/* ---------- render hook ---------- */
+var mieBaseRender=null;
+function mieAfterRender(){
+  var r=route();
+  if(r==='#/settings'){
+    var w=document.querySelector('.main > .wrap');
+    if(w&&!document.getElementById('mie-settings-block')){
+      var d=document.createElement('div'); d.id='mie-settings-block'; d.innerHTML=mieSettingsCards();
+      w.appendChild(d);
+    }
+  }
+  var m=r.match(/^#\/q\/(.+)$/);
+  if(m){
+    var w2=document.querySelector('.main > .wrap');
+    if(w2&&!document.getElementById('myans')){
+      var d2=document.createElement('div'); d2.innerHTML=mieAnswerCard(m[1]);
+      w2.appendChild(d2);
+    }
+  }
+  var f=document.getElementById('cvfile');
+  if(f)f.addEventListener('change',function(e){ mieCvFile(e.target.files[0]); });
+}
+function mieInitRender(){
+  if(mieBaseRender)return;
+  mieBaseRender=render;
+  render=function(){
+    var app=document.getElementById('app'); if(!app)return;
+    if(mieLicBlocked()){ app.innerHTML=mieLicView(window.MIE_SALE&&!licState().code?'activate':'expired'); return; }
+    if(lockState().on&&!mieUnlocked){ app.innerHTML=mieLockView(); return; }
+    var r=route();
+    if(r.indexOf('#/p/')===0){ app.innerHTML=miePage(r); mieAfterRender(); return; }
+    mieBaseRender();
+    mieAfterRender();
+  };
+}
+mieInitRender();
+
+/* ---------- actions ---------- */
+document.addEventListener('click',function(ev){
+  var t=ev.target.closest('[data-action]'); if(!t)return;
+  var a=t.getAttribute('data-action');
+  if(a.indexOf('mie-')!==0)return;
+  if(a==='mie-prof-save'){mieProfSave();}
+  else if(a==='mie-job-save'){mieJobSave(t.getAttribute('data-id'));}
+  else if(a==='mie-job-del'){mieJobDel(t.getAttribute('data-id'));}
+  else if(a==='mie-fill-gen'){mieGenDraft();}
+  else if(a==='mie-fill-save'){mieFillSave();}
+  else if(a==='mie-fill-cancel'){mieFillCancel();}
+  else if(a==='mie-ans-save'){mieAnsSave(t.getAttribute('data-id'));}
+  else if(a==='mie-ans-del'){mieAnsDel(t.getAttribute('data-id'));}
+  else if(a==='mie-cv-run'){mieCvRun();}
+  else if(a==='mie-cv-save'){mieCvSave();}
+  else if(a==='mie-cv-cancel'){mieCvCancel();}
+  else if(a==='mie-lock-set'){mieLockSet();}
+  else if(a==='mie-lock-off'){mieLockOff();}
+  else if(a==='mie-lock-open'){mieLockOpen();}
+  else if(a==='mie-lock-reset'){mieLockReset();}
+  else if(a==='mie-lic-save'){mieLicSave();}
+  else if(a==='mie-lic-clear'){mieLicClear();}
+  else if(a==='mie-lic-gen'){mieLicGen();}
+  else if(a==='mie-sale-run'){mieSaleRun();}
+},false);
+
+/* mieo Interview v4.6 — codes.json gate (part 4) */
+
+var GATE_TTL=24*3600*1000;          /* النتيجة الصحيحة تفضل شغالة ٢٤ ساعة من غير نت */
+function gateState(){ return state.gate||null; }
+function gateCode(){ var g=gateState(); return g&&g.code?String(g.code).trim().toUpperCase():''; }
+function gateVerified(){ var g=gateState(); return !!(g&&g.code&&g.ok===true); }
+function gateName(){ var g=gateState(); return g&&g.name?String(g.name):''; }
+function gateBlocked(){ var g=gateState(); return !!(g&&g.code&&g.ok===false); }
+function gateAge(){ var g=gateState(); if(!g||!g.at)return Infinity; return Date.now()-g.at; }
+function gateNorm(c){ return String(c||'').trim().toUpperCase().replace(/\s+/g,''); }
+
+function gateFind(json,code){
+  var want=gateNorm(code), list=(json&&json.codes)||[];
+  for(var i=0;i<list.length;i++){
+    var e=list[i]||{};
+    if(gateNorm(e.code)===want)return e;
+  }
+  return null;
+}
+function gateVerify(code,json){
+  var e=gateFind(json,code);
+  if(!e)return {ok:false,why:'الكود مش موجود في القايمة'};
+  if(e.active===false)return {ok:false,why:'الكود ده متوقف',name:e.name||''};
+  var exp=e.expires?Date.parse(e.expires):0;
+  if(e.expires&&!isNaN(exp)&&Date.now()>exp)return {ok:false,why:'المدة خلصت في '+String(e.expires).slice(0,10),name:e.name||''};
+  return {ok:true,name:e.name||'',exp:e.expires||''};
+}
+function gateSave(patch){
+  var g=gateState()||{code:'',name:'',exp:'',ok:null,at:0,why:'',net:''};
+  for(var k in patch)g[k]=patch[k];
+  state.gate=g; save();
+}
+function gateCheck(){
+  if(!gateCode())return Promise.resolve(null);
+  return fetch('codes.json?_='+Date.now(),{cache:'no-store'})
+    .then(function(r){ if(!r.ok)throw 'http-'+r.status; return r.json(); })
+    .then(function(j){
+      var r=gateVerify(gateCode(),j);
+      gateSave({ok:r.ok,name:r.name||'',exp:r.exp||'',at:Date.now(),why:r.why||'',net:'ok'});
+      render(); return r;
+    })
+    .catch(function(e){
+      gateSave({at:(gateState()&&gateState().at)||0,net:String(e)});   /* فشل الشبكة أو الملف مش موجود: التطبيق يكمل زي ما هو */
+      return null;
+    });
+}
+function gateBoot(){
+  if(!gateCode())return;
+  var g=gateState();
+  if(g&&g.ok===false)return;                 /* مقفول أصلاً — الشاشة هتظهر */
+  if(gateAge()<GATE_TTL)return;              /* لسه في الـ٢٤ ساعة */
+  gateCheck();                               /* فحص في الخلفية، والشاشة مفتوحة */
+}
+
+/* ---------- screens ---------- */
+function gateScreen(mode){
+  var g=gateState()||{};
+  var msg=(mode==='blocked')?(g.why||'الكود مش مقبول'):'';
+  var h='<div class="shell"><div class="main" style="padding-top:32px"><div class="wrap" style="max-width:460px;margin:0 auto">';
+  h+='<div class="card"><h1 style="margin-bottom:6px">'+(mode==='blocked'?'الاشتراك منتهي':'فعّل نسختك')+'</h1>';
+  h+='<div class="small muted" style="margin-bottom:12px">'+(mode==='blocked'?'الكود اللي على الجهاز ده مش مقبول دلوقتي. اكتب كود جديد عشان تكمّل. باقي التطبيق مقفول لحد ساعتها.':'اكتب الكود اللي وصلك عشان يفتح التطبيق.')+'</div>';
+  h+='<input id="gate-code" dir="ltr" placeholder="XXXX-0000" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;text-align:left">';
+  h+='<div class="btns" style="margin-top:12px"><button class="btn" data-action="gate-check">تحقق</button></div>';
+  h+='<div id="gate-msg" class="small" style="color:var(--warn);margin-top:8px">'+esc(msg)+'</div>';
+  h+='<hr class="sep"><div class="small muted">التحقق محتاج نت أول مرة، وبعد كده النسخة بتشتغل ٢٤ ساعة من غير نت وتفضل شغالة لو النت قطع.</div></div></div></div></div>';
+  return h;
+}
+
+/* ---------- settings screen ---------- */
+function viewGate(){
+  var g=gateState()||{};
+  var body='<button class="btn soft" style="margin-bottom:12px" data-action="go" data-to="#/settings">‹ الإعدادات</button><h1>بوابة الأكواد</h1>';
+  body+='<div class="small muted" style="margin-bottom:12px">التطبيق بيقرا ملف codes.json من نفس مكان الموقع: لو الكود موجود وفعّال ومعدّاش تاريخه بيفتح، ولو اتشال أو اتوقف أو المدة خلصت بيقفل. لو الملف مش موجود أو النت قطع، التطبيق بيكمّل شغل عادي.</div>';
+  var st=!g.code?'مفيش كود':(g.ok===true?'مقبول':(g.ok===false?'مرفوض':'لسه ما اتحققش'));
+  body+='<div class="card"><div class="row between"><h2 style="margin:0">الحالة</h2><span class="badge n">'+esc(st)+'</span></div>';
+  body+='<div class="small muted" style="margin-top:8px">'+(g.code?'الكود: '+esc(g.code):'مفيش كود متسجل')+(g.name?' · العميل: '+esc(g.name):'')+(g.exp?' · ينتهي: '+esc(String(g.exp).slice(0,10)):'')+'</div>';
+  body+='<div class="small muted">آخر تحقق: '+(g.at?new Date(g.at).toLocaleString('ar-EG'):'لسه')+(g.net==='ok'?' · من الملف':' · '+(g.net?('فشل: '+esc(g.net)):'—'))+'</div>';
+  body+='<div class="btns" style="margin-top:12px"><button class="btn ghost" data-action="gate-now">تحقق دلوقتي</button>'+(g.code?'<button class="btn soft" data-action="gate-clear">شيل الكود</button>':'')+'</div></div>';
+  body+='<div class="card"><h2>كود جديد</h2><div class="small muted" style="margin-bottom:10px">بتحطه هنا لو العميل عنده كود من القايمة.</div>';
+  body+='<input id="gate-in" dir="ltr" placeholder="XXXX-0000" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;text-align:left">';
+  body+='<div class="btns" style="margin-top:12px"><button class="btn" data-action="gate-set">احفظ وتحقّق</button></div><div id="gate-msg2" class="small" style="color:var(--warn);margin-top:8px"></div></div>';
+  body+='<div class="card"><h2>إزاي تضيف أو تشيل كود</h2><div class="small">افتح codes.json في نفس الـrepo وزوّد سطر جوه codes، أو خلّي active=false عشان توقف الكود، أو غيّر expires. التغيير بيسري على العميل أول ما يفتح التطبيق وهو عليه نت.</div></div>';
+  return shell('more',body);
+}
+function gateSet(){
+  var el=document.getElementById('gate-in');
+  var code=el?el.value.trim():'';
+  var msg=document.getElementById('gate-msg2');
+  if(!code){ if(msg)msg.textContent='اكتب الكود الأول'; return; }
+  gateSave({code:gateNorm(code),ok:null,at:0,why:'',net:''});
+  gateCheck().then(function(r){
+    if(!r){ if(msg)msg.textContent='مش قادر أجيب codes.json دلوقتي — الكود محفوظ وهيتحقق لما النت يرجع'; render(); return; }
+    if(r.ok){ toast('الكود مقبول'); render(); }
+    else { if(msg)msg.textContent=r.why; toast(r.why); render(); }
+  });
+}
+function gateNow(){
+  gateCheck().then(function(r){ toast(r?(r.ok?'الكود مقبول':r.why):'مش قادر أجيب الملف دلوقتي'); render(); });
+}
+function gateClear(){ state.gate=null; save(); toast('اتشال'); render(); }
+function gateSubmit(){
+  var el=document.getElementById('gate-code');
+  var msg=document.getElementById('gate-msg');
+  var code=el?el.value.trim():'';
+  if(!code){ if(msg)msg.textContent='اكتب الكود'; return; }
+  gateSave({code:gateNorm(code),ok:null,at:0,why:'',net:''});
+  if(msg)msg.textContent='بتحقق…';
+  gateCheck().then(function(r){
+    if(!r){ if(msg)msg.textContent='مفيش نت أو الملف مش موجود دلوقتي — جرّب تاني لما النت يرجع'; return; }
+    if(r.ok){ toast('اتفتح'); render(); }
+    else if(msg)msg.textContent=r.why;
+  });
+}
+
+/* ---------- watermark ---------- */
+function gateWatermark(){
+  if(!gateVerified())return;
+  var top=document.querySelector('.top .wrap');
+  if(!top||document.getElementById('mie-wm'))return;
+  var d=document.createElement('div');
+  d.id='mie-wm';
+  d.className='small muted';
+  d.style.cssText='font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px';
+  d.textContent=gateName();
+  d.title='نسخة '+gateName();
+  top.appendChild(d);
+}
+
+/* ---------- hooks ---------- */
+var gatePrevRender=render;
+render=function(){
+  if(gateBlocked()){ document.getElementById('app').innerHTML=gateScreen('blocked'); return; }
+  gatePrevRender();
+  gateWatermark();
+};
+var gatePrevAfter=mieAfterRender;
+mieAfterRender=function(){
+  gatePrevAfter();
+  var r=route();
+  if(r==='#/settings'){
+    var w=document.querySelector('.main > .wrap');
+    if(w&&!document.getElementById('gate-settings-block')){
+      var g=gateState()||{};
+      var st=!g.code?'مفيش كود':(g.ok===true?'مقبول':(g.ok===false?'مرفوض':'لسه'));
+      var d=document.createElement('div'); d.id='gate-settings-block';
+      d.innerHTML='<div class="card"><h2>بوابة الأكواد (codes.json)</h2><div class="small muted" style="margin-bottom:12px">الكود بيتحقق من ملف codes.json على الموقع. الحالة: '+esc(st)+(gateName()?' · '+esc(gateName()):'')+'</div><div class="btns"><button class="btn ghost" data-action="go" data-to="#/p/gate">افتح البوابة</button><button class="btn ghost" data-action="gate-now">تحقق دلوقتي</button></div></div>';
+      w.appendChild(d);
+    }
+  }
+};
+var gatePrevLicBlocked=mieLicBlocked;
+mieLicBlocked=function(){
+  if(gateVerified())return false;      /* بوابة الأكواد فوق الكود الشخصي */
+  return gatePrevLicBlocked();
+};
+document.addEventListener('click',function(ev){
+  var t=ev.target.closest('[data-action]'); if(!t)return;
+  var a=t.getAttribute('data-action');
+  if(a==='gate-check'){gateSubmit();}
+  else if(a==='gate-now'){gateNow();}
+  else if(a==='gate-set'){gateSet();}
+  else if(a==='gate-clear'){gateClear();}
+},false);
+if(route()==='#/p/gate'){ /* route handled in miePage patch below */ }
+var gatePrevPage=miePage;
+miePage=function(r){
+  if(r==='#/p/gate')return viewGate();
+  return gatePrevPage(r);
+};
+setTimeout(gateBoot,300);
+
 /* boot */
 if(typeof applyMyQuestions==='function')applyMyQuestions();
 applyName();
@@ -3814,10 +4750,11 @@ render();
 })();
 </script>
 </body>
-</html>
 <script>
 /* PWA: register the service worker when served over https (GitHub Pages / Cloudflare). Ignored on file:// */
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
   window.addEventListener('load',function(){ navigator.serviceWorker.register('./sw.js').catch(function(){}); });
 }
 </script>
+
+</html>
