@@ -5563,6 +5563,83 @@ cvRules=function(text){
   return out;
 };
 
+/* mieo Interview v4.9.4 — no guessed years, flexible job detection */
+
+function cvExplicitYears(text){
+  var s=String(text||'');
+  var pats=[
+    /(?:خبرة|خبره)\s*[:\-]?\s*(\d{1,2})\s*\+?\s*(?:سنة|سنوات|سنين)/i,
+    /(\d{1,2})\s*\+\s*(?:سنة|سنوات|سنين)/i,
+    /(\d{1,2})\s*(?:سنة|سنوات|سنين)\s*(?:خبرة|في|من\s*الخبرة)/i,
+    /(?:سنين|سنوات)\s*(?:الخبرة|خبرة)\s*[:\-]?\s*(\d{1,2})/i,
+    /(\d{1,2})\s*\+?\s*(?:years?|yrs?)\s*(?:of\s*)?(?:experience|exp)/i,
+    /(?:experience|exp)\s*[:\-]?\s*(\d{1,2})\s*\+?\s*(?:years?|yrs?)/i
+  ];
+  for(var i=0;i<pats.length;i++){
+    var m=s.match(pats[i]);
+    if(m){
+      var n=parseInt(m[1],10);
+      if(n>0&&n<50)return String(n);
+    }
+  }
+  return '';
+}
+function cvJobsFlexible(text){
+  var lines=String(text||'').split('\n').map(cvClean).filter(function(x){return x;});
+  var range=/((?:19|20)\d{2})\s*(?:-|–|—|to|until|إلى|لحد|حتى)\s*((?:19|20)\d{2}|الآن|حتى الآن|present|now)/i;
+  var roleKw=/(منسق|مشرف|مدير|محاسب|سكرتير|مسؤول|مسئول|أخصائي|اخصائي|فني|بائع|مندوب|موظف|مساعد|مهندس|coordinator|supervisor|manager|accountant|admin|assistant|specialist|officer|clerk|engineer)/i;
+  var onlyYear=/^(?:19|20)\d{2}$/;
+  var out=[], seen={};
+  for(var i=0;i<lines.length;i++){
+    var from='', to='', consume=1;
+    var m=lines[i].match(range);
+    if(m){ from=m[1]; to=m[2]; }
+    else {
+      var y1=lines[i].match(onlyYear);
+      var y2=(i+1<lines.length)?lines[i+1].match(onlyYear):null;
+      if(y1&&y2){ from=y1[0]; to=y2[0]; consume=2; }
+    }
+    if(!from)continue;
+    var before=[], after=[];
+    for(var b=Math.max(0,i-3);b<i;b++){ if(!onlyYear.test(lines[b]))before.push(lines[b]); }
+    for(var a=i+consume;a<Math.min(lines.length,i+consume+3);a++){ if(!onlyYear.test(lines[a])&&!range.test(lines[a]))after.push(lines[a]); }
+    var role='', co='';
+    var pool=before.concat(after);
+    for(var k=0;k<pool.length;k++){
+      var l=pool[k];
+      if(!role&&roleKw.test(l)&&l.length<45){ role=l; continue; }
+      if(!co&&!roleKw.test(l)&&l.length<60&&!/@/.test(l)&&!/\d{4}/.test(l)){ co=l; }
+    }
+    if(!role&&!co)continue;
+    var key=from+'|'+to+'|'+co+'|'+role;
+    if(seen[key])continue;
+    seen[key]=1;
+    out.push({co:co.slice(0,60),role:role.slice(0,60),from:from,to:to,ach:''});
+    if(out.length>=6)break;
+  }
+  return out;
+}
+function cvYearsFromJobs(jobs){
+  if(!jobs||!jobs.length)return '';
+  var now=new Date().getFullYear(), first=null;
+  jobs.forEach(function(j){
+    var n=parseInt(j.from,10);
+    if(n>1950&&n<=now&&(first===null||n<first))first=n;
+  });
+  if(first===null)return '';
+  var d=now-first;
+  return (d>0&&d<50)?String(d):'';
+}
+var cvRulesV4=cvRules;
+cvRules=function(text){
+  var out=cvRulesV4(text)||{};
+  var explicit=cvExplicitYears(text);
+  var flexible=cvJobsFlexible(text);
+  if(flexible.length&&(!out.jobs||flexible.length>=out.jobs.length))out.jobs=flexible;
+  out.years=explicit||cvYearsFromJobs(out.jobs)||'';
+  return out;
+};
+
 /* boot */
 if(typeof applyMyQuestions==='function')applyMyQuestions();
 applyName();
