@@ -2080,7 +2080,7 @@ function startSession(mode){
   var queue=buildQueue(mode);
   if(!queue.length){toast('مفيش أسئلة في الاختيار ده');return;}
   state.active={queue:queue,idx:0,step:'answer',checks:{},attempts:{},startedAt:Date.now(),mode:mode,total:0,sum:0,cleared:0};
-  save(); go('#/train');
+  save(); go('#/train/all');
 }
 function curQ(){if(!state.active)return null; var id=state.active.queue[state.active.idx]; return id?q(id):null;}
 function endSession(){ if(!state.active)return; if(state.active.mode==='daily')markDaily(); state.sessions.push({d:Date.now(),avg:state.active.total?state.active.sum/state.active.total:0,n:state.active.total,sector:state.sector}); state.active=null; save(); }
@@ -2548,7 +2548,7 @@ function viewMore(){
   body+='<div class="card"><h2>التقدم والبيانات</h2><div class="small muted" style="margin-bottom:10px">تقدمك محفوظ على الجهاز ده لوحده. انقله من الموبايل للاب بالتصدير والاستيراد.</div><div class="btns"><button class="btn ghost" data-action="export">صدّر تقدمي</button><label class="btn ghost" style="cursor:pointer">استورد ملف<input type="file" id="importfile" accept="application/json,.json" style="display:none"></label></div></div>';
   body+='<div class="card"><h2>ديمو</h2><div class="small muted" style="margin-bottom:10px">بيانات تجريبية تشوف بيها التطبيق شغال، وتمسحها في أي وقت.</div><div class="btns"><button class="btn soft" data-action="demo">حمّل ديمو</button><button class="btn soft" data-action="clear-demo">امسح الديمو</button></div></div>';
   body+='<div class="card"><h2>تصفير</h2><div class="small muted" style="margin-bottom:10px">يمسح كل الدرجات والجلسات والإجابات المكتوبة. مش بيرجع.</div><button class="btn soft" data-action="reset">امسح كل التقدم</button></div>';
-  body+='<div class="card"><div class="row between"><div><b>mieo Interview v4.0</b><div class="small muted">'+QUESTIONS_ALL.length+' سؤال · '+SECTORS.length+' قطاعات · شفوي وتحريري</div></div><div class="small muted">أوفلاين</div></div></div>';
+  body+='<div class="card"><div class="row between"><div><b>mieo Interview v5.1</b><div class="small muted">'+QUESTIONS_ALL.length+' سؤال · '+SECTORS.length+' قطاعات · شفوي وتحريري</div></div><div class="small muted">أوفلاين</div></div></div>';
   return shell('more',body);
 }
 
@@ -2858,7 +2858,7 @@ function importFile(f){
 function exportBank(){
   try{
     var L=[];
-    L.push('mieo Interview v4.0 — بنك الأسئلة ('+QUESTIONS_ALL.length+' سؤال)');
+    L.push('mieo Interview v5.1 — بنك الأسئلة ('+QUESTIONS_ALL.length+' سؤال)');
     L.push('للتدريب الشفهي مع حد أو أي استخدام بره التطبيق. كل سؤال: السؤال، الإجابة النموذجية، نقط التقييم (١٠ درجات)، نصيحة.');
     L.push('');
     SECTORS.forEach(function(sec){
