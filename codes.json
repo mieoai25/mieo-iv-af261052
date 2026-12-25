@@ -11,6 +11,18 @@
    "name": "عميل تجريبي ٢",
    "expires": "2027-12-31T23:59:59Z",
    "active": true
+  },
+  {
+   "code": "MIEO-OWNER-1",
+   "name": "محمد",
+   "expires": "2030-12-31T23:59:59Z",
+   "active": true
+  },
+  {
+   "code": "MIEO-TRIAL-1",
+   "name": "تجربة ساعة",
+   "expires": "2026-12-25T17:20:00Z",
+   "active": true
   }
  ]
 }
