@@ -3707,7 +3707,7 @@ function aiGemini(messages,jsonMode){
   var A=aiState();
   if(!A.gemini)return Promise.reject('no-gemini');
   var text=messages.map(function(m){return m.role+': '+m.content;}).join('\n\n');
-  return fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+encodeURIComponent(A.gemini),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:text}]}],generationConfig:jsonMode?{responseMimeType:'application/json'}:{}})})
+  return fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key='+encodeURIComponent(A.gemini),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:text}]}],generationConfig:jsonMode?{responseMimeType:'application/json'}:{}})})
     .then(function(r){ if(!r.ok)throw 'gemini-http-'+r.status; return r.json(); })
     .then(function(j){ return j.candidates[0].content.parts[0].text; });
 }
@@ -5256,6 +5256,40 @@ document.addEventListener('click',function(ev){
   if(el&&miePassCheck(el.value)){ miePassOk=true; render(); return; }
   if(msg)msg.textContent='الباسورد غلط';
 },false);
+
+/* mieo Interview v4.9 — clearer mock run screen (hint + skip) */
+
+var MOCK_HINT='جاوب بصوت عالي، وبعد ما تخلص دوس على درجتك من ١ لـ١٠ — والاختيار بينقلك للسؤال اللي بعده على طول. لو مش عايز تقيّم السؤال ده، دوس «تخطي السؤال».';
+
+var mockPrevAfter=mieAfterRender;
+mieAfterRender=function(){
+  mockPrevAfter();
+  if(route()!=='#/mock/run')return;
+  if(document.getElementById('mock-hint'))return;
+  var cards=document.querySelectorAll('.main > .wrap .card');
+  var scoreCard=null;
+  for(var i=0;i<cards.length;i++){
+    if((cards[i].textContent||'').indexOf('قيّم إجابتك')>=0){ scoreCard=cards[i]; break; }
+  }
+  if(!scoreCard)return;
+  var hint=document.createElement('div');
+  hint.id='mock-hint';
+  hint.className='small';
+  hint.style.cssText='margin-bottom:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#F3EEDF;color:#76591A;line-height:1.7';
+  hint.textContent=MOCK_HINT;
+  scoreCard.insertBefore(hint,scoreCard.firstChild);
+  /* زرار تخطي جنب اقفل المحاكاة */
+  var btns=document.querySelector('.main > .wrap > .btns');
+  if(btns&&!document.getElementById('mock-skip')){
+    var skip=document.createElement('button');
+    skip.id='mock-skip';
+    skip.className='btn soft';
+    skip.setAttribute('data-action','mock-score');
+    skip.setAttribute('data-v','0');
+    skip.textContent='تخطي السؤال';
+    btns.insertBefore(skip,btns.firstChild);
+  }
+};
 
 /* boot */
 if(typeof applyMyQuestions==='function')applyMyQuestions();
