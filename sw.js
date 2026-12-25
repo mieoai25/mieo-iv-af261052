@@ -1,5 +1,5 @@
 /* mieo Interview — offline cache */
-const CACHE='mieo-v44-1';
+const CACHE='mieo-v46-1';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));
